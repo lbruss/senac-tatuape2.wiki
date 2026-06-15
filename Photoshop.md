@@ -855,7 +855,7 @@ O Photoshop trabalha principalmente com imagens formadas por pixels e que as cam
 
 ---
 
-**Resumo Relâmpago — 10 linhas**
+**Resumo Relâmpago**
 
 1. O Photoshop trabalha principalmente com imagens formadas por pixels.
 2. Camadas funcionam como folhas transparentes empilhadas no projeto.
