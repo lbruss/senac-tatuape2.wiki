@@ -344,7 +344,7 @@ Esses valores são chamados de **bits**.
 
 ---
 
-## Bit
+# Bit
 
 **Bit** é a menor unidade de informação do computador.
 
@@ -363,7 +363,7 @@ Esses valores podem representar estados físicos, como:
 
 ---
 
-## Byte
+# Byte
 
 Um **byte** é um conjunto de **8 bits**.
 
