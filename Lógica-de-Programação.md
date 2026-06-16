@@ -1,5 +1,3 @@
-# Desenvolvimento de Algoritmos
-
 ## Ideia Principal
 
 Antes de escrever código, preciso entender como o computador “pensa”, como ele representa informações e como eu posso montar instruções organizadas para resolver problemas.
@@ -45,7 +43,7 @@ Ou seja, o computador precisa de instruções **claras, ordenadas e sem ambiguid
 
 ---
 
-# Desenvolvimento de Algoritmos
+## Desenvolvimento de Algoritmos
 
 Um **algoritmo** é uma sequência de passos usados para resolver um problema.
 
