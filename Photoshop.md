@@ -2483,7 +2483,7 @@ e permanece dentro da área definida.
 
 ---
 
-**Passo a passo da atividade**
+# Passo a passo da atividade
 
 **Criando o cartão de viagem**
 
