@@ -4105,7 +4105,7 @@ Tudo depende de decisões lógicas.
 
 Nesta aula aprendi a criar algoritmos envolvendo cálculos de combustível, consumo de veículos, hospedagem em hotel e reajuste salarial. Também comecei a utilizar estruturas condicionais através dos comandos `SE`, `SENÃO` e `FIMSE`, permitindo que os programas tomem decisões com base em determinadas condições. Com isso, os algoritmos deixam de apenas executar operações e passam a reagir a diferentes situações, tornando-se mais próximos dos sistemas reais utilizados no mercado.
 
-# Resumo Relâmpago
+**Resumo Relâmpago**
 
 1. Estruturas condicionais permitem que o programa tome decisões.
 2. O comando `SE` testa uma condição lógica.
