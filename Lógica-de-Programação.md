@@ -4631,7 +4631,7 @@ Todos os demais recebem:
 
 ---
 
-## Exemplo
+- **Exemplo**
 
 Salário:
 
