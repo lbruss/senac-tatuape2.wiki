@@ -5160,7 +5160,7 @@ A condição é:
 
 Ela pode ser dividida em duas partes:
 
-### Primeira parte
+**Primeira parte**
 
 ```
 Idade maior ou igual a 30
@@ -5182,7 +5182,7 @@ Se for VIP, já será aprovado, mesmo sem atender à primeira condição.
 
 ---
 
-> Exemplos
+**Exemplos**
 
 Caso 1
 
@@ -5216,7 +5216,7 @@ APROVADO
 
 ---
 
-### Caso 3
+Caso 3
 
 ```text
 22 anos
@@ -5234,7 +5234,7 @@ NÃO APROVADO
 
 # Aprovação por Média e Faltas (Exercício Feito por Mim)
 
-**bjetivo>>
+**objetivo**
 
 Verificar se um aluno foi aprovado considerando:
 
