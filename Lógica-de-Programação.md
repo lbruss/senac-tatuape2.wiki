@@ -5394,7 +5394,7 @@ Sem operadores lógicos, seria impossível criar programas capazes de tomar deci
 
 Nesta aula aprendi a utilizar os operadores lógicos `E` e `OU` para combinar múltiplas condições em uma mesma estrutura `SE`. Desenvolvi algoritmos para liberação de cargas, controle de acesso, seleção de candidatos e aprovação de alunos, compreendendo como diferentes condições podem ser avaliadas simultaneamente. Também percebi que a combinação correta dos operadores lógicos é essencial para representar regras de negócio com precisão.
 
-# Resumo Relâmpago
+**Resumo Relâmpago**
 
 1. Operadores lógicos combinam duas ou mais condições em um algoritmo.
 2. O operador `E` exige que todas as condições sejam verdadeiras.
