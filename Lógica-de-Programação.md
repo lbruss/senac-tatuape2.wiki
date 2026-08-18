@@ -8410,7 +8410,7 @@ soma = 0
 36 + 9 = 45
 ```
 
-### Resultado:
+**Resultado:**
 
 ```
 45
