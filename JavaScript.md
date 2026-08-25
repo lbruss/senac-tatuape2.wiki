@@ -1170,7 +1170,7 @@ Ela permite executar determinados códigos diretamente pelo Visual Studio Code.
 
 ---
 
-## Criando o primeiro arquivo JavaScript
+# Criando o primeiro arquivo JavaScript
 
 **Passo 1 — Criar um novo arquivo**
 
