@@ -6648,7 +6648,7 @@ for (cont = 1; cont <= 10; cont++) {
 
 Essa única linha possui três partes.
 
-## 4.1 Primeira parte — início
+**Primeira parte — início**
 
 ```javascript
 cont = 1
