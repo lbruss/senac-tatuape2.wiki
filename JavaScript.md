@@ -676,7 +676,7 @@ x = 9
 
 ---
 
-# 15. Pré-fixado e pós-fixado
+# Pré-fixado e pós-fixado
 
 O `++` e o `--` podem aparecer antes ou depois da variável.
 
