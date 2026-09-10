@@ -8075,7 +8075,7 @@ Executa **pelo menos uma vez**.
 
 ---
 
-# Vetores (Arrays) em JavaScript — Manipulação, Iteração e Métodos Principais
+# Vetores (Arrays) — Manipulação, Iteração e Métodos Principais
 
 ---
 
