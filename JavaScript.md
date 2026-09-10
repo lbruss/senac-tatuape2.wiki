@@ -8084,11 +8084,12 @@ Executa **pelo menos uma vez**.
 Nesta aula, aprendi a trabalhar com **Vetores**, que no JavaScript são chamados de **Arrays**. 
 
 Até agora, eu estava acostumado a criar uma variável para guardar apenas um valor por vez:
-```javascript
+```
 let cor1 = 'Verde';
 let cor2 = 'Amarelo';
 let cor3 = 'Azul';
 let cor4 = 'Branco';
+```
 
 Entendi que o Array serve para resolver esse problema: ele é uma estrutura de dados que permite armazenar múltiplos valores dentro de uma única variável.
 let cores = ['Verde', 'Amarelo', 'Azul', 'Branco'];
