@@ -789,7 +789,7 @@ System.out.printf("Temperatura em Celsius: %.2f%n", c);
 
 **Passo a Passo**
 
-### Como Estruturar uma Cadeia de Decisão Encadeada (`if / else if / else`)
+**Como Estruturar uma Cadeia de Decisão Encadeada (`if / else if / else`)**
 
 Ao resolver o problema do cálculo do IMC, segui estes passos de raciocínio lógico:
 
