@@ -9692,7 +9692,7 @@ No exercício do objeto `pessoa`, utilizamos `document.write()` para exibir os d
 
 Nesta aula, dei um passo importante na manipulação avançada do **DOM (Document Object Model)**. Aprendi a criar **animações dinâmicas via código** utilizando temporizadores em JavaScript, além de responder a interações físicas do usuário na tela através de **eventos de clique e pressão do mouse**.
 
-* **O que é:** * *Temporizadores (`setInterval`/`clearInterval`):* Funções nativas que executam um bloco de código repetidamente em intervalos fixos de tempo (em milissegundos).
+* **O que é:** *Temporizadores (`setInterval`/`clearInterval`):* Funções nativas que executam um bloco de código repetidamente em intervalos fixos de tempo (em milissegundos).
 * *Eventos de Mouse (`onmousedown`/`onmouseup`):* Eventos do DOM disparados exatamente no momento em que o usuário pressiona ou solta o botão do mouse.
 
 
