@@ -374,10 +374,15 @@ Os operadores lógicos servem para tomar decisões baseadas em múltiplas condi�
 * **NOT (`!`) — "NÃO":** **Inverte** o valor booleano (o que é `true` vira `false`, o que é `false` vira `true`).
 
 | Condição 1 | Condição 2 | AND (`&&`) | OR (`||`) | NOT Entrada 1 (`!`) |
-| --- | --- | --- | --- | --- |
+
+| ---------- | --------- | ----------- | ---------- | ------------ |
+
 | `false` | `false` | **`false`** | **`false`** | **`true`** |
+
 | `false` | `true` | **`false`** | **`true`** | **`true`** |
+
 | `true` | `false` | **`false`** | **`true`** | **`false`** |
+
 | `true` | `true` | **`true`** | **`true`** | **`false`** |
 
 ---
