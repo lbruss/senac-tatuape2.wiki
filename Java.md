@@ -1280,11 +1280,7 @@ Para acessar ou modificar os dados do objeto instanciado, utilizamos o **operado
 
 | Característica | Classe | Objeto |
 | --- | --- | --- |
-| **Definição** | Modelo / Planta baixa / Blueprint.
-
- | Instância concreta do modelo na memória.
-
- |
+| **Definição** | Modelo / Planta baixa / Blueprint. | Instância concreta do modelo na memória. |
 | **Existência na Memória** | Existe apenas como definição estática de código. | Ocupa espaço real alocado na memória RAM. |
 | **Quantidade** | É única por arquivo/projeto. | Podem ser criados **infinitos** objetos a partir de uma só classe. |
 | **Exemplo** | `Carro`<br> | `ferrari`, `fusca`<br> |
@@ -1295,16 +1291,8 @@ Para acessar ou modificar os dados do objeto instanciado, utilizamos o **operado
 
 | Característica | Atributo | Método |
 | --- | --- | --- |
-| **Representa** | O que o objeto **é** / tem (estado/característica).
-
- | O que o objeto **faz** (comportamento/ação).
-
- |
-| **Estrutura no Código** | Variável declarada dentro da classe.
-
- | Bloco de código com parênteses `()`.
-
- |
+| **Representa** | O que o objeto **é** / tem (estado/característica). | O que o objeto **faz** (comportamento/ação). |
+| **Estrutura no Código** | Variável declarada dentro da classe. | Bloco de código com parênteses `()`. |
 | **Sintaxe de Chamada** | `objeto.atributo = valor;` | `objeto.metodo();` |
 | **Exemplo** | `cor = "Roxo";`<br> | `acelerar();`<br> |
 
