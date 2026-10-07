@@ -1522,7 +1522,7 @@ Indica que uma classe é filha de outra.
 * Syntax: `public class Aviao extends Carro`
 * A classe `Aviao` passa a ter acesso a todos os atributos e métodos não-privados de `Carro`.
 
-### E. Polimorfismo por Sobrescrevida (*Method Overriding*)
+## Polimorfismo por Sobrescrevida (*Method Overriding*)
 
 Ocorre quando a classe filha reescreve o corpo de um método idêntico ao da classe mãe. É altamente recomendado utilizar a anotação `@Override` acima do método sobrescrito para indicar a alteração ao compilador.
 
