@@ -3061,3 +3061,10372 @@ saida.write(linhaFormatada.getBytes("CP850"));
 
 ---
 
+# Arrays (Vetores), ArrayList e Interface Gráfica (Swing) (Indrodução do Projeto BL-PDV)
+
+**O que é um Array?**
+
+Um **Array**, também chamado de vetor, é uma estrutura de dados que permite armazenar vários valores em uma única variável, organizados por posições chamadas **índices**.
+
+Em vez de criar uma variável para cada informação, podemos agrupar vários dados do mesmo tipo em um Array.
+
+Exemplo sem Array:
+
+```java
+String carro1 = "Ferrari";
+String carro2 = "Camaro";
+String carro3 = "Fusca";
+```
+
+Exemplo utilizando Array:
+
+```java
+String[] carros = {"Ferrari", "Camaro", "Fusca"};
+```
+
+Assim, vários valores são armazenados dentro de uma única estrutura chamada `carros`.
+
+**Características do Array**
+
+- Armazena vários valores.
+- Possui índices numéricos.
+- O índice começa em `0`.
+- Seu tamanho é definido na criação e não pode ser aumentado ou diminuído posteriormente.
+- Os elementos armazenados possuem um tipo definido.
+
+**Tipos de estruturas vistos na aula**
+
+| Estrutura | Característica |
+|---|---|
+| Array (vetor) | Estrutura de tamanho fixo. |
+| ArrayList | Estrutura de tamanho dinâmico. |
+| Array multidimensional | Estrutura com mais de uma dimensão, como uma matriz. |
+
+---
+
+## Criando o projeto Vetor no Eclipse
+
+Antes de começar:
+
+1. No Eclipse, feche os projetos que estão abertos.
+2. Clique com o botão direito em cada projeto.
+3. Selecione `Close Project`.
+
+Fechar projetos que não estão sendo utilizados ajuda a organizar o ambiente de trabalho.
+
+**Criando o projeto**
+
+1. Crie um novo `Java Project`.
+2. Coloque o nome `Vetor`.
+3. Crie um Package com o nome `Vetor`.
+4. Dentro do Package, crie uma classe chamada `Vetor1`.
+5. Escreva o código da aula.
+
+---
+
+**Classe Vetor1 — Trabalhando com Arrays**
+
+### Código completo
+
+```java
+package Vetor;
+
+public class Vetor1 {
+
+    public static void main(String[] args) {
+
+        String[] carros = {
+            "ferrari",
+            "camaro",
+            "fusca",
+            "combi",
+            "brasilia",
+            "porche"
+        };
+
+        // MOSTRA O TAMANHO DO ARRAY
+        System.out.println("Tamanho do array: " + carros.length);
+
+        // CHAMA A POSIÇÃO DESEJADA
+        System.out.println("Carro: " + carros[3]);
+
+        // MODIFICAR O ARRAY
+        carros[3] = "gol";
+        System.out.println("Carro: " + carros[3]);
+
+        // MOSTRAR TODOS OS DADOS DO ARRAY
+        System.out.println("");
+        System.out.println("-------------------");
+        System.out.println("Carros");
+        System.out.println("");
+
+        for (int i = 0; i < carros.length; i++) {
+            System.out.println(carros[i]);
+        }
+    }
+}
+```
+
+**Criando o Array**
+
+```java
+String[] carros = {
+    "ferrari",
+    "camaro",
+    "fusca",
+    "combi",
+    "brasilia",
+    "porche"
+};
+```
+
+Vamos destrinchar:
+
+- `String`: define o tipo dos valores que serão armazenados. Neste caso, textos.
+- `[]`: indica que a variável será um Array.
+- `carros`: nome da variável.
+- `=`: atribui os valores à variável.
+- `{}`: delimitam os elementos que fazem parte do Array.
+- `,`: separa cada elemento.
+
+O Array foi criado contendo seis carros.
+
+**Visualizando os índices**
+
+| Índice | Valor |
+|---:|---|
+| `0` | ferrari |
+| `1` | camaro |
+| `2` | fusca |
+| `3` | combi |
+| `4` | brasilia |
+| `5` | porche |
+
+O primeiro elemento está na posição `0`, e não na posição `1`.
+
+Por isso, um Array com seis elementos possui índices de `0` até `5`.
+
+---
+
+**Descobrindo o tamanho do Array**
+
+```java
+System.out.println("Tamanho do array: " + carros.length);
+```
+
+O atributo `length` permite descobrir a quantidade de elementos existentes no Array.
+
+Neste exemplo:
+
+```java
+carros.length
+```
+
+retorna `6`, porque existem seis carros armazenados.
+
+Resultado:
+
+```text
+Tamanho do array: 6
+```
+
+## Diferença importante
+
+No Array, utilizamos:
+
+```java
+carros.length
+```
+
+No `ArrayList`, utilizamos:
+
+```java
+contatos.size()
+```
+
+O Array utiliza o atributo `length`, enquanto o ArrayList utiliza o método `size()`.
+
+---
+
+**Acessando um elemento pelo índice**
+
+```java
+System.out.println("Carro: " + carros[3]);
+```
+
+Os colchetes permitem acessar um elemento específico do Array utilizando seu índice.
+
+O índice `3` corresponde ao quarto elemento, porque a contagem começa em zero.
+
+Portanto, o resultado será:
+
+```text
+Carro: combi
+```
+
+**Como acessar cada posição?**
+
+```java
+carros[0] // ferrari
+carros[1] // camaro
+carros[2] // fusca
+carros[3] // combi
+carros[4] // brasilia
+carros[5] // porche
+```
+
+O índice permite acessar diretamente um elemento sem precisar percorrer todos os dados.
+
+---
+
+**Modificando um elemento do Array**
+
+```java
+carros[3] = "gol";
+
+System.out.println("Carro: " + carros[3]);
+```
+
+O código altera o valor que está armazenado na posição `3`.
+
+Antes:
+
+```text
+Índice 3 → combi
+```
+
+Depois:
+
+```text
+Índice 3 → gol
+```
+
+O Array continua com seis elementos. Apenas o valor de uma posição foi substituído.
+
+Resultado:
+
+```text
+Carro: gol
+```
+
+**Atenção**
+
+Modificar um elemento não significa adicionar um novo elemento.
+
+O Array continua tendo o mesmo tamanho. Estamos apenas substituindo um valor já existente.
+
+---
+
+## Percorrendo o Array com `for`
+
+```java
+for (int i = 0; i < carros.length; i++) {
+    System.out.println(carros[i]);
+}
+```
+
+Esse `for` permite percorrer todas as posições do Array e imprimir os valores armazenados.
+
+**Entendendo cada parte**
+
+```java
+int i = 0;
+```
+
+Cria a variável `i`, que será utilizada como índice, começando na posição zero.
+
+```java
+i < carros.length;
+```
+
+Define a condição para continuar repetindo.
+
+Enquanto `i` for menor que o tamanho do Array, o laço continuará.
+
+Como `carros.length` vale `6`, os índices válidos são de `0` a `5`.
+
+```java
+i++;
+```
+
+Incrementa o índice em uma unidade a cada repetição.
+
+O valor de `i` passa por:
+
+`0 → 1 → 2 → 3 → 4 → 5 → 6`
+
+Quando chega a `6`, a condição `6 < 6` é falsa, e o laço termina.
+
+```java
+System.out.println(carros[i]);
+```
+
+Imprime o elemento correspondente à posição atual.
+
+## Visualização das repetições
+
+| Repetição | `i` | Elemento exibido |
+|---:|---:|---|
+| 1 | 0 | ferrari |
+| 2 | 1 | camaro |
+| 3 | 2 | fusca |
+| 4 | 3 | gol |
+| 5 | 4 | brasilia |
+| 6 | 5 | porche |
+
+---
+
+**Resultado completo**
+
+```text
+Tamanho do array: 6
+Carro: combi
+Carro: gol
+
+-------------------
+Carros
+
+ferrari
+camaro
+fusca
+gol
+brasilia
+porche
+```
+
+O primeiro `Carro: combi` aparece antes da alteração. O segundo `Carro: gol` aparece depois da substituição.
+
+---
+
+# Exercício — Jogo de Carta
+
+Agora vamos utilizar Arrays para sortear uma carta de um baralho.
+
+### Código completo
+
+```java
+package Vetor;
+
+public class JogoCarta {
+
+    public static void main(String[] args) {
+
+        String[] nipes = {
+            "Ouros",
+            "Copas",
+            "Espadas",
+            "Paus"
+        };
+
+        String[] faces = {
+            "Az",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "Valete",
+            "Dama",
+            "Rei"
+        };
+
+        String nipe = nipes[(int) (Math.random() * 4)];
+
+        String face = faces[(int) (Math.random() * faces.length)];
+
+        System.out.println(face + " de " + nipe);
+    }
+}
+```
+
+<text color="success" weight="medium">Correção de nomenclatura:</text> na lista original estava `Valente`. O nome tradicional da carta é `Valete`, então foi corrigido no código.
+
+**Criando os Arrays**
+
+```java
+String[] nipes = {"Ouros", "Copas", "Espadas", "Paus"};
+```
+
+Armazena os quatro naipes de um baralho.
+
+| Índice | Nipe |
+|---:|---|
+| 0 | Ouros |
+| 1 | Copas |
+| 2 | Espadas |
+| 3 | Paus |
+
+```java
+String[] faces = {
+    "Az", "2", "3", "4", "5", "6", "7",
+    "8", "9", "10", "Valete", "Dama", "Rei"
+};
+```
+
+Armazena as treze faces possíveis.
+
+São treze valores: o Ás, os números de 2 a 10 e as três figuras.
+
+---
+
+## Entendendo `Math.random()`
+
+```java
+Math.random()
+```
+
+Gera um número decimal aleatório maior ou igual a zero e menor que um.
+
+Exemplos possíveis:
+
+```text
+0.1254
+0.7231
+0.9842
+0.0017
+```
+
+O valor `1.0` não é incluído.
+
+**Multiplicando por 4**
+
+```java
+Math.random() * 4
+```
+
+O resultado estará entre `0.0` e um valor menor que `4.0`.
+
+Por exemplo:
+
+| Número aleatório | Multiplicado por 4 |
+|---:|---:|
+| 0.10 | 0.40 |
+| 0.30 | 1.20 |
+| 0.60 | 2.40 |
+| 0.90 | 3.60 |
+
+---
+
+**Convertendo para inteiro com `(int)`**
+
+```java
+(int) (Math.random() * 4)
+```
+
+O `(int)` realiza uma conversão de tipo, chamada **casting**, transformando o número decimal em inteiro.
+
+Na conversão de `double` para `int`, as casas decimais são descartadas.
+
+Exemplos:
+
+| Valor decimal | Resultado em `int` |
+|---:|---:|
+| 0.40 | 0 |
+| 1.20 | 1 |
+| 2.40 | 2 |
+| 3.60 | 3 |
+
+Dessa forma, conseguimos gerar índices entre `0` e `3`, que são as posições válidas do Array `nipes`.
+
+---
+
+**Sorteando o naipe**
+
+```java
+String nipe = nipes[(int) (Math.random() * 4)];
+```
+
+Essa linha realiza três operações:
+
+1. Gera um número aleatório.
+2. Converte o resultado para inteiro.
+3. Utiliza o inteiro como índice para acessar um elemento do Array `nipes`.
+
+Exemplo:
+
+Se o número sorteado for `2`, o programa acessará:
+
+```java
+nipes[2]
+```
+
+Resultado:
+
+```text
+Espadas
+```
+
+O valor encontrado é armazenado na variável `nipe`.
+
+---
+
+**Sorteando a face**
+
+```java
+String face = faces[(int) (Math.random() * faces.length)];
+```
+
+Essa linha utiliza a mesma lógica, mas em vez de multiplicar diretamente por `4`, utiliza:
+
+```java
+faces.length
+```
+
+Como o Array possui treze elementos, `faces.length` vale `13`.
+
+O sorteio produzirá um índice entre `0` e `12`.
+
+### Por que usar `faces.length`?
+
+Porque o código se adapta automaticamente ao tamanho do Array.
+
+Se adicionarmos ou removermos elementos, não precisaremos alterar manualmente o número utilizado no sorteio.
+
+Essa é uma prática melhor do que deixar o número fixo.
+
+---
+
+**Exibindo a carta sorteada**
+
+```java
+System.out.println(face + " de " + nipe);
+```
+
+O operador `+` concatena os textos.
+
+Exemplo:
+
+```text
+Rei de Copas
+```
+
+Outros resultados possíveis:
+
+```text
+Az de Ouros
+10 de Espadas
+Dama de Paus
+Valete de Copas
+```
+
+A cada execução, a carta pode ser diferente.
+
+**Observação importante**
+
+Esse código sorteia uma face e um naipe de maneira independente. Portanto, ele pode gerar qualquer combinação de 52 cartas.
+
+Porém, se fizermos vários sorteios consecutivos, uma mesma carta poderá aparecer novamente, pois o programa não controla quais cartas já foram sorteadas.
+
+---
+
+# ArrayList — Vetor Dinâmico
+
+**O que é ArrayList?**
+
+O `ArrayList` é uma estrutura de dados da linguagem Java que permite armazenar vários elementos e alterar seu tamanho dinamicamente.
+
+Diferentemente do Array tradicional, ele pode crescer ou diminuir conforme adicionamos ou removemos elementos.
+
+## Comparação
+
+| Array | ArrayList |
+|---|---|
+| Tamanho fixo. | Tamanho dinâmico. |
+| Usa `length`. | Usa `size()`. |
+| Acessa elementos com `[índice]`. | Acessa elementos com `get(índice)`. |
+| Modifica com `array[índice] = valor`. | Modifica com `set(índice, valor)`. |
+| Não possui `add()` próprio. | Utiliza `add()` para adicionar. |
+| Não possui `remove()` próprio. | Utiliza `remove()` para remover. |
+
+O Array é útil quando sabemos previamente a quantidade de elementos ou quando ela não precisa mudar.
+
+O ArrayList é útil quando a quantidade de elementos pode variar, como listas de contatos, produtos, alunos ou registros.
+
+---
+
+**Criando o projeto ArrayLista**
+
+No Eclipse:
+
+1. Crie uma classe chamada `ArrayLista`.
+2. Utilize o Package `Vetor`.
+3. Importe a biblioteca `ArrayList`.
+4. Escreva o código abaixo.
+
+### Código completo
+
+```java
+package Vetor;
+
+import java.util.ArrayList;
+
+public class ArrayLista {
+
+    public static void main(String[] args) {
+
+        ArrayList<String> contatos = new ArrayList<>();
+
+        // ADICIONANDO DADOS
+        contatos.add("Bruss Loza");
+        contatos.add("11 1234-5678");
+        contatos.add("bruasssloza@email.com");
+
+        contatos.add("Sirlene Sanches");
+        contatos.add("11 1234-1234");
+        contatos.add("sirlenesanches@email.com");
+
+        contatos.add("Leandro Ramos");
+        contatos.add("11 8765-4321");
+        contatos.add("ramos@email.com");
+
+        // SABER O TAMANHO DO ARRAY
+        System.out.println("Tamanho do array: " + contatos.size());
+        System.out.println(contatos);
+
+        // ACHAR ALGUM DADO
+        System.out.println("Email -> Sirlene Sanches: (índice[5]) "
+                + contatos.get(5));
+
+        // TRAZER TODOS OS DADOS
+        System.out.println("");
+        System.out.println("===============================");
+
+        for (int i = 0; i < contatos.size(); i++) {
+            System.out.println(contatos.get(i));
+        }
+    }
+}
+```
+
+---
+
+**Importando a biblioteca**
+
+```java
+import java.util.ArrayList;
+```
+
+O `ArrayList` pertence ao pacote `java.util`.
+
+O `import` permite utilizar a classe `ArrayList` no código sem precisar escrever seu nome completo com o pacote toda vez.
+
+---
+
+**Criando o ArrayList**
+
+```java
+ArrayList<String> contatos = new ArrayList<>();
+```
+
+Vamos entender:
+
+- `ArrayList`: define a estrutura de dados que será utilizada.
+- `<String>`: define que os elementos armazenados serão do tipo String.
+- `contatos`: nome da variável.
+- `new ArrayList<>()`: cria uma nova lista dinâmica.
+
+O uso de `<String>` é chamado de **generics**. Ele define o tipo de elemento que a lista pode armazenar, ajudando a evitar erros de tipo.
+
+Neste caso, a lista armazenará textos.
+
+---
+
+**Adicionando dados com `add()`**
+
+```java
+contatos.add("Bruss Loza");
+contatos.add("11 1234-5678");
+contatos.add("bruasssloza@email.com");
+```
+
+O método `add()` adiciona um elemento ao final da lista.
+
+Cada chamada adiciona um novo elemento e aumenta a quantidade de itens da lista.
+
+Depois de adicionar os três primeiros dados:
+
+| Índice | Elemento |
+|---:|---|
+| 0 | Bruss Loza |
+| 1 | 11 1234-5678 |
+| 2 | bruasssloza@email.com |
+
+Depois são adicionados os dados da Sirlene:
+
+| Índice | Elemento |
+|---:|---|
+| 3 | Sirlene Sanches |
+| 4 | 11 1234-1234 |
+| 5 | sirlenesanches@email.com |
+
+Depois são adicionados os dados do Leandro:
+
+| Índice | Elemento |
+|---:|---|
+| 6 | Leandro Ramos |
+| 7 | 11 8765-4321 |
+| 8 | ramos@email.com |
+
+No final, o ArrayList contém nove elementos.
+
+**Importante:** neste exercício, cada contato ocupa três posições separadas. A lista não está armazenando um contato como um único objeto, mas sim nome, telefone e e-mail como elementos independentes.
+
+---
+
+**Descobrindo o tamanho com `size()`**
+
+```java
+System.out.println("Tamanho do array: " + contatos.size());
+```
+
+O método `size()` retorna a quantidade de elementos existentes no ArrayList.
+
+Como foram adicionados nove elementos:
+
+```text
+Tamanho do array: 9
+```
+
+**Diferença entre `length` e `size()`**
+
+```java
+carros.length
+```
+
+Utilizado no Array.
+
+```java
+contatos.size()
+```
+
+Utilizado no ArrayList.
+
+Não devemos confundir os dois.
+
+---
+
+**Exibindo o ArrayList inteiro**
+
+```java
+System.out.println(contatos);
+```
+
+Quando imprimimos um ArrayList diretamente, o Java apresenta os elementos da lista entre colchetes, separados por vírgulas.
+
+Resultado:
+
+```text
+[Bruss Loza, 11 1234-5678, bruasssloza@email.com, Sirlene Sanches, 11 1234-1234, sirlenesanches@email.com, Leandro Ramos, 11 8765-4321, ramos@email.com]
+```
+
+Essa forma é útil para visualizar rapidamente todos os elementos, mas não é a melhor maneira de formatar os dados para o usuário.
+
+---
+
+**Encontrando um elemento com `get()`**
+
+```java
+contatos.get(5)
+```
+
+O método `get()` permite acessar um elemento utilizando seu índice.
+
+No exercício, o índice `5` contém:
+
+```text
+sirlenesanches@email.com
+```
+
+Por isso:
+
+```java
+System.out.println("Email -> Sirlene Sanches: (índice[5]) "
+        + contatos.get(5));
+```
+
+Resultado:
+
+```text
+Email -> Sirlene Sanches: (índice[5]) sirlenesanches@email.com
+```
+
+**Cuidado com os índices**
+
+Se tentarmos acessar uma posição que não existe, ocorrerá um erro chamado:
+
+```text
+IndexOutOfBoundsException
+```
+
+Por exemplo, uma lista com nove elementos possui índices de `0` até `8`.
+
+Acessar `contatos.get(9)` provocará um erro.
+
+---
+
+## Percorrendo o ArrayList com `for`
+
+```java
+for (int i = 0; i < contatos.size(); i++) {
+    System.out.println(contatos.get(i));
+}
+```
+
+O funcionamento é parecido com o `for` utilizado no Array.
+
+A diferença é que:
+
+- No Array, utilizamos `carros.length`.
+- No ArrayList, utilizamos `contatos.size()`.
+- No Array, acessamos com `carros[i]`.
+- No ArrayList, acessamos com `contatos.get(i)`.
+
+O laço começa em zero, percorre todos os índices existentes e imprime cada elemento.
+
+Resultado:
+
+```text
+Bruss Loza
+11 1234-5678
+bruasssloza@email.com
+Sirlene Sanches
+11 1234-1234
+sirlenesanches@email.com
+Leandro Ramos
+11 8765-4321
+ramos@email.com
+```
+
+---
+
+## Outros métodos importantes do ArrayList
+
+**Adicionar**
+
+```java
+contatos.add("Novo contato");
+```
+
+Adiciona um elemento ao final da lista.
+
+**Consultar**
+
+```java
+contatos.get(0);
+```
+
+Retorna o elemento que está no índice zero.
+
+**Modificar**
+
+```java
+contatos.set(0, "Novo nome");
+```
+
+Substitui o elemento que está no índice zero.
+
+**Remover**
+
+```java
+contatos.remove(0);
+```
+
+Remove o elemento que está no índice zero.
+
+**Verificar quantidade**
+
+```java
+contatos.size();
+```
+
+Retorna a quantidade de elementos.
+
+**Verificar se existe um elemento**
+
+```java
+contatos.contains("Bruss Loza");
+```
+
+Retorna `true` se o elemento estiver na lista e `false` caso contrário.
+
+Esses métodos são fundamentais para trabalhar com listas dinâmicas em Java.
+
+---
+
+**Encerrando o projeto Vetor**
+
+Depois de finalizar os exercícios:
+
+1. Clique com o botão direito no projeto `Vetor`.
+2. Selecione `Close Project`.
+
+Agora será iniciado outro projeto, voltado para interface gráfica e futuramente integração com banco de dados.
+
+---
+
+# Introdução ao projeto BLPVD
+
+Nesta etapa da aula, vamos criar um novo projeto Java chamado `blpvd`.
+
+O objetivo inicial é criar uma janela gráfica utilizando o **Swing**, com auxílio do **WindowBuilder**, e instalar a biblioteca **FlatLaf** para personalização visual.
+
+**Tecnologias utilizadas**
+
+| Tecnologia | Função |
+|---|---|
+| Java | Linguagem utilizada para desenvolver a aplicação. |
+| Swing | Biblioteca Java para criação de interfaces gráficas. |
+| JFrame | Estrutura principal de uma janela gráfica. |
+| WindowBuilder | Ferramenta visual para criar interfaces no Eclipse. |
+| FlatLaf | Biblioteca para personalizar a aparência dos componentes Swing. |
+
+---
+
+## Criando o projeto BLPVD no Eclipse
+
+**Passo 1 — Criar um Java Project**
+
+No Eclipse:
+
+1. Crie um novo `Java Project`.
+2. Coloque o nome:
+
+```text
+blpvd
+```
+
+3. Finalize a criação do projeto.
+
+---
+
+**Passo 2 — Criar o Package `view`**
+
+Dentro do projeto `blpvd`, crie um Package chamado:
+
+```text
+view
+```
+
+O nome `view` significa visualização.
+
+É comum utilizar esse nome para organizar as classes responsáveis pelas telas e interfaces gráficas da aplicação.
+
+---
+
+**Criando a janela com WindowBuilder**
+
+O WindowBuilder permite criar interfaces gráficas utilizando uma ferramenta visual, facilitando a construção de janelas e componentes.
+
+**Passos**
+
+1. Clique com o botão direito no Package `view`.
+2. Selecione `New`.
+3. Selecione `Other`.
+4. Procure por `WindowBuilder`.
+5. Entre em `Swing Designer`.
+6. Selecione `JFrame`.
+7. Clique duas vezes na opção.
+8. No campo `Name`, coloque:
+
+```text
+Main
+```
+
+A classe será criada com o nome `Main`.
+
+O Eclipse gerará uma estrutura de código para a janela.
+
+**O que é JFrame?**
+
+O `JFrame` é uma classe do Swing utilizada para criar uma janela principal de uma aplicação desktop.
+
+É a estrutura que pode conter botões, campos de texto, menus, tabelas e outros componentes.
+
+Exemplos de aplicações que podem utilizar JFrame:
+
+- Sistema de cadastro.
+- Sistema de vendas.
+- Controle de estoque.
+- Sistema de biblioteca.
+- Aplicação de gerenciamento.
+
+---
+
+**Alternando entre Source e Design**
+
+Na parte inferior do editor, haverá opções como:
+
+- `Source`
+- `Design`
+
+**Source**
+
+Exibe o código Java da interface.
+
+É onde podemos visualizar e modificar a programação da janela.
+
+**Design**
+
+Exibe a interface gráfica visualmente.
+
+Permite posicionar e configurar componentes sem precisar construir toda a interface manualmente por código.
+
+O WindowBuilder trabalha com essas duas visualizações, permitindo que as alterações visuais sejam representadas no código Java.
+
+---
+
+# Instalando a biblioteca FlatLaf
+
+**O que é FlatLaf?**
+
+O FlatLaf é uma biblioteca que permite modificar a aparência dos componentes Swing, proporcionando uma interface mais moderna.
+
+O Swing possui uma aparência padrão que pode ser modificada utilizando diferentes estilos.
+
+O FlatLaf permite utilizar estilos visuais, como temas claros e escuros.
+
+## Passo 1 — Baixar o arquivo
+
+Baixe o arquivo da biblioteca:
+
+```text
+flatlaf.jar
+```
+
+Um arquivo `.jar` é um pacote utilizado no Java para reunir classes, recursos e componentes que podem ser utilizados em aplicações.
+
+**Passo 2 — Criar a pasta `lib`**
+
+No Eclipse:
+
+1. Clique com o botão direito no projeto `blpvd`.
+2. Selecione `New`.
+3. Selecione `Folder`.
+4. Coloque o nome:
+
+```text
+lib
+```
+
+5. Clique em `Finish`.
+
+A pasta `lib` será utilizada para armazenar bibliotecas externas do projeto.
+
+**Passo 3 — Colocar o FlatLaf na pasta**
+
+Arraste o arquivo `flatlaf.jar` para dentro da pasta `lib`.
+
+A estrutura ficará semelhante a:
+
+```text
+blpvd
+│
+├── src
+│   └── view
+│       └── Main.java
+│
+└── lib
+    └── flatlaf.jar
+```
+
+**Passo 4 — Adicionar ao Build Path**
+
+1. Clique com o botão direito no arquivo `flatlaf.jar`.
+2. Selecione `Build Path`.
+3. Clique em `Add to Build Path`.
+
+O Eclipse adicionará a biblioteca ao caminho de compilação do projeto.
+
+**O que é Build Path?**
+
+O Build Path define quais bibliotecas e recursos o projeto Java pode utilizar durante a compilação e execução.
+
+Quando adicionamos o FlatLaf ao Build Path, o Java passa a reconhecer suas classes, permitindo utilizá-las no código.
+
+**Importante:** colocar um arquivo `.jar` na pasta do projeto não significa automaticamente que o Java está utilizando essa biblioteca. É necessário adicioná-la ao Build Path ou configurar o projeto de outra maneira.
+
+---
+
+**Configurando o tamanho da janela**
+
+Na visualização `Design`, clique no `JFrame` principal.
+
+Nas propriedades, configure o tamanho da janela para:
+
+```text
+Width: 800
+Height: 600
+```
+
+Isso define as dimensões da janela.
+
+Uma janela de 800 × 600 possui:
+
+- 800 pixels de largura.
+- 600 pixels de altura.
+
+---
+
+**Desativando o redimensionamento**
+
+Nas propriedades do `JFrame`, procure:
+
+```text
+resizable
+```
+
+Altere o valor para:
+
+```text
+false
+```
+
+Isso impede que o usuário altere manualmente o tamanho da janela arrastando suas bordas.
+
+**Comparação**
+
+| Valor | Comportamento |
+|---|---|
+| `true` | Permite redimensionar a janela. |
+| `false` | Impede redimensionar a janela. |
+
+---
+
+**Adicionando um ícone à janela**
+
+Agora vamos configurar um ícone para a janela da aplicação.
+
+**Passos**
+
+1. Procure uma imagem com resolução de `64 × 64` pixels.
+2. Clique no `JFrame` na visualização Design.
+3. Nas propriedades, procure:
+
+```text
+iconImage
+```
+
+4. Clique nos três pontos (`...`).
+5. Selecione a primeira opção, conforme a configuração apresentada na aula.
+6. Procure e selecione a imagem.
+7. Confirme clicando em `OK`.
+
+**O que é `iconImage`?**
+
+É a propriedade que define a imagem utilizada como ícone da janela.
+
+O ícone pode aparecer na barra de título, na barra de tarefas ou em outros locais, dependendo do sistema operacional e da configuração da janela.
+
+A imagem de 64 × 64 pixels é uma dimensão recomendada para o exercício, mas não é uma exigência universal do Java.
+
+---
+
+**Organização inicial do projeto BLPVD**
+
+Ao final dessa etapa, a estrutura do projeto deve estar semelhante a:
+
+```text
+blpvd
+│
+├── src
+│   └── view
+│       └── Main.java
+│
+├── lib
+│   └── flatlaf.jar
+│
+└── Referenced Libraries
+    └── flatlaf.jar
+```
+
+A pasta `src` contém o código-fonte Java.
+
+A pasta `view` organiza as classes relacionadas à interface.
+
+A pasta `lib` armazena a biblioteca externa.
+
+`Referenced Libraries` representa as bibliotecas reconhecidas e adicionadas ao projeto pelo Eclipse.
+
+---
+
+**O que será desenvolvido posteriormente?**
+
+A aula está preparando o ambiente para um sistema Java com interface gráfica e conexão com banco de dados.
+
+Até aqui, foram trabalhados:
+
+- Arrays.
+- ArrayList.
+- Índices.
+- Manipulação de elementos.
+- Laços de repetição para percorrer estruturas.
+- Sorteio de elementos com `Math.random()`.
+- Criação de projetos Java no Eclipse.
+- Criação de Packages e Classes.
+- Introdução ao Swing.
+- Criação de uma janela com JFrame.
+- Utilização do WindowBuilder.
+- Instalação de bibliotecas externas com `.jar`.
+- Configuração de propriedades de uma janela.
+
+Ainda não foi realizada a conexão com o banco de dados neste trecho da aula. A estrutura está sendo preparada para as próximas etapas.
+
+---
+
+**Resumo Relâmpago**
+
+1. Array é uma estrutura que armazena vários valores e possui tamanho fixo.
+2. Os índices de Arrays e ArrayLists começam em `0`.
+3. `length` informa a quantidade de elementos de um Array.
+4. `carros[3]` acessa o elemento que está no índice 3.
+5. Arrays podem ter seus elementos modificados, mas não seu tamanho original.
+6. ArrayList é uma estrutura dinâmica que pode crescer e diminuir.
+7. `add()`, `get()`, `set()`, `remove()` e `size()` são métodos importantes do ArrayList.
+8. `Math.random()` gera valores aleatórios, e o casting `(int)` converte o resultado em inteiro.
+9. Swing e JFrame permitem criar interfaces gráficas, enquanto WindowBuilder facilita a construção visual.
+10. FlatLaf é uma biblioteca de aparência para Swing, e deve ser adicionada ao Build Path para ser utilizada no projeto.
+
+---
+
+# JDBC, MySQL e Interface Gráfica (BL-PDV)
+
+**Configurando o título da janela**
+
+Continuando a configuração do `JFrame` no WindowBuilder:
+
+1. Clique na janela principal na aba `Design`.
+2. Procure a propriedade `title`.
+3. Clique nos três pontos.
+4. Digite o título:
+
+```text
+BL-PDV
+```
+
+5. Clique em `OK`.
+
+A propriedade `title` define o título que será exibido na barra superior da janela.
+
+---
+
+# JDBC — Conexão entre Java e Banco de Dados
+
+**O que é JDBC?**
+
+**JDBC (Java Database Connectivity)** é uma API do Java que permite que aplicações Java se comuniquem com bancos de dados.
+
+Por meio do JDBC, um programa Java pode:
+
+- Conectar-se a um banco de dados.
+- Executar comandos SQL.
+- Consultar informações.
+- Inserir registros.
+- Alterar dados.
+- Excluir registros.
+- Receber resultados das consultas.
+
+Por exemplo, um sistema de ponto de venda (PDV) pode utilizar Java para cadastrar produtos, consultar preços, registrar vendas e armazenar informações no MySQL.
+
+**Como funciona a comunicação?**
+
+<box border radius="lg" padding={3} gap={1}>
+  <box background="#DCEBFA" theme="light" padding={2} radius="md" align="center">
+    **Aplicação Java — BL-PDV**
+    <caption>Interface gráfica e código do sistema</caption>
+  </box>
+  <box align="center">
+    <icon name="arrow-down" size="xl"/>
+  </box>
+  <box background="#E7E1F5" theme="light" padding={2} radius="md" align="center">
+    **JDBC + MySQL Connector/J**
+    <caption>API e driver de comunicação</caption>
+  </box>
+  <box align="center">
+    <icon name="arrow-down" size="xl"/>
+  </box>
+  <box background="#DDEBDD" theme="light" padding={2} radius="md" align="center">
+    **Banco de Dados MySQL**
+    <caption>Armazenamento e execução de SQL</caption>
+  </box>
+</box>
+
+O Java utiliza o JDBC para solicitar operações ao banco de dados. O driver do MySQL traduz a comunicação necessária para que a aplicação consiga trabalhar com o banco.
+
+## Principais componentes do JDBC
+
+Na aula foram apresentados componentes relacionados à conexão:
+
+| Classe/Interface | Função |
+|---|---|
+| `DriverManager` | Gerencia os drivers e ajuda a estabelecer conexões. |
+| `Connection` | Representa uma conexão estabelecida com o banco de dados. |
+| `Statement` | Executa instruções SQL. |
+| `ResultSet` | Armazena os resultados de consultas SQL, permitindo percorrê-los. |
+
+Esses componentes serão utilizados conforme o sistema for desenvolvido.
+
+---
+
+## Instalando o MySQL Connector/J
+
+**O que é MySQL Connector/J?**
+
+O **MySQL Connector/J** é o driver JDBC oficial para comunicação entre aplicações Java e bancos de dados MySQL.
+
+O Java possui a API JDBC, mas precisa do driver correspondente para se comunicar adequadamente com o MySQL.
+
+Pense no JDBC como uma linguagem comum de comunicação e no Connector/J como o componente que permite ao Java conversar especificamente com o MySQL.
+
+## Passo a passo da instalação
+
+**Acessar o site do MySQL**
+
+No navegador:
+
+1. Entre no site oficial do MySQL.
+2. Acesse `Downloads`.
+3. Selecione `MySQL Community (GPL)`.
+4. Procure por `Connector/J`.
+
+**Selecionar a versão**
+
+Na aula, foi utilizada a versão:
+
+```text
+8.4.0
+```
+
+Selecione a plataforma:
+
+```text
+Platform Independent
+```
+
+Essa opção permite baixar o pacote que não está limitado a um sistema operacional específico.
+
+**Baixar e extrair**
+
+Baixe o arquivo ZIP e extraia seu conteúdo.
+
+Dentro da pasta extraída, procure o arquivo:
+
+```text
+mysql-connector-j-8.4.0.jar
+```
+
+A extensão `.jar` representa um pacote Java que contém classes e recursos necessários para a biblioteca.
+
+**Mostrar as extensões de arquivos no Windows**
+
+Caso o Windows não esteja mostrando `.jar`:
+
+1. Abra o Explorador de Arquivos.
+2. Clique em `Visualizar`.
+3. Entre em `Mostrar`.
+4. Marque `Extensões de nome de arquivos`.
+
+Assim será possível identificar o arquivo correto.
+
+## Adicionar o Connector/J ao projeto
+
+No Eclipse:
+
+1. Abra o projeto `blpvd`.
+2. Arraste o arquivo `mysql-connector-j-8.4.0.jar` para a pasta `lib`.
+3. Clique com o botão direito no arquivo.
+4. Selecione `Build Path`.
+5. Clique em `Add to Build Path`.
+
+O driver passará a fazer parte das bibliotecas utilizadas pelo projeto.
+
+## Estrutura atual do projeto
+
+```text
+blpvd
+│
+├── src
+│   └── view
+│       └── Main.java
+│
+├── lib
+│   ├── flatlaf.jar
+│   └── mysql-connector-j-8.4.0.jar
+│
+└── Referenced Libraries
+    ├── flatlaf.jar
+    └── mysql-connector-j-8.4.0.jar
+```
+
+---
+
+## Criando o banco de dados no MySQL Workbench
+
+Agora vamos preparar o banco de dados que será utilizado pelo sistema Java.
+
+Abra o MySQL Workbench e conecte-se à conexão que já estava sendo utilizada nas aulas.
+
+**Criando o banco**
+
+Execute o comando:
+
+```sql
+CREATE DATABASE blpdv
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+```
+
+**Explicação**
+
+- `CREATE DATABASE`: cria um banco de dados.
+- `blpdv`: nome do banco de dados.
+- `DEFAULT CHARACTER SET utf8`: define a codificação padrão.
+- `DEFAULT COLLATE utf8_general_ci`: define a regra de comparação e ordenação de textos.
+
+A collation `utf8_general_ci` é uma configuração que permite comparações de texto sem diferenciar maiúsculas e minúsculas em muitos casos.
+
+> **Atenção ao nome:** mantenha o nome do banco exatamente igual em todos os lugares. Nesta aula, utilizaremos `blpdv` no SQL e na URL do Java.
+
+**Selecionando o banco**
+
+```sql
+USE blpdv;
+```
+
+O comando `USE` seleciona o banco de dados que será utilizado nos comandos SQL seguintes.
+
+Assim, não será necessário escrever o nome do banco antes de cada tabela.
+
+---
+
+## Criando a tabela fornecedores
+
+Execute:
+
+```sql
+CREATE TABLE fornecedores (
+    idFornecedor INT AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL,
+    fone VARCHAR(20) NOT NULL,
+    email VARCHAR(50),
+    site VARCHAR(100),
+    PRIMARY KEY (idFornecedor)
+) DEFAULT CHARSET = utf8;
+```
+
+**Entendendo a estrutura da tabela**
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| `idFornecedor` | `INT` | Identificador numérico do fornecedor. |
+| `nome` | `VARCHAR(50)` | Nome do fornecedor, com até 50 caracteres. |
+| `fone` | `VARCHAR(20)` | Telefone do fornecedor. |
+| `email` | `VARCHAR(50)` | E-mail do fornecedor. |
+| `site` | `VARCHAR(100)` | Endereço do site do fornecedor. |
+
+**`INT`**
+
+Armazena números inteiros.
+
+**`AUTO_INCREMENT`**
+
+Faz o MySQL gerar automaticamente um novo número para o identificador conforme os registros são inseridos.
+
+Exemplo:
+
+| idFornecedor | nome |
+|---:|---|
+| 1 | Fornecedor A |
+| 2 | Fornecedor B |
+| 3 | Fornecedor C |
+
+Não precisamos inserir manualmente o identificador em cada cadastro.
+
+**`VARCHAR(n)`**
+
+Armazena textos com tamanho variável, limitado ao número definido.
+
+Por exemplo:
+
+```sql
+nome VARCHAR(50)
+```
+
+Permite armazenar um texto com até 50 caracteres.
+
+**`NOT NULL`**
+
+Indica que o campo precisa receber um valor, não podendo ficar nulo.
+
+Na tabela:
+
+- `nome` é obrigatório.
+- `fone` é obrigatório.
+- `email` pode ficar sem valor.
+- `site` pode ficar sem valor.
+
+**`PRIMARY KEY`**
+
+Define a chave primária da tabela.
+
+O campo `idFornecedor` identifica cada fornecedor de forma única. Dois fornecedores não podem possuir a mesma chave primária.
+
+---
+
+## Criando a classe Database
+
+Agora voltaremos ao Eclipse para criar a classe responsável pela conexão com o banco de dados.
+
+**Passo a passo**
+
+1. Abra o projeto `blpvd`.
+2. Dentro de `src`, crie um Package chamado:
+
+```text
+database
+```
+
+3. Dentro dele, crie uma classe chamada:
+
+```text
+Database
+```
+
+Essa classe será responsável por centralizar as informações e os métodos de conexão com o MySQL.
+
+### Código inicial
+
+```java
+package database;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class Database {
+
+    // INFORMAÇÕES DO BANCO DE DADOS
+    private String driver = "com.mysql.cj.jdbc.Driver";
+    private String url = "jdbc:mysql://localhost/blpdv";
+    private String user = "root";
+    private String password = "";
+
+    public Connection conectar() {
+        try {
+            Class.forName(driver);
+            return DriverManager.getConnection(url, user, password);
+
+        } catch (Exception e) {
+            System.out.println(e);
+            return null;
+        }
+    }
+}
+```
+
+---
+
+**Entendendo o código Database**
+
+**Importando as classes**
+
+```java
+import java.sql.Connection;
+import java.sql.DriverManager;
+```
+
+**`Connection`**
+
+Representa a conexão com o banco de dados.
+
+Quando a conexão é estabelecida, podemos utilizá-la para realizar operações SQL.
+
+**`DriverManager`**
+
+É uma classe responsável por gerenciar os drivers JDBC e fornecer conexões com bancos de dados.
+
+---
+
+**Informações de conexão**
+
+```java
+private String driver = "com.mysql.cj.jdbc.Driver";
+```
+
+Armazena o nome da classe do driver JDBC do MySQL.
+
+O Connector/J disponibiliza essa classe para que a aplicação Java possa utilizar o driver.
+
+---
+
+```java
+private String url = "jdbc:mysql://localhost/blpdv";
+```
+
+A URL informa ao Java como localizar o banco de dados.
+
+Vamos separar:
+
+| Parte | Significado |
+|---|---|
+| `jdbc` | Indica o uso da API JDBC. |
+| `mysql` | Indica o banco de dados MySQL. |
+| `localhost` | Indica que o servidor está na própria máquina. |
+| `blpdv` | Nome do banco de dados que será acessado. |
+
+Se o MySQL estiver instalado no próprio computador, `localhost` representa a máquina local.
+
+---
+
+```java
+private String user = "root";
+```
+
+Define o usuário que será utilizado para acessar o banco de dados.
+
+Neste caso, o usuário é `root`.
+
+---
+
+```java
+private String password = "";
+```
+
+Define a senha do usuário.
+
+Na configuração utilizada em aula, a senha está vazia.
+
+Em outros ambientes, o usuário pode possuir uma senha, e ela deverá ser informada corretamente.
+
+**Segurança:** em aplicações reais, não é recomendado manter credenciais diretamente no código-fonte.
+
+---
+
+## Método `conectar()`
+
+```java
+public Connection conectar() {
+    try {
+        Class.forName(driver);
+        return DriverManager.getConnection(url, user, password);
+
+    } catch (Exception e) {
+        System.out.println(e);
+        return null;
+    }
+}
+```
+
+Esse método tenta estabelecer uma conexão com o banco de dados.
+
+**`public Connection conectar()`**
+
+- `public`: permite que outras classes acessem o método.
+- `Connection`: define o tipo de retorno.
+- `conectar()`: nome do método.
+
+Se a conexão for estabelecida, ele retorna um objeto `Connection`.
+
+Se ocorrer uma falha, retorna `null`.
+
+---
+
+## Bloco `try`
+
+```java
+try {
+```
+
+O `try` contém instruções que podem gerar exceções.
+
+Como a conexão depende de várias condições, como banco ativo, driver instalado e credenciais corretas, existe a possibilidade de ocorrer um erro.
+
+---
+
+## Carregando o driver
+
+```java
+Class.forName(driver);
+```
+
+Solicita o carregamento da classe do driver JDBC especificada pela variável `driver`.
+
+No projeto, o nome é:
+
+```text
+com.mysql.cj.jdbc.Driver
+```
+
+Essa classe pertence ao MySQL Connector/J.
+
+**Observação:** em versões modernas do JDBC, o driver normalmente é carregado automaticamente quando está disponível no classpath. O comando `Class.forName()` ainda é utilizado em muitos exemplos didáticos e pode ser mantido na aula.
+
+---
+
+## Estabelecendo a conexão
+
+```java
+return DriverManager.getConnection(url, user, password);
+```
+
+O `DriverManager` tenta estabelecer a conexão utilizando:
+
+- URL.
+- Usuário.
+- Senha.
+
+Se conseguir, retorna um objeto `Connection`.
+
+Esse objeto representa a conexão que poderá ser utilizada pela aplicação.
+
+---
+
+**Tratando erros**
+
+```java
+catch (Exception e) {
+    System.out.println(e);
+    return null;
+}
+```
+
+Se ocorrer algum erro:
+
+1. O programa entra no `catch`.
+2. O erro é exibido no console.
+3. O método retorna `null`.
+
+O retorno `null` indica que não foi possível obter uma conexão válida.
+
+Exemplos de problemas:
+
+- Banco de dados inexistente.
+- MySQL desligado.
+- Driver não instalado.
+- Usuário incorreto.
+- Senha incorreta.
+- Problema de rede.
+
+---
+
+## Criando o método testarConexao()
+
+Agora vamos adicionar um método que verifica se a conexão com o MySQL está funcionando.
+
+Código atualizado:
+
+```java
+package database;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class Database {
+
+    // INFORMAÇÕES DO BANCO DE DADOS
+    private String driver = "com.mysql.cj.jdbc.Driver";
+    private String url = "jdbc:mysql://localhost/blpdv";
+    private String user = "root";
+    private String password = "";
+
+    public Connection conectar() {
+        try {
+            Class.forName(driver);
+            return DriverManager.getConnection(url, user, password);
+
+        } catch (Exception e) {
+            System.out.println(e);
+            return null;
+        }
+    }
+
+    // MÉTODO PARA TESTAR A CONEXÃO COM O BANCO (STATUS)
+    public boolean testarConexao() {
+        Connection con = conectar();
+
+        if (con == null) {
+            return false;
+        }
+
+        try {
+            con.close();
+            return true;
+
+        } catch (Exception e) {
+            System.out.println(e);
+            return false;
+        }
+    }
+}
+```
+
+## Criando a conexão
+
+```java
+Connection con = conectar();
+```
+
+Chama o método `conectar()` e guarda o resultado na variável `con`.
+
+Se a conexão funcionar, `con` receberá um objeto Connection.
+
+Se falhar, `con` receberá `null`.
+
+---
+
+## Verificando se a conexão falhou
+
+```java
+if (con == null) {
+    return false;
+}
+```
+
+Verifica se a variável `con` está vazia, ou seja, se não recebeu uma conexão válida.
+
+Se estiver `null`, o método retorna:
+
+```java
+false
+```
+
+Isso representa que o teste de conexão falhou.
+
+O método termina imediatamente, sem tentar fechar uma conexão inexistente.
+
+---
+
+## Fechando a conexão
+
+```java
+con.close();
+```
+
+Fecha a conexão que foi aberta durante o teste.
+
+Como o objetivo é apenas verificar se o banco está acessível, não precisamos manter essa conexão aberta.
+
+Fechar conexões evita desperdício de recursos.
+
+---
+
+## Retornando `true`
+
+```java
+return true;
+```
+
+Se a conexão foi estabelecida e conseguiu ser fechada sem gerar uma exceção, o método retorna `true`.
+
+Neste exercício, isso representa que o teste de conexão foi bem-sucedido.
+
+---
+
+## Tratando erros ao fechar
+
+```java
+catch (Exception e) {
+    System.out.println(e);
+    return false;
+}
+```
+
+Caso ocorra um erro durante o fechamento da conexão:
+
+- O erro é exibido.
+- O método retorna `false`.
+
+**Resumo do funcionamento**
+
+| Situação | Retorno |
+|---|---|
+| Não conseguiu conectar | `false` |
+| Conseguiu conectar e fechar | `true` |
+| Erro ao fechar | `false` |
+
+---
+
+## Atualizando a classe Main
+
+Agora vamos utilizar o método `testarConexao()` na interface gráfica para mostrar o status do banco de dados.
+
+### Código completo atualizado
+
+```java
+package view;
+
+import java.awt.EventQueue;
+import java.awt.Toolkit;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+import com.formdev.flatlaf.FlatLightLaf;
+
+import database.Database;
+import javax.swing.JLabel;
+import javax.swing.ImageIcon;
+import java.awt.Font;
+import java.awt.Color;
+import javax.swing.SwingConstants;
+
+public class Main extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+
+    // CRIAÇÃO
+    Database db = new Database();
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        // USO DA BIBLIOTECA FLATLAF (SWING MODERNO)
+        FlatLightLaf.setup();
+
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Main frame = new Main();
+                    frame.setVisible(true);
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /**
+     * Create the frame.
+     */
+    public Main() {
+
+        setTitle("BL-PDV");
+
+        setIconImage(
+                Toolkit.getDefaultToolkit().getImage(
+                        Main.class.getResource("/img/blpvd.png")
+                )
+        );
+
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 600);
+
+        contentPane = new JPanel();
+        contentPane.setForeground(Color.RED);
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+
+        JLabel lblDataBase = new JLabel("");
+        lblDataBase.setIcon(
+                new ImageIcon(Main.class.getResource("/img/banco.jpg"))
+        );
+        lblDataBase.setBounds(10, 523, 15, 23);
+        contentPane.add(lblDataBase);
+
+        JLabel lblMysql = new JLabel("Bruss");
+        lblMysql.setBounds(26, 538, 26, 8);
+        contentPane.add(lblMysql);
+
+        JLabel lblStatus = new JLabel("•");
+        lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+        lblStatus.setForeground(Color.RED);
+        lblStatus.setFont(new Font("Tahoma", Font.PLAIN, 16));
+        lblStatus.setBounds(56, 538, 7, 8);
+        contentPane.add(lblStatus);
+
+        if (db.testarConexao() == true) {
+
+            System.out.println("Banco Conectado");
+
+            lblMysql.setText("MySQL Conectado");
+            lblStatus.setForeground(Color.GREEN);
+
+        } else {
+
+            System.out.println("Erro na Conexão");
+
+            lblMysql.setText("MySQL Desconectado");
+            lblStatus.setForeground(Color.RED);
+        }
+    }
+}
+```
+
+---
+
+**Entendendo as alterações da Main**
+
+**Importando os componentes**
+
+```java
+import javax.swing.JLabel;
+import javax.swing.ImageIcon;
+import java.awt.Font;
+import java.awt.Color;
+import javax.swing.SwingConstants;
+```
+
+Essas importações permitem utilizar os novos elementos visuais.
+
+| Classe | Função |
+|---|---|
+| `JLabel` | Exibe textos ou imagens. |
+| `ImageIcon` | Representa uma imagem que pode ser utilizada em componentes Swing. |
+| `Font` | Define características da fonte, como tamanho e estilo. |
+| `Color` | Define cores. |
+| `SwingConstants` | Fornece constantes para alinhamentos, como centralização. |
+
+---
+
+## Criando o objeto Database
+
+```java
+Database db = new Database();
+```
+
+Cria um objeto da classe `Database`.
+
+Esse objeto permite acessar os métodos que foram definidos na classe Database.
+
+Por exemplo:
+
+```java
+db.conectar();
+```
+
+ou:
+
+```java
+db.testarConexao();
+```
+
+A variável `db` será utilizada para verificar o estado da conexão com o banco.
+
+---
+
+## Configurando o FlatLaf
+
+```java
+FlatLightLaf.setup();
+```
+
+Inicializa o tema claro da biblioteca FlatLaf.
+
+Isso altera a aparência visual dos componentes Swing para utilizar o estilo da biblioteca.
+
+Esse comando é executado antes da criação da janela.
+
+---
+
+**Criando a janela**
+
+```java
+Main frame = new Main();
+frame.setVisible(true);
+```
+
+A primeira linha cria um objeto da classe `Main`, que é a própria janela.
+
+A segunda linha torna a janela visível.
+
+Sem `setVisible(true)`, a janela seria criada, mas não apareceria na tela.
+
+---
+
+**Configurando o título**
+
+```java
+setTitle("BL-PDV");
+```
+
+Define o título da janela.
+
+---
+
+**Configurando o ícone da janela**
+
+```java
+setIconImage(
+    Toolkit.getDefaultToolkit().getImage(
+        Main.class.getResource("/img/blpvd.png")
+    )
+);
+```
+
+Esse comando utiliza a imagem armazenada no projeto para definir o ícone da janela.
+
+**`Toolkit`**
+
+```java
+Toolkit.getDefaultToolkit()
+```
+
+Obtém o Toolkit padrão do ambiente gráfico, que fornece funcionalidades relacionadas ao sistema de interface.
+
+**`getImage()`**
+
+```java
+.getImage(...)
+```
+
+Obtém uma imagem a partir do caminho informado.
+
+**`Main.class.getResource()`**
+
+```java
+Main.class.getResource("/img/blpvd.png")
+```
+
+Localiza um recurso dentro do projeto.
+
+O caminho:
+
+```text
+/img/blpvd.png
+```
+
+indica que a imagem está dentro da pasta `img`, localizada na raiz dos recursos do projeto.
+
+---
+
+## Criando o painel principal
+
+```java
+contentPane = new JPanel();
+contentPane.setForeground(Color.RED);
+contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+setContentPane(contentPane);
+contentPane.setLayout(null);
+```
+
+**`JPanel`**
+
+O `JPanel` é um painel utilizado para organizar e agrupar componentes dentro da janela.
+
+É nele que serão colocados os Labels, botões, campos de texto e outros elementos.
+
+**`setForeground(Color.RED)`**
+
+Define a cor de primeiro plano do painel.
+
+No caso de um painel sem texto, essa configuração pode não produzir uma alteração visual perceptível.
+
+**`EmptyBorder`**
+
+```java
+new EmptyBorder(5, 5, 5, 5)
+```
+
+Cria uma borda vazia com espaçamento interno.
+
+Os valores representam:
+
+```text
+topo, esquerda, inferior, direita
+```
+
+Neste exemplo, são cinco pixels em cada lado.
+
+**`setContentPane(contentPane)`**
+
+Define o painel como o conteúdo principal da janela.
+
+**`setLayout(null)`**
+
+Desativa o gerenciador de layout do painel.
+
+Nesse modo, os componentes são posicionados manualmente utilizando coordenadas e dimensões com `setBounds()`.
+
+**Cuidado**
+
+Utilizar `setLayout(null)` pode facilitar a montagem inicial pelo WindowBuilder, mas torna a interface mais dependente das posições e dimensões fixas.
+
+Em projetos maiores, gerenciadores de layout costumam facilitar a adaptação da interface a diferentes tamanhos de tela.
+
+---
+
+## Criando o indicador visual do banco
+
+**JLabel para o ícone**
+
+```java
+JLabel lblDataBase = new JLabel("");
+```
+
+Cria um Label vazio, que será utilizado para exibir o ícone do banco de dados.
+
+**`JLabel`**
+
+Um JLabel é um componente Swing utilizado para exibir textos, imagens ou ambos.
+
+---
+
+```java
+lblDataBase.setIcon(
+    new ImageIcon(Main.class.getResource("/img/banco.jpg"))
+);
+```
+
+Define a imagem que será exibida no Label.
+
+O `ImageIcon` transforma o recurso de imagem em um objeto que pode ser utilizado pelo Swing.
+
+---
+
+```java
+lblDataBase.setBounds(10, 523, 15, 23);
+```
+
+Define a posição e o tamanho do componente.
+
+| Valor | Significado |
+|---|---|
+| `10` | Posição X. |
+| `523` | Posição Y. |
+| `15` | Largura. |
+| `23` | Altura. |
+
+---
+
+```java
+contentPane.add(lblDataBase);
+```
+
+Adiciona o Label ao painel principal.
+
+Sem essa linha, o componente não seria incluído na janela.
+
+---
+
+**JLabel para o texto MySQL**
+
+```java
+JLabel lblMysql = new JLabel("Bruss");
+```
+
+Cria um Label que inicialmente possui o texto `Bruss`.
+
+Esse texto será substituído posteriormente pelo status da conexão.
+
+```java
+lblMysql.setBounds(26, 538, 26, 8);
+contentPane.add(lblMysql);
+```
+
+Define as dimensões e adiciona o componente à interface.
+
+---
+
+**JLabel para o indicador de status**
+
+```java
+JLabel lblStatus = new JLabel("•");
+```
+
+Cria um Label contendo um pequeno ponto.
+
+Esse ponto será utilizado como indicador visual da conexão.
+
+**Cor vermelha**
+
+```java
+lblStatus.setForeground(Color.RED);
+```
+
+Define a cor do texto como vermelho.
+
+Inicialmente, o indicador está vermelho, representando visualmente uma conexão não confirmada.
+
+**Centralização**
+
+```java
+lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+```
+
+Centraliza horizontalmente o conteúdo dentro do JLabel.
+
+**Fonte**
+
+```java
+lblStatus.setFont(new Font("Tahoma", Font.PLAIN, 16));
+```
+
+Define a fonte utilizada.
+
+- `Tahoma`: nome da fonte.
+- `Font.PLAIN`: estilo normal.
+- `16`: tamanho da fonte.
+
+**Posicionamento**
+
+```java
+lblStatus.setBounds(56, 538, 7, 8);
+```
+
+Define a posição e o tamanho do ponto na janela.
+
+---
+
+**Testando a conexão com o MySQL**
+
+Esse é o trecho principal da nova funcionalidade:
+
+```java
+if (db.testarConexao() == true) {
+
+    System.out.println("Banco Conectado");
+
+    lblMysql.setText("MySQL Conectado");
+    lblStatus.setForeground(Color.GREEN);
+
+} else {
+
+    System.out.println("Erro na Conexão");
+
+    lblMysql.setText("MySQL Desconectado");
+    lblStatus.setForeground(Color.RED);
+}
+```
+
+**Chamando o método**
+
+```java
+db.testarConexao()
+```
+
+Executa o método da classe Database que verifica se a conexão está funcionando.
+
+Ele retorna um valor booleano:
+
+- `true`: teste bem-sucedido.
+- `false`: teste falhou.
+
+**Condição `if`**
+
+```java
+if (db.testarConexao() == true)
+```
+
+Se o resultado for verdadeiro, o programa executará o bloco do `if`.
+
+Se for falso, executará o bloco do `else`.
+
+**Quando conectado**
+
+```java
+System.out.println("Banco Conectado");
+```
+
+Exibe uma mensagem no console.
+
+```java
+lblMysql.setText("MySQL Conectado");
+```
+
+Atualiza o texto que aparece na interface.
+
+```java
+lblStatus.setForeground(Color.GREEN);
+```
+
+Altera a cor do ponto para verde.
+
+**Quando desconectado**
+
+```java
+System.out.println("Erro na Conexão");
+```
+
+Exibe uma mensagem indicando que houve uma falha.
+
+```java
+lblMysql.setText("MySQL Desconectado");
+```
+
+Atualiza o texto do Label.
+
+```java
+lblStatus.setForeground(Color.RED);
+```
+
+Mantém o indicador visual vermelho.
+
+**Fluxo da lógica**
+
+```mermaid
+flowchart TD
+    A[Iniciar a janela Main] --> B[Testar conexão com MySQL]
+    B --> C{Conexão funcionou?}
+    C -->|Sim| D[Texto: MySQL Conectado]
+    D --> E[Ponto verde]
+    C -->|Não| F[Texto: MySQL Desconectado]
+    F --> G[Ponto vermelho]
+```
+
+---
+
+**Ajustando o Design da interface**
+
+Agora vamos organizar os elementos visualmente.
+
+**Removendo o texto inicial**
+
+Na aba `Design`:
+
+1. Selecione o Label que contém `Bruss`.
+2. Procure a propriedade `text`.
+3. Apague o texto.
+4. Confirme.
+
+O texto inicial ficará vazio, mas será atualizado pelo código quando a conexão for testada.
+
+---
+
+**Criando o indicador de conexão**
+
+A interface terá:
+
+- Imagem do banco de dados.
+- Texto indicando o status do MySQL.
+- Ponto colorido para indicar a conexão.
+
+Exemplo visual:
+
+<box border radius="lg" padding={2} gap={1}>
+  <row align="center" gap={2}>
+    <AsyncImage query="small database icon 16 pixel database cylinder" aspectRatio="1:1" maxWidth="32px"/>
+    **MySQL Conectado**
+    <text color="success" weight="medium">●</text>
+  </row>
+  <caption>Exemplo ilustrativo do indicador de conexão.</caption>
+</box>
+
+Quando a conexão funcionar, o ponto ficará verde.
+
+Quando ocorrer uma falha, o ponto ficará vermelho.
+
+---
+
+**Adicionando o ícone de calendário**
+
+Agora vamos começar a adicionar informações de data à interface.
+
+**Passo 1 — Procurar a imagem**
+
+Procure um ícone de calendário com tamanho aproximado de:
+
+```text
+24 × 24 pixels
+```
+
+Coloque a imagem na pasta `img` do projeto, junto das imagens utilizadas anteriormente.
+
+**Passo 2 — Criar um JLabel**
+
+Na aba `Design`:
+
+1. Selecione `JLabel`.
+2. Coloque o componente na janela.
+3. Na propriedade `variable`, informe:
+
+```text
+lblCalendario
+```
+
+O nome da variável permite identificar o componente no código Java.
+
+**Passo 3 — Remover o texto**
+
+Na propriedade `text`, apague o texto existente.
+
+O Label será utilizado para exibir somente a imagem.
+
+**Passo 4 — Configurar o ícone**
+
+Na propriedade `icon`:
+
+1. Clique nos três pontos.
+2. Selecione a opção de recurso do projeto.
+3. Localize a imagem do calendário na pasta `img`.
+4. Confirme.
+
+**Passo 5 — Posicionar**
+
+Arraste o ícone para o canto superior direito da janela.
+
+---
+
+**Criando o JLabel da data**
+
+Agora crie outro JLabel.
+
+Na propriedade `variable`, coloque:
+
+```text
+lblData
+```
+
+Na propriedade `text`, apague o texto inicial.
+
+Posicione o Label ao lado do ícone do calendário.
+
+Esse componente será utilizado para exibir a data ou a data e hora do sistema nas próximas etapas.
+
+**Nesta parte da aula ainda não foi implementado o código que atualiza a data automaticamente.** Por enquanto, estamos apenas preparando os componentes visuais.
+
+---
+
+**Estrutura atual do projeto**
+
+```text
+blpvd
+│
+├── src
+│   │
+│   ├── database
+│   │   └── Database.java
+│   │
+│   └── view
+│       └── Main.java
+│
+├── lib
+│   ├── flatlaf.jar
+│   └── mysql-connector-j-8.4.0.jar
+│
+└── img
+    ├── blpvd.png
+    ├── banco.jpg
+    └── calendario.png
+```
+
+A organização está separando:
+
+- `database`: lógica relacionada ao banco de dados.
+- `view`: interface gráfica.
+- `lib`: bibliotecas externas.
+- `img`: imagens utilizadas pela interface.
+
+Essa separação facilita a manutenção do projeto.
+
+---
+
+**Executando e testando o projeto**
+
+No Eclipse:
+
+1. Abra o `Main.java`.
+2. Vá para a aba `Design`, se desejar conferir a interface.
+3. Pressione `Ctrl + F11`.
+4. Execute a aplicação.
+
+Se a conexão estiver funcionando, deverá aparecer:
+
+```text
+Banco Conectado
+```
+
+Na interface:
+
+```text
+MySQL Conectado
+```
+
+E o indicador deverá ficar verde.
+
+Se a conexão falhar:
+
+```text
+Erro na Conexão
+```
+
+E o indicador deverá ficar vermelho.
+
+**O que verificar caso apareça desconectado?**
+
+- O MySQL está iniciado?
+- O banco `blpdv` foi criado?
+- O nome do banco está igual na URL?
+- O usuário `root` está correto?
+- A senha está correta?
+- O Connector/J foi adicionado ao Build Path?
+- A classe do driver está correta?
+- O banco está acessível em `localhost`?
+
+---
+
+**Aprofundamento — Melhorias importantes para o projeto**
+
+**1. O método `testarConexao()` fecha a conexão**
+
+Isso é adequado para um teste simples. Porém, o sistema precisará abrir conexões novamente quando for realizar operações no banco.
+
+**2. A conexão está sendo testada ao construir a janela**
+
+O código realiza o teste dentro do construtor `Main()`.
+
+Isso significa que o teste ocorre quando a janela é criada. Não é um monitoramento contínuo da conexão.
+
+Se o MySQL desconectar depois que a janela foi aberta, o indicador não será atualizado automaticamente.
+
+**3. `== true` é redundante**
+
+A condição:
+
+```java
+if (db.testarConexao() == true)
+```
+
+pode ser escrita de forma mais simples:
+
+```java
+if (db.testarConexao())
+```
+
+Ambas funcionam, pois o método retorna `boolean`.
+
+A segunda forma é mais comum em Java.
+
+**4. O status verde representa um teste bem-sucedido**
+
+O indicador verde mostra que o teste de conexão realizado naquele momento foi bem-sucedido. Ele não garante que o banco permanecerá conectado para sempre.
+
+**5. A senha do banco**
+
+Em projetos reais, devemos evitar deixar credenciais expostas no código-fonte. A forma de armazenamento depende do ambiente e da configuração da aplicação.
+
+---
+
+**Resumo Relâmpago**
+
+1. JDBC é uma API Java utilizada para comunicação com bancos de dados.
+2. `DriverManager` auxilia na obtenção de conexões.
+3. `Connection` representa uma conexão estabelecida com o banco.
+4. MySQL Connector/J é o driver que permite ao Java comunicar-se com MySQL.
+5. `jdbc:mysql://localhost/blpdv` identifica o banco que será acessado localmente.
+6. `conectar()` tenta estabelecer a conexão e retorna `Connection` ou `null`.
+7. `testarConexao()` verifica se a conexão foi estabelecida e encerrada corretamente.
+8. `JLabel` permite exibir textos e imagens na interface Swing.
+9. `setText()` altera o texto, enquanto `setForeground()` altera a cor do componente.
+10. O indicador verde ou vermelho mostra o resultado do teste de conexão realizado pelo sistema.
+
+---
+
+# BL-PDV: Data do sistema, menu lateral e janela Sobre
+
+**Atualizando a data do sistema na janela principal**
+
+Na classe `Main.java`, vamos adicionar comandos para obter a data atual do sistema operacional e exibi-la na interface gráfica.
+
+Para isso, utilizaremos duas classes:
+
+- `LocalDate`: obtém e trabalha com uma data, sem horário.
+- `DateTimeFormatter`: permite definir o formato em que a data será exibida.
+
+**Importando as classes**
+
+```java
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+```
+
+Essas importações permitem trabalhar com datas de forma moderna, utilizando a API de datas do Java.
+
+**Criando a variável JLabel**
+
+Dentro da classe `Main`, adicionamos:
+
+```java
+private JLabel lblData;
+```
+
+Essa variável representa o componente visual que exibirá a data na janela.
+
+O `private` significa que essa variável só poderá ser acessada diretamente dentro da própria classe `Main`.
+
+---
+
+## Criando o método atualizarData()
+
+Dentro da classe `Main`, criamos o método:
+
+```java
+private void atualizarData() {
+    // OBTER A DATA DO SISTEMA OPERACIONAL
+    DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    String data = LocalDate.now().format(formatoData);
+
+    // ALTERAR O TEXTO DE lblData
+    lblData.setText(data);
+}
+```
+
+**Explicando cada parte**
+
+**1. Criando o formato da data**
+
+```java
+DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+```
+
+O `DateTimeFormatter` define como a data será apresentada.
+
+O padrão utilizado é:
+
+| Símbolo | Significado | Exemplo |
+|---|---|---|
+| `dd` | Dia com dois dígitos | 05 |
+| `MM` | Mês com dois dígitos | 11 |
+| `yyyy` | Ano com quatro dígitos | 2026 |
+
+O resultado será uma data no formato:
+
+`18/11/2026`
+
+**Atenção:** usamos `MM` maiúsculo para representar o mês. `mm` minúsculo representa minutos.
+
+**2. Obtendo a data atual**
+
+```java
+String data = LocalDate.now().format(formatoData);
+```
+
+- `LocalDate.now()` obtém a data atual do sistema operacional.
+- `.format(formatoData)` aplica o formato definido anteriormente.
+- O resultado é armazenado na variável `data`.
+
+**3. Atualizando o JLabel**
+
+```java
+lblData.setText(data);
+```
+
+O método `setText()` altera o texto exibido no JLabel.
+
+Assim, a data obtida pelo sistema passa a aparecer na interface gráfica.
+
+### Chamando o método
+
+Dentro do construtor `Main()`, depois da criação dos componentes e da verificação de conexão, adicionamos:
+
+```java
+atualizarData();
+```
+
+Isso faz com que o método seja executado quando a janela principal é criada.
+
+> **Observação:** nesse código, a data é atualizada somente quando a janela é aberta. Ela não fica atualizando automaticamente durante o dia. Para isso, seria necessário utilizar um temporizador.
+
+---
+
+### Código final da classe Main.java
+
+```java
+package view;
+
+import java.awt.EventQueue;
+import java.awt.Toolkit;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+import com.formdev.flatlaf.FlatLightLaf;
+
+import database.Database;
+import javax.swing.JLabel;
+import javax.swing.ImageIcon;
+import java.awt.Font;
+import java.awt.Color;
+import javax.swing.SwingConstants;
+
+public class Main extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+    private JLabel lblData;
+
+    // CRIAÇÃO DO OBJETO PARA CONEXÃO COM O BANCO DE DADOS
+    Database db = new Database();
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        // USO DA BIBLIOTECA FLATLAF (SWING MODERNO)
+        FlatLightLaf.setup();
+
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Main frame = new Main();
+                    frame.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /**
+     * Create the frame.
+     */
+    public Main() {
+
+        setTitle("BL-PDV");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+                Main.class.getResource("/img/blpvd.png")));
+
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 600);
+
+        contentPane = new JPanel();
+        contentPane.setForeground(Color.RED);
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+
+        JLabel lblDataBase = new JLabel("");
+        lblDataBase.setIcon(new ImageIcon(
+                Main.class.getResource("/img/banco.jpg")));
+        lblDataBase.setBounds(10, 534, 20, 27);
+        contentPane.add(lblDataBase);
+
+        JLabel lblMysql = new JLabel("");
+        lblMysql.setBounds(35, 534, 103, 27);
+        contentPane.add(lblMysql);
+
+        JLabel lblStatus = new JLabel("•");
+        lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+        lblStatus.setForeground(Color.RED);
+        lblStatus.setFont(new Font("Tahoma", Font.PLAIN, 16));
+        lblStatus.setBounds(135, 534, 20, 27);
+        contentPane.add(lblStatus);
+
+        JLabel lblCalendario = new JLabel("");
+        lblCalendario.setIcon(new ImageIcon(
+                Main.class.getResource("/img/calendario.jpg")));
+        lblCalendario.setBounds(676, 11, 24, 36);
+        contentPane.add(lblCalendario);
+
+        lblData = new JLabel("");
+        lblData.setBounds(710, 11, 64, 36);
+        contentPane.add(lblData);
+
+        if (db.testarConexao() == true) {
+            System.out.println("Banco Conectado");
+            lblMysql.setText("MySQL Conectado");
+            lblStatus.setForeground(Color.GREEN);
+        } else {
+            System.out.println("Erro na Conexão");
+            lblMysql.setText("MySQL Desconectado");
+            lblStatus.setForeground(Color.RED);
+        }
+
+        // COMANDO O MÉTODO (FUNÇÃO) - atualizarData
+        atualizarData();
+    }
+
+    // FUNÇÃO (MÉTODO) PARA ATUALIZAR A DATA DO SISTEMA
+    private void atualizarData() {
+
+        // OBTER A DATA DO SISTEMA OPERACIONAL
+        DateTimeFormatter formatoData =
+                DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        String data = LocalDate.now().format(formatoData);
+
+        // ALTERAR O TEXTO DE lblData
+        lblData.setText(data);
+    }
+}
+```
+
+---
+
+**Criando o painel lateral (JPanel)**
+
+Agora vamos começar a montagem visual do sistema através do **Design do WindowBuilder**.
+
+**Passo a passo**
+
+1. Abra `Main.java`.
+2. Clique na aba **Design**.
+3. Selecione `contentPane`.
+4. Na aba de componentes, procure por **Containers**.
+5. Selecione `JPanel`.
+6. Desenhe um retângulo no lado esquerdo da janela.
+
+**Configurando o painel**
+
+Nas propriedades do painel, configure:
+
+| Propriedade | Valor |
+|---|---|
+| `width` | 196 |
+| `height` | 538 |
+| `background` | Escolha uma cor |
+| `layout` | Absolute |
+| `variable` | `panelLateral` |
+
+A propriedade `Bounds` controla as dimensões e a posição do componente.
+
+- `x`: posição horizontal.
+- `y`: posição vertical.
+- `width`: largura.
+- `height`: altura.
+
+**O que é JPanel?**
+
+O `JPanel` é um contêiner utilizado para agrupar componentes da interface gráfica.
+
+Podemos colocar dentro dele:
+
+- JLabel;
+- JButton;
+- JTextField;
+- outros painéis;
+- entre outros componentes Swing.
+
+No projeto, ele será utilizado para criar a barra lateral, agrupando o logo, o nome do sistema e os botões.
+
+**Layout Absolute**
+
+O layout `absolute` permite posicionar os componentes manualmente através de coordenadas e dimensões.
+
+Isso significa que podemos definir exatamente onde cada componente ficará.
+
+É utilizado neste projeto para facilitar a montagem visual através do WindowBuilder.
+
+> **Observação:** layouts absolutos facilitam a montagem inicial, mas podem dificultar adaptações para diferentes resoluções e tamanhos de janela.
+
+---
+
+**Criando a logo e o nome do sistema**
+
+**JLabel da logo**
+
+Dentro do painel lateral, adicione um `JLabel`.
+
+Configure:
+
+- `icon`: imagem do carrinho;
+- `variable`: `lblLogo`;
+- posicionamento: canto superior esquerdo do painel.
+
+A imagem será utilizada como logo do sistema.
+
+**JLabel BL-PDV**
+
+Adicione outro `JLabel` ao lado da logo.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `text` | BL-PDV |
+| `font` | Arial |
+| `style` | Bold |
+| `size` | 25 |
+| `foreground` | Cor desejada |
+| `variable` | `lblBLPDV` |
+
+**Font**
+
+A propriedade `Font` define a aparência do texto.
+
+Ela permite configurar:
+
+- Tipo da fonte: Arial, Tahoma, etc.
+- Estilo: Plain, Bold, Italic.
+- Tamanho: por exemplo, 15, 20 ou 25.
+
+`Bold` deixa o texto em negrito.
+
+`Foreground` define a cor do texto.
+
+---
+
+**JLabel Sistema de PDV**
+
+Adicione outro `JLabel` logo abaixo do nome BL-PDV.
+
+Configure:
+
+- `text`: Sistema de PDV
+- `variable`: `lblSistema`
+
+Esse componente servirá como subtítulo da logo.
+
+---
+
+## Criando o botão Fornecedores
+
+No painel lateral, procure por `JButton` e adicione o componente abaixo da logo.
+
+O botão será utilizado posteriormente para abrir a tela de cadastro e gerenciamento de fornecedores.
+
+**Preparando o ícone**
+
+1. Procure uma imagem de fornecedor com dimensão de 32 × 32 pixels.
+2. Salve o arquivo com o nome `fornecedor`.
+3. Arraste a imagem para a pasta `img` do projeto Eclipse.
+4. Selecione o JButton no Design.
+5. Na propriedade `icon`, selecione a imagem do fornecedor.
+
+**Configurando o botão**
+
+| Propriedade | Valor |
+|---|---|
+| `text` | Fornecedores |
+| `font` | Arial |
+| `style` | Bold |
+| `size` | 15 |
+| `background` | Cor desejada |
+| `variable` | `btnFornecedores` |
+| `icon` | Ícone fornecedor |
+
+**O que é JButton?**
+
+O `JButton` é um botão que permite ao usuário executar uma ação ao clicar nele.
+
+Exemplos no BL-PDV:
+
+- Abrir fornecedores;
+- Abrir produtos;
+- Abrir vendas;
+- Abrir relatórios;
+- Abrir informações do sistema.
+
+Por enquanto, estamos apenas criando e configurando o botão visualmente. A ação de abrir outra tela será programada posteriormente.
+
+---
+
+## Removendo a borda do botão
+
+Selecione o botão `btnFornecedores`.
+
+1. Clique em **Show Advanced Properties**.
+2. Procure a propriedade `borderPainted`.
+3. Desmarque a opção, definindo como `false`.
+
+**O que significa borderPainted?**
+
+Essa propriedade determina se a borda do botão será desenhada.
+
+- `true`: a borda será exibida.
+- `false`: a borda não será desenhada.
+
+Isso permite criar botões com uma aparência mais limpa, combinando com o design da barra lateral.
+
+---
+
+**Criando a separação e o botão Sobre**
+
+**JLabel de separação**
+
+Adicione um novo `JLabel` no painel lateral.
+
+Na propriedade `text`, coloque vários hífens (`-`) para formar uma linha visual.
+
+Posicione o componente próximo à parte inferior do painel, deixando um espaço entre ele e o final.
+
+Essa linha servirá como uma divisão visual entre os botões principais e o botão Sobre.
+
+**JButton Sobre**
+
+Adicione outro `JButton` abaixo da linha de separação.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `text` | Sobre |
+| `font` | Arial |
+| `style` | Bold |
+| `size` | 15 |
+| `icon` | Ícone Sobre de 32 × 32 |
+| `variable` | Definir variável para o botão |
+
+**Adicionando o ícone**
+
+1. Procure uma imagem relacionada à opção Sobre, com tamanho 32 × 32 pixels.
+2. Salve a imagem.
+3. Arraste-a para a pasta `img` do Eclipse.
+4. Selecione o botão Sobre.
+5. Em `icon`, escolha a imagem.
+
+O botão terá a função de abrir uma janela com informações sobre o sistema.
+
+---
+
+**Criando a janela Sobre (JDialog)**
+
+Agora criaremos uma janela separada para apresentar as informações do BL-PDV.
+
+**Criando a classe**
+
+No Eclipse:
+
+1. Clique com o botão direito no pacote `view`.
+2. Vá em `New`.
+3. Clique em `Other`.
+4. Procure `WindowBuilder`.
+5. Abra `Swing Designer`.
+6. Selecione `JDialog`.
+7. Clique em Next.
+8. Digite o nome `Sobre`.
+9. Finalize.
+
+Será criada a classe `Sobre.java`.
+
+**O que é JDialog?**
+
+O `JDialog` é um componente Swing utilizado para criar janelas de diálogo.
+
+Ele pode ser utilizado para:
+
+- Exibir informações;
+- Solicitar confirmação;
+- Mostrar avisos;
+- Apresentar configurações;
+- Exibir informações sobre um programa.
+
+Neste projeto, o JDialog será usado para exibir informações do BL-PDV.
+
+## JFrame x JDialog
+
+| JFrame | JDialog |
+|---|---|
+| Janela principal de uma aplicação | Janela auxiliar ou de diálogo |
+| Geralmente representa a tela principal | Geralmente apresenta informações ou interações complementares |
+| Exemplo: `Main` | Exemplo: `Sobre` |
+
+---
+
+## Configurando a janela Sobre
+
+Abra `Sobre.java` e clique na aba `Design`.
+
+**Removendo os botões padrão**
+
+Caso o WindowBuilder tenha criado os botões `OK` e `Cancel`, selecione-os e exclua.
+
+Eles não serão necessários nesta janela.
+
+**Configurando o tamanho**
+
+Selecione o componente principal `javax.swing.JDialog`.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| Width | 270 |
+| Height | 370 |
+| `title` | Sobre |
+| `iconImage` | Ícone Sobre |
+| `layout` | Absolute |
+
+A janela terá dimensões de 270 × 370 pixels.
+
+**Configurando o ícone da janela**
+
+Na propriedade `iconImage`, selecione a imagem do ícone Sobre que foi adicionada anteriormente à pasta `img`.
+
+Essa imagem será exibida na barra de título da janela.
+
+---
+
+**JLabel BL-PDV na janela Sobre**
+
+Adicione um `JLabel` à janela.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `text` | BL-PDV |
+| `horizontalAlignment` | Center |
+| `font` | Arial |
+| `style` | Bold |
+| `size` | 15 |
+| `variable` | `lblBLPDV` |
+
+**horizontalAlignment**
+
+Essa propriedade determina o alinhamento horizontal do texto dentro do JLabel.
+
+- `LEFT`: alinhado à esquerda.
+- `CENTER`: centralizado.
+- `RIGHT`: alinhado à direita.
+
+Nesse caso, utilizaremos `Center` para deixar o nome BL-PDV centralizado na janela.
+
+---
+
+**JLabel da descrição do sistema**
+
+Adicione outro `JLabel` abaixo do nome BL-PDV.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `text` | Sistema para gestão em estoque e PDV |
+| `font` | Negrito |
+| `size` | 12 |
+| `variable` | `lblDescricao` |
+
+Esse texto explica brevemente a finalidade do sistema.
+
+**PDV significa Ponto de Venda**, sistema utilizado para realizar e gerenciar operações de vendas.
+
+---
+
+**JLabel do autor**
+
+Adicione outro `JLabel`.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `text` | Autor: Bruss Liza |
+| `variable` | `lblAutor` |
+
+Esse componente exibirá a identificação do autor do projeto.
+
+---
+
+**JLabel da versão**
+
+Adicione outro `JLabel`.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `text` | Versão 1.0 |
+| `variable` | `lblVersao` |
+
+A versão indica a identificação do lançamento do software.
+
+Exemplo:
+
+- 1.0 — primeira versão;
+- 1.1 — atualização menor;
+- 2.0 — versão com mudanças maiores.
+
+Essa numeração é uma convenção de versionamento e pode ser definida pelo desenvolvedor.
+
+---
+
+## Guia rápido de memorização
+
+| Componente / método | Função |
+|---|---|
+| `JFrame` | Janela principal |
+| `JDialog` | Janela auxiliar |
+| `JPanel` | Agrupa componentes |
+| `JLabel` | Exibe textos e imagens |
+| `JButton` | Botão de ação |
+| `setText()` | Altera o texto de um componente |
+| `setIcon()` | Define um ícone |
+| `setBounds()` | Define posição e dimensões |
+| `LocalDate.now()` | Obtém a data atual |
+| `DateTimeFormatter` | Define o formato da data |
+| `setForeground()` | Define a cor do texto |
+| `setBackground()` | Define a cor de fundo |
+| `borderPainted` | Controla a exibição da borda |
+| `JDialog` | Cria uma janela de diálogo |
+
+---
+
+**Resumo Relâmpago**
+
+1. `LocalDate.now()` obtém a data atual do sistema.
+2. `DateTimeFormatter` define o formato de apresentação da data.
+3. `lblData.setText(data)` exibe a data no JLabel.
+4. `JPanel` é um contêiner utilizado para agrupar componentes.
+5. `JLabel` exibe textos e imagens na interface.
+6. `JButton` cria botões que podem executar ações.
+7. `absolute` permite posicionar componentes manualmente.
+8. `borderPainted = false` remove o desenho da borda do botão.
+9. `JDialog` cria uma janela auxiliar, como a janela Sobre.
+10. A janela Sobre apresenta o nome, descrição, autor e versão do BL-PDV.
+
+---
+
+# BL-PDV: Janela Sobre, Cadastro de Fornecedores e Model
+
+**Finalizando a janela Sobre**
+
+Na classe `Sobre.java`, vamos adicionar informações complementares do projeto, como o ícone da licença MIT, o ícone do GitHub, o endereço do repositório e um botão para fechar a janela.
+
+**JLabel da licença MIT**
+
+Adicione um novo `JLabel` na janela Sobre.
+
+Configure a variável:
+
+```java
+lblMit
+```
+
+Procure um ícone relacionado à licença MIT com dimensão de 32 × 32 pixels, coloque-o na pasta `img` do Eclipse e configure a propriedade `icon` do JLabel para utilizar a imagem.
+
+A propriedade `text` deve permanecer vazia.
+
+**O que é a licença MIT?**
+
+A MIT License é uma licença de software livre e de código aberto que permite, de forma ampla, utilizar, modificar e distribuir o software, inclusive comercialmente, desde que suas condições sejam respeitadas.
+
+**Observação importante:** colocar o ícone da MIT na interface não substitui a inclusão do texto da licença no projeto. Se o BL-PDV for distribuído sob essa licença, será necessário incluir o arquivo com os termos da licença.
+
+---
+
+**JLabel do GitHub**
+
+Adicione outro `JLabel`.
+
+Configure a variável:
+
+```java
+lblGithub
+```
+
+Procure o ícone do GitHub em 32 × 32 pixels e coloque-o na pasta `img`.
+
+Na propriedade `icon`, selecione a imagem.
+
+Deixe a propriedade `text` vazia.
+
+Esse JLabel será utilizado apenas para exibir o ícone do GitHub.
+
+---
+
+**JLabel do repositório**
+
+Adicione outro JLabel.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `lblRepositorio` |
+| `text` | `github.com/lbruss` |
+
+Esse componente exibirá o endereço do repositório do projeto.
+
+Posteriormente, vamos adicionar um evento de clique para abrir o endereço no navegador padrão.
+
+---
+
+**JButton OK**
+
+Adicione um `JButton`.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `btnOK` |
+| `text` | OK |
+
+Esse botão será responsável por fechar a janela Sobre.
+
+---
+
+## Código inicial da classe Sobre.java
+
+Depois de adicionar os componentes no Design, o código fica assim:
+
+```java
+package view;
+
+import java.awt.Toolkit;
+
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.ImageIcon;
+import javax.swing.SwingConstants;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
+import java.awt.Font;
+
+public class Sobre extends JDialog {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        // USO DA BIBLIOTECA FLATLAF (SWING MODERNO)
+        FlatDarkLaf.setup(); // MODO ESCURO
+        // FlatLightLaf.setup(); // MODO CLARO
+
+        try {
+            Sobre dialog = new Sobre();
+            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+            dialog.setVisible(true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Create the dialog.
+     */
+    public Sobre() {
+
+        setTitle("Sobre");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+                Sobre.class.getResource("/img/sobre.jpg")));
+
+        setBounds(100, 100, 270, 370);
+        getContentPane().setLayout(null);
+
+        {
+            JLabel lblBLPDV = new JLabel("BL-PDV");
+            lblBLPDV.setHorizontalAlignment(SwingConstants.CENTER);
+            lblBLPDV.setFont(new Font("Arial", Font.BOLD, 15));
+            lblBLPDV.setBounds(74, 11, 90, 24);
+            getContentPane().add(lblBLPDV);
+        }
+
+        {
+            JLabel lblDescricao = new JLabel(
+                    "Sistema para gestão de estoque e PDV");
+            lblDescricao.setFont(new Font("Arial", Font.BOLD, 12));
+            lblDescricao.setBounds(10, 46, 221, 14);
+            getContentPane().add(lblDescricao);
+        }
+
+        {
+            JLabel lblAutor = new JLabel("Autor: Bruss Loza");
+            lblAutor.setFont(new Font("Arial", Font.BOLD, 12));
+            lblAutor.setBounds(10, 71, 101, 14);
+            getContentPane().add(lblAutor);
+        }
+
+        {
+            JLabel lblVersao = new JLabel("Versão 1.0");
+            lblVersao.setFont(new Font("Arial", Font.BOLD, 14));
+            lblVersao.setBounds(10, 96, 79, 14);
+            getContentPane().add(lblVersao);
+        }
+
+        JLabel lblMit = new JLabel("");
+        lblMit.setIcon(new ImageIcon(
+                Sobre.class.getResource("/img/mit.jpg")));
+        lblMit.setBounds(10, 174, 32, 39);
+        getContentPane().add(lblMit);
+
+        JLabel lblGithub = new JLabel("");
+        lblGithub.setIcon(new ImageIcon(
+                Sobre.class.getResource("/img/github.jpg")));
+        lblGithub.setBounds(10, 225, 32, 32);
+        getContentPane().add(lblGithub);
+
+        JLabel lblRepositorio = new JLabel("github.com/lbruss");
+        lblRepositorio.setBounds(50, 240, 113, 17);
+        getContentPane().add(lblRepositorio);
+
+        JButton btnOK = new JButton("OK");
+        btnOK.setBounds(74, 285, 89, 23);
+        getContentPane().add(btnOK);
+    }
+}
+```
+
+**Observação sobre os blocos entre chaves**
+
+Você verá alguns trechos assim:
+
+```java
+{
+    JLabel lblBLPDV = new JLabel("BL-PDV");
+
+    // ...
+}
+```
+
+Essas chaves delimitam um bloco de código.
+
+Neste caso, são utilizadas para organizar os componentes dentro do construtor.
+
+Também permitem que variáveis locais criadas dentro desses blocos tenham um escopo limitado ao próprio bloco.
+
+---
+
+## Adicionando o evento ao botão OK
+
+Agora vamos fazer o botão funcionar.
+
+## Procedimento no WindowBuilder
+
+1. Abra `Sobre.java`.
+2. Clique em `Design`.
+3. Clique com o botão direito no botão OK.
+4. Selecione `Add event handler`.
+5. Entre em `action`.
+6. Selecione `actionPerformed`.
+
+O Eclipse criará automaticamente o evento do botão.
+
+Dentro dele, adicionamos:
+
+```java
+// FECHAR A TELA SOBRE
+dispose();
+```
+
+**O que é dispose()?**
+
+O método `dispose()` fecha e libera os recursos gráficos utilizados pela janela.
+
+Quando clicamos no botão OK, o evento é executado e a janela Sobre é encerrada.
+
+```java
+btnOK.addActionListener(new ActionListener() {
+
+    public void actionPerformed(ActionEvent e) {
+
+        // FECHAR A TELA SOBRE
+        dispose();
+
+    }
+});
+```
+
+**O que é ActionListener?**
+
+`ActionListener` é uma interface utilizada para receber e tratar eventos de ação.
+
+Um evento de ação pode ocorrer quando:
+
+- O usuário clica em um botão;
+- Pressiona Enter em determinados componentes;
+- Executa uma ação que gera um evento correspondente.
+
+O método `actionPerformed()` é chamado quando a ação é disparada.
+
+**O que é ActionEvent?**
+
+O `ActionEvent` representa o evento de ação que aconteceu.
+
+No código:
+
+```java
+public void actionPerformed(ActionEvent e)
+```
+
+O parâmetro `e` contém informações sobre o evento recebido.
+
+---
+
+## Centralizando a janela
+
+Dentro do construtor `Sobre()`, adicione:
+
+```java
+setLocationRelativeTo(null);
+```
+
+Esse comando centraliza a janela na tela.
+
+O `null` indica que a janela não será centralizada em relação a outro componente específico, mas sim em relação à tela.
+
+Isso evita que a janela apareça em uma posição aleatória definida pelos valores anteriores.
+
+---
+
+### Código da janela Sobre com botão funcional
+
+```java
+package view;
+
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
+public class Sobre extends JDialog {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        // USO DA BIBLIOTECA FLATLAF (SWING MODERNO)
+        FlatDarkLaf.setup(); // MODO ESCURO
+        // FlatLightLaf.setup(); // MODO CLARO
+
+        try {
+            Sobre dialog = new Sobre();
+            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+            dialog.setVisible(true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Create the dialog.
+     */
+    public Sobre() {
+
+        setTitle("Sobre");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+                Sobre.class.getResource("/img/sobre.jpg")));
+
+        setBounds(100, 100, 270, 370);
+        getContentPane().setLayout(null);
+
+        {
+            JLabel lblBLPDV = new JLabel("BL-PDV");
+            lblBLPDV.setHorizontalAlignment(SwingConstants.CENTER);
+            lblBLPDV.setFont(new Font("Arial", Font.BOLD, 15));
+            lblBLPDV.setBounds(74, 11, 90, 24);
+            getContentPane().add(lblBLPDV);
+        }
+
+        {
+            JLabel lblDescricao = new JLabel(
+                    "Sistema para gestão de estoque e PDV");
+            lblDescricao.setFont(new Font("Arial", Font.BOLD, 12));
+            lblDescricao.setBounds(10, 46, 221, 14);
+            getContentPane().add(lblDescricao);
+        }
+
+        {
+            JLabel lblAutor = new JLabel("Autor: Bruss Loza");
+            lblAutor.setFont(new Font("Arial", Font.BOLD, 12));
+            lblAutor.setBounds(10, 71, 101, 14);
+            getContentPane().add(lblAutor);
+        }
+
+        {
+            JLabel lblVersao = new JLabel("Versão 1.0");
+            lblVersao.setFont(new Font("Arial", Font.BOLD, 14));
+            lblVersao.setBounds(10, 96, 79, 14);
+            getContentPane().add(lblVersao);
+        }
+
+        JLabel lblMit = new JLabel("");
+        lblMit.setIcon(new ImageIcon(
+                Sobre.class.getResource("/img/mit.jpg")));
+        lblMit.setBounds(10, 174, 32, 39);
+        getContentPane().add(lblMit);
+
+        JLabel lblGithub = new JLabel("");
+        lblGithub.setIcon(new ImageIcon(
+                Sobre.class.getResource("/img/github.jpg")));
+        lblGithub.setBounds(10, 225, 32, 32);
+        getContentPane().add(lblGithub);
+
+        JLabel lblRepositorio = new JLabel("github.com/lbruss");
+        lblRepositorio.setBounds(50, 240, 113, 17);
+        getContentPane().add(lblRepositorio);
+
+        JButton btnOK = new JButton("OK");
+
+        btnOK.addActionListener(new ActionListener() {
+
+            public void actionPerformed(ActionEvent e) {
+
+                // FECHAR A TELA SOBRE
+                dispose();
+
+            }
+        });
+
+        btnOK.setBounds(74, 285, 89, 23);
+        getContentPane().add(btnOK);
+
+        // CENTRALIZAR A TELA AO ABRIR
+        setLocationRelativeTo(null);
+    }
+}
+```
+
+---
+
+## Transformando o endereço do GitHub em um link
+
+Agora vamos permitir que o usuário clique no endereço do repositório para abrir o GitHub no navegador padrão.
+
+Para isso, utilizaremos:
+
+- `MouseListener`: permite detectar eventos relacionados ao mouse.
+- `MouseAdapter`: facilita a implementação dos eventos do mouse.
+- `MouseEvent`: representa o evento ocorrido com o mouse.
+- `Desktop`: permite interagir com recursos do sistema operacional.
+- `URI`: representa um endereço de recurso.
+
+**Importando as classes**
+
+Adicione:
+
+```java
+import java.awt.Desktop;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.net.URI;
+```
+
+**Adicionando o evento ao JLabel**
+
+No Design:
+
+1. Clique com o botão direito em `lblRepositorio`.
+2. Vá em `Add event`.
+3. Entre em `mouse`.
+4. Escolha `mouseClicked`.
+
+O Eclipse criará o método que será executado quando o JLabel receber um clique.
+
+Adicione:
+
+```java
+// EVENTO DO LINK DO GITHUB
+lblRepositorio.addMouseListener(new MouseAdapter() {
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+
+        link("https://github.com/lbruss");
+
+    }
+});
+```
+
+**Explicando**
+
+`addMouseListener()` adiciona um ouvinte de eventos de mouse ao JLabel.
+
+`MouseAdapter` permite implementar somente o evento que precisamos, sem precisar escrever todos os métodos de uma interface de eventos de mouse.
+
+`mouseClicked()` é executado quando o componente recebe um clique do mouse.
+
+Quando o usuário clicar no endereço, será chamado:
+
+```java
+link("https://github.com/lbruss");
+```
+
+Esse comando chama o método `link()` que criamos para abrir o endereço.
+
+---
+
+## Criando o método link()
+
+No final da classe `Sobre`, mas fora do construtor, adicione:
+
+```java
+// MÉTODO (FUNÇÃO) PARA ABRIR O LINK NO NAVEGADOR PADRÃO
+private void link(String url) {
+
+    // OBTÉM O DESKTOP DO CLIENTE
+    Desktop desktop = Desktop.getDesktop();
+
+    // USO DO TRY-CATCH PARA EXCEÇÕES
+    try {
+
+        URI uri = new URI(url);
+
+        // ABRIR O LINK NO NAVEGADOR
+        desktop.browse(uri);
+
+    } catch (Exception e) {
+
+        System.out.println(e);
+
+    }
+}
+```
+
+**Explicação detalhada**
+
+**Criando o método**
+
+```java
+private void link(String url)
+```
+
+- `private`: o método pode ser acessado diretamente somente dentro da classe `Sobre`.
+- `void`: não retorna nenhum valor.
+- `link`: nome do método.
+- `String url`: recebe o endereço que queremos abrir.
+
+Exemplo de chamada:
+
+```java
+link("https://github.com/lbruss");
+```
+
+O endereço é enviado para o método através do parâmetro `url`.
+
+## Obtendo o Desktop
+
+```java
+Desktop desktop = Desktop.getDesktop();
+```
+
+A classe `Desktop` permite que uma aplicação Java utilize algumas funcionalidades do sistema operacional.
+
+Por exemplo:
+
+- Abrir um navegador;
+- Abrir arquivos;
+- Abrir e-mails;
+- Abrir outros recursos suportados pelo sistema.
+
+## Criando uma URI
+
+```java
+URI uri = new URI(url);
+```
+
+A URI representa o endereço do recurso.
+
+Neste exemplo:
+
+```text
+https://github.com/lbruss
+```
+
+A URI será utilizada para indicar ao sistema operacional qual endereço deverá ser aberto.
+
+**Abrindo o navegador**
+
+```java
+desktop.browse(uri);
+```
+
+Esse comando solicita ao sistema operacional que abra o endereço utilizando o navegador padrão.
+
+**Tratando erros**
+
+```java
+catch (Exception e) {
+    System.out.println(e);
+}
+```
+
+Caso ocorra algum problema, a exceção será capturada e exibida no console.
+
+Podem ocorrer erros se o ambiente não permitir abrir o navegador ou se o endereço for inválido.
+
+> **Aprofundamento — Boa prática:** em aplicações mais robustas, é interessante verificar se o recurso `Desktop` e a ação `BROWSE` são suportados antes de utilizá-los.
+
+---
+
+### Código final da classe Sobre.java
+
+```java
+package view;
+
+import java.awt.Desktop;
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.net.URI;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
+public class Sobre extends JDialog {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        // USO DA BIBLIOTECA FLATLAF (SWING MODERNO)
+        FlatDarkLaf.setup(); // MODO ESCURO
+        // FlatLightLaf.setup(); // MODO CLARO
+
+        try {
+            Sobre dialog = new Sobre();
+            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+            dialog.setVisible(true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Create the dialog.
+     */
+    public Sobre() {
+
+        setTitle("Sobre");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+                Sobre.class.getResource("/img/sobre.jpg")));
+
+        setBounds(100, 100, 270, 370);
+        getContentPane().setLayout(null);
+
+        {
+            JLabel lblBLPDV = new JLabel("BL-PDV");
+            lblBLPDV.setHorizontalAlignment(SwingConstants.CENTER);
+            lblBLPDV.setFont(new Font("Arial", Font.BOLD, 15));
+            lblBLPDV.setBounds(74, 11, 90, 24);
+            getContentPane().add(lblBLPDV);
+        }
+
+        {
+            JLabel lblDescricao = new JLabel(
+                    "Sistema para gestão de estoque e PDV");
+            lblDescricao.setFont(new Font("Arial", Font.BOLD, 12));
+            lblDescricao.setBounds(10, 46, 221, 14);
+            getContentPane().add(lblDescricao);
+        }
+
+        {
+            JLabel lblAutor = new JLabel("Autor: Bruss Loza");
+            lblAutor.setFont(new Font("Arial", Font.BOLD, 12));
+            lblAutor.setBounds(10, 71, 101, 14);
+            getContentPane().add(lblAutor);
+        }
+
+        {
+            JLabel lblVersao = new JLabel("Versão 1.0");
+            lblVersao.setFont(new Font("Arial", Font.BOLD, 14));
+            lblVersao.setBounds(10, 96, 79, 14);
+            getContentPane().add(lblVersao);
+        }
+
+        JLabel lblMit = new JLabel("");
+        lblMit.setIcon(new ImageIcon(
+                Sobre.class.getResource("/img/mit.jpg")));
+        lblMit.setBounds(10, 174, 32, 39);
+        getContentPane().add(lblMit);
+
+        JLabel lblGithub = new JLabel("");
+        lblGithub.setIcon(new ImageIcon(
+                Sobre.class.getResource("/img/github.jpg")));
+        lblGithub.setBounds(10, 225, 32, 32);
+        getContentPane().add(lblGithub);
+
+        JLabel lblRepositorio = new JLabel("github.com/lbruss");
+
+        // EVENTO DO LINK DO GITHUB
+        lblRepositorio.addMouseListener(new MouseAdapter() {
+
+            @Override
+            public void mouseClicked(MouseEvent e) {
+
+                link("https://github.com/lbruss");
+
+            }
+        });
+
+        lblRepositorio.setBounds(50, 240, 113, 17);
+        getContentPane().add(lblRepositorio);
+
+        JButton btnOK = new JButton("OK");
+
+        btnOK.addActionListener(new ActionListener() {
+
+            public void actionPerformed(ActionEvent e) {
+
+                // FECHAR A TELA SOBRE
+                dispose();
+
+            }
+        });
+
+        btnOK.setBounds(75, 285, 89, 23);
+        getContentPane().add(btnOK);
+
+        // CENTRALIZAR A TELA AO ABRIR
+        setLocationRelativeTo(null);
+
+    }
+
+    // MÉTODO (FUNÇÃO) PARA ABRIR O LINK NO NAVEGADOR PADRÃO
+    private void link(String url) {
+
+        // OBTÉM O DESKTOP DO CLIENTE
+        Desktop desktop = Desktop.getDesktop();
+
+        // USO DO TRY-CATCH PARA EXCEÇÕES
+        try {
+
+            URI uri = new URI(url);
+
+            // ABRIR O LINK NO NAVEGADOR
+            desktop.browse(uri);
+
+        } catch (Exception e) {
+
+            System.out.println(e);
+
+        }
+    }
+}
+```
+
+---
+
+## Integrando a janela Sobre à Main.java
+
+Agora vamos fazer o botão Sobre da janela principal abrir a classe `Sobre`.
+
+**Criando o evento**
+
+No Eclipse:
+
+1. Abra `Main.java`.
+2. Clique em `Design`.
+3. Clique com o botão direito no botão Sobre.
+4. `Add event`.
+5. `action`.
+6. `actionPerformed`.
+
+O Eclipse adicionará os imports e o código necessário para tratar o clique.
+
+## Convert Field to Local
+
+Selecione o botão Sobre no Design.
+
+Nas propriedades, utilize a opção **Convert Field to Local**.
+
+**O que significa?**
+
+Uma variável de campo pertence à classe e pode ser acessada por diferentes métodos da classe, dependendo de sua visibilidade.
+
+Uma variável local é criada dentro de um método ou bloco e existe somente naquele escopo.
+
+Como não precisamos acessar o botão Sobre em outros métodos, ele pode ser uma variável local.
+
+O Eclipse faz essa conversão para reduzir a quantidade de variáveis de campo desnecessárias.
+
+---
+
+## Código do evento do botão Sobre
+
+```java
+// EVENTO BOTÃO SOBRE
+btnNewButton.addActionListener(new ActionListener() {
+
+    public void actionPerformed(ActionEvent e) {
+
+        // ABRIR TELA SOBRE
+        Sobre sobre = new Sobre();
+        sobre.setVisible(true);
+
+    }
+});
+```
+
+**Explicação**
+
+```java
+Sobre sobre = new Sobre();
+```
+
+Cria um novo objeto da classe `Sobre`.
+
+```java
+sobre.setVisible(true);
+```
+
+Torna a janela visível.
+
+Quando o usuário clicar no botão Sobre da janela principal, uma nova janela Sobre será criada e exibida.
+
+**Fluxo da execução**
+
+```text
+Main.java
+   |
+   | Clique no botão Sobre
+   v
+actionPerformed()
+   |
+   v
+Sobre sobre = new Sobre()
+   |
+   v
+sobre.setVisible(true)
+   |
+   v
+Janela Sobre aberta
+```
+
+---
+
+### Código atualizado da Main.java
+
+```java
+package view;
+
+import java.awt.EventQueue;
+import java.awt.Toolkit;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+import com.formdev.flatlaf.FlatLightLaf;
+
+import database.Database;
+
+import javax.swing.JLabel;
+import javax.swing.ImageIcon;
+import java.awt.Font;
+import java.awt.Color;
+import javax.swing.SwingConstants;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+public class Main extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+    private JLabel lblData;
+
+    // CRIAÇÃO DO OBJETO PARA CONEXÃO COM O BANCO DE DADOS
+    Database db = new Database();
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        // USO DA BIBLIOTECA FLATLAF (SWING MODERNO)
+        FlatLightLaf.setup();
+
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Main frame = new Main();
+                    frame.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /**
+     * Create the frame.
+     */
+    public Main() {
+
+        setTitle("BL-PDV");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+                Main.class.getResource("/img/blpvd.png")));
+
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 600);
+
+        contentPane = new JPanel();
+        contentPane.setForeground(Color.RED);
+
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+
+        JLabel lblDataBase = new JLabel("");
+        lblDataBase.setIcon(new ImageIcon(
+                Main.class.getResource("/img/banco.jpg")));
+        lblDataBase.setBounds(10, 534, 20, 27);
+        contentPane.add(lblDataBase);
+
+        JLabel lblMysql = new JLabel("");
+        lblMysql.setBounds(35, 534, 103, 27);
+        contentPane.add(lblMysql);
+
+        JLabel lblStatus = new JLabel("•");
+        lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+        lblStatus.setForeground(Color.RED);
+        lblStatus.setFont(new Font("Tahoma", Font.PLAIN, 16));
+        lblStatus.setBounds(135, 534, 20, 27);
+        contentPane.add(lblStatus);
+
+        JLabel lblCalendario = new JLabel("");
+        lblCalendario.setIcon(new ImageIcon(
+                Main.class.getResource("/img/calendario.jpg")));
+        lblCalendario.setBounds(682, 0, 24, 36);
+        contentPane.add(lblCalendario);
+
+        lblData = new JLabel("");
+        lblData.setBounds(710, 0, 64, 36);
+        contentPane.add(lblData);
+
+        JPanel panelLateral = new JPanel();
+        panelLateral.setBorder(null);
+        panelLateral.setBackground(new Color(72, 61, 139));
+        panelLateral.setBounds(0, 0, 196, 538);
+        contentPane.add(panelLateral);
+        panelLateral.setLayout(null);
+
+        JLabel lblLogo = new JLabel("");
+        lblLogo.setIcon(new ImageIcon(
+                Main.class.getResource("/img/blpvd.png")));
+        lblLogo.setBounds(10, 11, 64, 54);
+        panelLateral.add(lblLogo);
+
+        JLabel lblBLPDV = new JLabel("BL-PDV");
+        lblBLPDV.setForeground(new Color(240, 248, 255));
+        lblBLPDV.setFont(new Font("Arial", Font.BOLD, 25));
+        lblBLPDV.setBounds(85, 23, 101, 30);
+        panelLateral.add(lblBLPDV);
+
+        JButton btnFornecedores = new JButton("Fornecedores");
+        btnFornecedores.setBorderPainted(false);
+        btnFornecedores.setForeground(new Color(0, 0, 0));
+        btnFornecedores.setBackground(new Color(123, 104, 238));
+        btnFornecedores.setFont(new Font("Arial", Font.BOLD, 15));
+        btnFornecedores.setIcon(new ImageIcon(
+                Main.class.getResource("/img/fornecedor.jpg")));
+        btnFornecedores.setBounds(10, 102, 176, 41);
+        panelLateral.add(btnFornecedores);
+
+        JLabel lblSistema = new JLabel("Sistema de PDV");
+        lblSistema.setForeground(new Color(255, 255, 255));
+        lblSistema.setBounds(84, 45, 74, 30);
+        panelLateral.add(lblSistema);
+
+        JLabel lblNewLabel = new JLabel("-------------------------------------");
+        lblNewLabel.setForeground(new Color(255, 255, 255));
+        lblNewLabel.setBounds(18, 457, 168, 23);
+        panelLateral.add(lblNewLabel);
+
+        JButton btnNewButton = new JButton("Sobre");
+
+        // EVENTO BOTÃO SOBRE
+        btnNewButton.addActionListener(new ActionListener() {
+
+            public void actionPerformed(ActionEvent e) {
+
+                // ABRIR TELA SOBRE
+                Sobre sobre = new Sobre();
+                sobre.setVisible(true);
+
+            }
+        });
+
+        btnNewButton.setBackground(new Color(106, 90, 205));
+        btnNewButton.setFont(new Font("Arial", Font.BOLD, 13));
+        btnNewButton.setBorderPainted(false);
+        btnNewButton.setHorizontalAlignment(SwingConstants.LEADING);
+        btnNewButton.setIcon(new ImageIcon(
+                Main.class.getResource("/img/sobre.jpg")));
+        btnNewButton.setBounds(10, 479, 176, 48);
+        panelLateral.add(btnNewButton);
+
+        if (db.testarConexao() == true) {
+
+            System.out.println("Banco Conectado");
+            lblMysql.setText("MySQL Conectado");
+            lblStatus.setForeground(Color.GREEN);
+
+        } else {
+
+            System.out.println("Erro na Conexão");
+            lblMysql.setText("MySQL Desconectado");
+            lblStatus.setForeground(Color.RED);
+
+        }
+
+        // COMANDO O MÉTODO (FUNÇÃO) - atualizarData
+        atualizarData();
+
+    }
+
+    // FUNÇÃO (MÉTODO) PARA ATUALIZAR A DATA DO SISTEMA
+    private void atualizarData() {
+
+        // OBTER A DATA DO SISTEMA OPERACIONAL
+        DateTimeFormatter formatoData =
+                DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        String data = LocalDate.now().format(formatoData);
+
+        // ALTERAR O TEXTO DE lblData
+        lblData.setText(data);
+    }
+}
+```
+
+---
+
+## Criando a janela de fornecedores
+
+Agora vamos criar uma nova janela para cadastrar e futuramente gerenciar os fornecedores do BL-PDV.
+
+**Criando a classe frmFornecedor**
+
+No Eclipse:
+
+1. Clique com o botão direito no pacote `view`.
+2. Clique em `New`.
+3. `Other`.
+4. Procure `WindowBuilder`.
+5. `Swing Designer`.
+6. Selecione `JDialog`.
+7. Digite o nome `frmFornecedor`.
+8. Clique em Finish.
+
+A classe será criada no pacote `view`.
+
+---
+
+**Configurando o Design**
+
+Na aba Design:
+
+- Remova os componentes padrão que foram criados, mantendo o componente principal `javax.swing.JDialog` e o `getContentPane`.
+- Configure o tamanho da janela para 680 × 480.
+- Selecione o JDialog.
+- Configure `iconImage` para o ícone de fornecedor.
+- Configure `title` para Fornecedores.
+- Configure `resizable` para `false`.
+- Selecione o `getContentPane`.
+- Configure `layout` para `absolute`.
+
+**resizable**
+
+Determina se o usuário poderá redimensionar a janela.
+
+- `true`: permite redimensionamento.
+- `false`: impede redimensionamento.
+
+---
+
+**Criando os componentes do cadastro**
+
+O formulário será composto por campos para armazenar informações de fornecedores.
+
+Os dados serão:
+
+- ID;
+- Nome;
+- Telefone;
+- E-mail;
+- Site.
+
+**JLabel ID**
+
+Adicione um JLabel.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `lblID` |
+| `text` | ID |
+| `enable` | `false` |
+
+Depois, utilize `Convert Field to Local` conforme a orientação da aula.
+
+**JTextField ID**
+
+Adicione um `JTextField`.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `textID` |
+| `enable` | `false` |
+
+O campo será utilizado para apresentar o identificador do fornecedor.
+
+Como o ID será gerado automaticamente pelo banco de dados, o usuário não deverá digitá-lo manualmente.
+
+---
+
+**JLabel Nome**
+
+Adicione um JLabel.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `lblNome` |
+| `text` | Nome |
+| `enable` | `false` |
+
+**JTextField Nome**
+
+Adicione um `JTextField`.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `textNome` |
+
+Esse campo permitirá digitar o nome do fornecedor.
+
+---
+
+**Telefone**
+
+Adicione um JTextField:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `textFone` |
+
+Adicione também um JLabel:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `lblFone` |
+| `text` | Fone |
+| `enable` | `false` |
+
+---
+
+**E-mail**
+
+Adicione um JTextField:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `textEmail` |
+
+Adicione um JLabel:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `lblEmail` |
+| `text` | Email |
+| `enable` | `false` |
+
+---
+
+**Site**
+
+Adicione um JTextField:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `textSite` |
+
+Adicione um JLabel:
+
+| Propriedade | Valor |
+|---|---|
+| `variable` | `lblSite` |
+| `text` | Site |
+| `enable` | `false` |
+
+---
+
+**O que é JTextField?**
+
+O `JTextField` é um componente Swing utilizado para receber ou exibir textos em uma única linha.
+
+Exemplos:
+
+- Nome;
+- Telefone;
+- E-mail;
+- Endereço;
+- Código;
+- Site.
+
+**Exemplo**
+
+```java
+JTextField textNome = new JTextField();
+```
+
+Cria um campo de texto vazio.
+
+Para obter o texto digitado:
+
+```java
+String nome = textNome.getText();
+```
+
+Para alterar o conteúdo:
+
+```java
+textNome.setText("Fornecedor ABC");
+```
+
+Para limpar:
+
+```java
+textNome.setText("");
+```
+
+**columns**
+
+```java
+textNome.setColumns(10);
+```
+
+Define a quantidade de colunas utilizada como referência para o tamanho preferencial do campo.
+
+No entanto, quando usamos:
+
+```java
+textNome.setBounds(57, 43, 281, 20);
+```
+
+a largura e a altura reais do componente são definidas pelo `setBounds()`.
+
+---
+
+### Código final da classe frmFornecedor.java
+
+```java
+package view;
+
+import javax.swing.JDialog;
+import java.awt.Toolkit;
+import javax.swing.JLabel;
+import java.awt.Font;
+import javax.swing.JTextField;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
+public class frmFornecedor extends JDialog {
+
+    private static final long serialVersionUID = 1L;
+
+    private JLabel lblID;
+    private JTextField textID;
+    private JTextField textNome;
+    private JLabel lblNome;
+    private JTextField textFone;
+    private JTextField textEmail;
+    private JLabel lblFone;
+    private JLabel lblEmail;
+    private JTextField textSite;
+    private JLabel lblSite;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        // USO DA BIBLIOTECA FLATLAF (SWING MODERNO)
+        FlatDarkLaf.setup();
+
+        try {
+            frmFornecedor dialog = new frmFornecedor();
+            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+            dialog.setVisible(true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Create the dialog.
+     */
+    public frmFornecedor() {
+
+        setResizable(false);
+        setTitle("Fornecedores");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+                frmFornecedor.class.getResource("/img/fornecedor.jpg")));
+
+        setBounds(100, 100, 680, 480);
+        getContentPane().setLayout(null);
+
+        // CENTRALIZAR A TELA AO ABRIR
+        setLocationRelativeTo(null);
+
+        lblID = new JLabel("ID");
+        lblID.setEnabled(false);
+        lblID.setFont(new Font("Arial", Font.BOLD, 14));
+        lblID.setBounds(10, 11, 19, 17);
+        getContentPane().add(lblID);
+
+        textID = new JTextField();
+        textID.setEnabled(false);
+        textID.setBounds(29, 10, 96, 20);
+        getContentPane().add(textID);
+        textID.setColumns(10);
+
+        lblNome = new JLabel("Nome");
+        lblNome.setFont(new Font("Arial", Font.BOLD, 14));
+        lblNome.setEnabled(false);
+        lblNome.setBounds(10, 44, 48, 17);
+        getContentPane().add(lblNome);
+
+        textNome = new JTextField();
+        textNome.setColumns(10);
+        textNome.setBounds(57, 43, 281, 20);
+        getContentPane().add(textNome);
+
+        textFone = new JTextField();
+        textFone.setColumns(10);
+        textFone.setBounds(57, 71, 121, 20);
+        getContentPane().add(textFone);
+
+        lblFone = new JLabel("Fone");
+        lblFone.setFont(new Font("Arial", Font.BOLD, 14));
+        lblFone.setEnabled(false);
+        lblFone.setBounds(10, 72, 48, 17);
+        getContentPane().add(lblFone);
+
+        lblEmail = new JLabel("Email");
+        lblEmail.setFont(new Font("Arial", Font.BOLD, 14));
+        lblEmail.setEnabled(false);
+        lblEmail.setBounds(10, 103, 48, 17);
+        getContentPane().add(lblEmail);
+
+        textEmail = new JTextField();
+        textEmail.setColumns(10);
+        textEmail.setBounds(57, 102, 281, 20);
+        getContentPane().add(textEmail);
+
+        lblSite = new JLabel("Site");
+        lblSite.setFont(new Font("Arial", Font.BOLD, 14));
+        lblSite.setEnabled(false);
+        lblSite.setBounds(10, 138, 32, 17);
+        getContentPane().add(lblSite);
+
+        textSite = new JTextField();
+        textSite.setColumns(10);
+        textSite.setBounds(57, 137, 281, 20);
+        getContentPane().add(textSite);
+    }
+}
+```
+
+---
+
+## Criando o pacote model
+
+Agora vamos criar um novo pacote dentro do `src`.
+
+No Eclipse:
+
+1. Clique com o botão direito em `src`.
+2. `New`.
+3. `Package`.
+4. Digite `model`.
+5. Clique em Finish.
+
+O pacote `model` será responsável por armazenar as classes que representam os dados do sistema.
+
+**O que é Model?**
+
+Em aplicações organizadas em camadas, o Model representa os dados e as regras relacionadas a esses dados.
+
+No nosso projeto, por exemplo, a classe `Fornecedor` representará um fornecedor e suas informações.
+
+A separação dos pacotes ajuda a organizar o sistema:
+
+| Pacote | Responsabilidade |
+|---|---|
+| `view` | Interface gráfica |
+| `database` | Conexão e acesso ao banco |
+| `model` | Representação dos dados |
+
+Essa organização facilita manutenção, compreensão e evolução do projeto.
+
+---
+
+## Criando a classe Fornecedor
+
+Dentro do pacote `model`:
+
+1. Clique com o botão direito.
+2. `New`.
+3. `Class`.
+4. Nome: `Fornecedor`.
+5. Clique em Finish.
+
+A classe `Fornecedor` será responsável por representar os dados de um fornecedor.
+
+**Atributos**
+
+```java
+private int idFornecedor;
+private String nome;
+private String fone;
+private String email;
+private String site;
+```
+
+Esses atributos correspondem às informações da tabela `fornecedores` criada anteriormente no MySQL.
+
+| Java | Banco de dados | Tipo |
+|---|---|---|
+| `idFornecedor` | `idFornecedor` | INT |
+| `nome` | `nome` | VARCHAR |
+| `fone` | `fone` | VARCHAR |
+| `email` | `email` | VARCHAR |
+| `site` | `site` | VARCHAR |
+
+**Por que os atributos são private?**
+
+Utilizamos `private` para impedir que outras classes acessem diretamente os atributos.
+
+Isso faz parte do conceito de **encapsulamento** da Programação Orientada a Objetos.
+
+Em vez de acessar diretamente os atributos, outras classes utilizam métodos públicos para consultar ou alterar os valores.
+
+---
+
+## Getters e Setters
+
+A classe `Fornecedor` possui métodos chamados getters e setters.
+
+**Getter**
+
+O Getter permite obter o valor armazenado em um atributo.
+
+Exemplo:
+
+```java
+public String getNome() {
+    return nome;
+}
+```
+
+Esse método retorna o nome do fornecedor.
+
+Quando outra classe chama:
+
+```java
+fornecedor.getNome();
+```
+
+ela recebe o valor armazenado no atributo `nome`.
+
+**Setter**
+
+O Setter permite alterar o valor de um atributo.
+
+Exemplo:
+
+```java
+public void setNome(String nome) {
+    this.nome = nome;
+}
+```
+
+**Entendendo o this**
+
+No código:
+
+```java
+this.nome = nome;
+```
+
+Existem dois elementos chamados `nome`:
+
+- `this.nome`: atributo da classe.
+- `nome`: parâmetro recebido pelo método.
+
+O `this` indica que estamos nos referindo ao atributo do objeto atual.
+
+Assim, o valor recebido pelo parâmetro é armazenado no atributo da classe.
+
+---
+
+### Código completo da classe Fornecedor.java
+
+```java
+package model;
+
+public class Fornecedor {
+
+    // MODELO DE DADOS DA TABELA FORNECEDORES
+
+    private int idFornecedor;
+    private String nome;
+    private String fone;
+    private String email;
+    private String site;
+
+    public int getIdFornecedor() {
+        return idFornecedor;
+    }
+
+    public void setIdFornecedor(int idFornecedor) {
+        this.idFornecedor = idFornecedor;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getFone() {
+        return fone;
+    }
+
+    public void setFone(String fone) {
+        this.fone = fone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getSite() {
+        return site;
+    }
+
+    public void setSite(String site) {
+        this.site = site;
+    }
+}
+```
+
+---
+
+## Utilizando a classe Fornecedor
+
+A classe criada ainda não está conectada diretamente ao banco de dados.
+
+Ela apenas representa os dados de um fornecedor dentro do Java.
+
+Podemos criar um objeto e armazenar informações nele.
+
+**Exemplo**
+
+```java
+Fornecedor fornecedor = new Fornecedor();
+
+fornecedor.setNome("Loja ABC");
+fornecedor.setFone("11999999999");
+fornecedor.setEmail("contato@lojaabc.com");
+fornecedor.setSite("www.lojaabc.com");
+```
+
+Agora o objeto possui os dados que foram definidos.
+
+Para recuperar essas informações:
+
+```java
+System.out.println(fornecedor.getNome());
+System.out.println(fornecedor.getFone());
+System.out.println(fornecedor.getEmail());
+System.out.println(fornecedor.getSite());
+```
+
+**Resultado**
+
+```text
+Loja ABC
+11999999999
+contato@lojaabc.com
+www.lojaabc.com
+```
+
+O atributo `idFornecedor` não foi definido manualmente nesse exemplo. Quando o fornecedor for inserido no banco de dados, o MySQL poderá gerar o ID automaticamente por meio do `AUTO_INCREMENT`.
+
+---
+
+**Relação entre View, Model e Database**
+
+Neste projeto, estamos começando a separar responsabilidades.
+
+```text
+┌─────────────────────┐
+│        VIEW         │
+│  Interface gráfica  │
+│  Main               │
+│  Sobre              │
+│  frmFornecedor      │
+└──────────┬──────────┘
+           │
+           │ Dados e interação
+           v
+┌─────────────────────┐
+│        MODEL        │
+│  Fornecedor         │
+│  Representa dados   │
+└─────────────────────┘
+
+┌─────────────────────┐
+│      DATABASE       │
+│  Database.java      │
+│  Conexão MySQL      │
+└─────────────────────┘
+```
+
+A `View` apresenta a interface ao usuário.
+
+O `Model` representa os dados utilizados pelo sistema.
+
+O `Database` é responsável pela conexão com o banco de dados.
+
+Posteriormente, essas partes serão integradas para que os dados digitados no formulário possam ser cadastrados, consultados, alterados e excluídos no banco.
+
+---
+
+**JLabel desabilitados**
+
+No código, os labels recebem:
+
+```java
+lblNome.setEnabled(false);
+```
+
+Isso pode fazer com que o texto fique visualmente desabilitado, dependendo do Look and Feel.
+
+Um JLabel normalmente não precisa ser desabilitado para impedir edição, porque ele não é um campo editável.
+
+**Centralização das janelas**
+
+Tanto `Sobre` quanto `frmFornecedor` utilizam:
+
+```java
+setLocationRelativeTo(null);
+```
+
+Isso centraliza as janelas na tela.
+
+**O cadastro ainda não grava no banco**
+
+A janela `frmFornecedor` possui os campos visuais, mas ainda não realiza operações SQL.
+
+Até este ponto, temos:
+
+- Interface do formulário;
+- Campos para os dados;
+- Classe Model `Fornecedor`;
+- Conexão com o banco desenvolvida anteriormente.
+
+O próximo passo será integrar esses componentes para realizar operações de cadastro.
+
+---
+
+## Guia Rápido de Memorização
+
+| Código / conceito | Função |
+|---|---|
+| `dispose()` | Fecha e libera a janela |
+| `ActionListener` | Trata eventos de ação |
+| `actionPerformed()` | Executa quando uma ação é disparada |
+| `MouseAdapter` | Facilita a implementação de eventos de mouse |
+| `mouseClicked()` | Trata clique do mouse |
+| `Desktop.getDesktop()` | Acessa funcionalidades do Desktop |
+| `desktop.browse(uri)` | Solicita abertura de um endereço no navegador |
+| `URI` | Representa um identificador/endereço de recurso |
+| `setLocationRelativeTo(null)` | Centraliza a janela na tela |
+| `JTextField` | Campo de entrada de texto |
+| `getText()` | Obtém o texto de um componente |
+| `setText()` | Altera o texto de um componente |
+| `private` | Restringe acesso direto |
+| `Getter` | Obtém o valor de um atributo |
+| `Setter` | Altera o valor de um atributo |
+| `this` | Referencia o objeto atual |
+| `Model` | Representa dados e regras associadas |
+| `View` | Interface gráfica da aplicação |
+
+---
+
+**Resumo Relâmpago**
+
+1. `dispose()` fecha a janela atual e libera recursos gráficos.
+2. `ActionListener` trata eventos de ação, como cliques em botões.
+3. `MouseAdapter` facilita a criação de eventos relacionados ao mouse.
+4. `Desktop.browse()` solicita que o navegador padrão abra uma URI.
+5. `setLocationRelativeTo(null)` centraliza a janela na tela.
+6. `JTextField` permite receber e exibir textos de uma linha.
+7. Getters recuperam valores e setters alteram os atributos.
+8. `this` referencia o objeto atual e diferencia atributos de parâmetros.
+9. A classe `Fornecedor` representa os dados de um fornecedor no Java.
+10. A separação entre `view`, `model` e `database` organiza as responsabilidades do projeto.
+
+---
+
+# BL-PDV: Validação de campos e cadastro de fornecedores
+
+**Criando a classe Validador**
+
+Nesta etapa, vamos criar uma classe responsável por controlar o que o usuário pode digitar nos campos de texto do sistema.
+
+Por exemplo, podemos definir que:
+
+- O campo Nome aceita até 50 caracteres.
+- O campo Telefone aceita até 20 caracteres.
+- Um campo numérico aceita somente números de 0 a 9.
+- Um campo decimal aceita números com vírgula ou ponto como separador decimal.
+
+Essa validação ajuda a evitar que o usuário digite informações fora do padrão esperado.
+
+## Criando o package utils
+
+Dentro da pasta `src`:
+
+1. Clique com o botão direito.
+2. Selecione **New → Package**.
+3. Digite `utils`.
+4. Clique em **Finish**.
+
+Dentro desse package, crie uma classe chamada `Validador`.
+
+O caminho ficará assim:
+
+```text
+src
+└── utils
+    └── Validador.java
+```
+
+### Código da classe Validador
+
+```java
+package utils;
+
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.PlainDocument;
+
+public class Validador extends PlainDocument {
+
+    private static final long serialVersionUID = 1L;
+
+    private int limite;
+    private String tipo;
+
+    public Validador(int limite) {
+        super();
+        this.limite = limite;
+        this.tipo = "texto";
+    }
+
+    public Validador(int limite, String tipo) {
+        super();
+        this.limite = limite;
+        this.tipo = tipo;
+    }
+
+    public void insertString(int ofs, String str, AttributeSet a)
+            throws BadLocationException {
+
+        // VERIFICAR SE O TEXTO É NULO
+        if (str == null) {
+            return;
+        }
+
+        // VERIFICA LIMITE DE CARACTERES
+        if (getLength() + str.length() > limite) {
+            return;
+        }
+
+        // VERIFICAR O TIPO DE TEXTO
+        if (tipo.equals("texto")) {
+            super.insertString(ofs, str, a);
+
+        // VERIFICAR SE O NÚMERO É INTEIRO
+        } else if (tipo.equals("inteiro")) {
+
+            // ACEITA SOMENTE NÚMEROS DE 0 A 9
+            if (str.matches("[0-9]+")) {
+                super.insertString(ofs, str, a);
+            }
+
+        // VERIFICAR SE É DECIMAL
+        } else if (tipo.equals("decimal")) {
+
+            // TEXTO ATUAL NO CAMPO
+            String textoAtual = getText(0, getLength());
+
+            // TEXTO QUE SERÁ INSERIDO
+            String novoTexto = textoAtual.substring(0, ofs)
+                    + str
+                    + textoAtual.substring(ofs);
+
+            // ACEITA NÚMEROS E UMA VÍRGULA OU PONTO
+            if (novoTexto.matches("[0-9]*([,.][0-9]*)?")) {
+                super.insertString(ofs, str, a);
+            }
+        }
+    }
+}
+```
+
+**Entendendo a classe Validador**
+
+**Herança de PlainDocument**
+
+```java
+public class Validador extends PlainDocument
+```
+
+A classe `Validador` herda de `PlainDocument`, uma classe do Java Swing responsável por controlar o conteúdo de documentos de texto.
+
+Isso permite modificar o comportamento dos campos de texto, definindo regras para aquilo que pode ser digitado.
+
+Em outras palavras, a classe `Validador` funciona como um filtro entre o teclado e o campo de texto.
+
+**Atributos da classe**
+
+```java
+private int limite;
+private String tipo;
+```
+
+- `limite`: determina a quantidade máxima de caracteres permitidos.
+- `tipo`: determina qual regra de validação será utilizada.
+
+O modificador `private` impede que esses atributos sejam acessados diretamente de outras classes.
+
+**Primeiro construtor**
+
+```java
+public Validador(int limite) {
+    super();
+    this.limite = limite;
+    this.tipo = "texto";
+}
+```
+
+Esse construtor recebe apenas o limite de caracteres.
+
+Como não foi informado um tipo específico, ele define automaticamente o tipo como `"texto"`.
+
+Exemplo:
+
+```java
+new Validador(50);
+```
+
+Significa que o campo poderá receber texto com até 50 caracteres.
+
+**Segundo construtor**
+
+```java
+public Validador(int limite, String tipo) {
+    super();
+    this.limite = limite;
+    this.tipo = tipo;
+}
+```
+
+Esse construtor recebe dois parâmetros:
+
+- `limite`: quantidade máxima de caracteres.
+- `tipo`: regra de validação que será aplicada.
+
+Exemplo:
+
+```java
+new Validador(50, "texto");
+```
+
+Nesse caso, o campo terá limite de 50 caracteres e utilizará a validação de texto.
+
+Também poderíamos utilizar:
+
+```java
+new Validador(10, "inteiro");
+new Validador(10, "decimal");
+```
+
+**Método insertString()**
+
+```java
+public void insertString(int ofs, String str, AttributeSet a)
+        throws BadLocationException
+```
+
+Esse método é chamado quando algum conteúdo é inserido no documento do campo de texto.
+
+Seus parâmetros são:
+
+| Parâmetro | Significado |
+|---|---|
+| `ofs` | Posição em que o conteúdo será inserido. |
+| `str` | Texto que será inserido. |
+| `a` | Atributos associados ao texto. |
+
+A palavra `throws` indica que o método pode lançar uma exceção chamada `BadLocationException`, relacionada a uma posição inválida no documento.
+
+Como estamos sobrescrevendo um método herdado de `PlainDocument`, podemos controlar o que acontece durante a inserção de conteúdo.
+
+## Verificando se o texto é nulo
+
+```java
+if (str == null) {
+    return;
+}
+```
+
+Primeiro, verificamos se o conteúdo recebido é `null`.
+
+Se for, o método utiliza `return` para interromper sua execução.
+
+Isso evita tentar processar uma informação inexistente.
+
+## Limitando a quantidade de caracteres
+
+```java
+if (getLength() + str.length() > limite) {
+    return;
+}
+```
+
+Aqui verificamos se a quantidade de caracteres ultrapassará o limite estabelecido.
+
+- `getLength()`: retorna a quantidade de caracteres que já existem no campo.
+- `str.length()`: retorna a quantidade de caracteres que estão sendo inseridos.
+- `limite`: representa a quantidade máxima permitida.
+
+Exemplo:
+
+Se o limite for 50 e o campo já tiver 45 caracteres, não será possível inserir mais 6 caracteres de uma vez, pois o total chegaria a 51.
+
+O `return` impede a inserção quando o limite é ultrapassado.
+
+## Validando texto
+
+```java
+if (tipo.equals("texto")) {
+    super.insertString(ofs, str, a);
+}
+```
+
+Quando o tipo for `"texto"`, o conteúdo será inserido normalmente, respeitando o limite de caracteres.
+
+O método `equals()` compara o conteúdo de duas Strings.
+
+Já `super.insertString()` chama o método original da classe `PlainDocument`, realizando a inserção no campo.
+
+## Validando números inteiros
+
+```java
+else if (tipo.equals("inteiro")) {
+
+    if (str.matches("[0-9]+")) {
+        super.insertString(ofs, str, a);
+    }
+}
+```
+
+Quando o tipo for `"inteiro"`, o sistema verifica se o conteúdo inserido contém somente números de 0 a 9.
+
+O método `matches()` verifica se o texto corresponde a uma expressão regular (*Regex*).
+
+A expressão:
+
+```java
+[0-9]+
+```
+
+Significa:
+
+- `[0-9]`: aceita qualquer algarismo entre 0 e 9.
+- `+`: exige pelo menos um caractere.
+
+Exemplos:
+
+| Entrada | Resultado |
+|---|---|
+| `123` | Aceita |
+| `4567` | Aceita |
+| `12a` | Rejeita |
+| `abc` | Rejeita |
+| `-10` | Rejeita |
+
+Essa validação não permite números negativos, pois o sinal de menos não faz parte da expressão.
+
+## Validando números decimais
+
+```java
+else if (tipo.equals("decimal")) {
+
+    String textoAtual = getText(0, getLength());
+
+    String novoTexto = textoAtual.substring(0, ofs)
+            + str
+            + textoAtual.substring(ofs);
+
+    if (novoTexto.matches("[0-9]*([,.][0-9]*)?")) {
+        super.insertString(ofs, str, a);
+    }
+}
+```
+
+Essa parte permite inserir números decimais utilizando vírgula ou ponto como separador.
+
+Primeiro, obtemos o conteúdo que já existe no campo:
+
+```java
+String textoAtual = getText(0, getLength());
+```
+
+- `getText()`: recupera o conteúdo do documento.
+- `0`: posição inicial da leitura.
+- `getLength()`: quantidade total de caracteres existentes.
+
+Depois, montamos uma String com o conteúdo que existiria após a inserção:
+
+```java
+String novoTexto = textoAtual.substring(0, ofs)
+        + str
+        + textoAtual.substring(ofs);
+```
+
+O método `substring()` permite obter partes de uma String.
+
+A montagem considera três partes:
+
+1. Texto que aparece antes da posição de inserção.
+2. Novo conteúdo que será inserido.
+3. Texto que aparece depois da posição de inserção.
+
+Isso é importante porque a validação precisa considerar o resultado completo, não somente os caracteres novos.
+
+**Entendendo a expressão regular**
+
+```java
+[0-9]*([,.][0-9]*)?
+```
+
+- `[0-9]*`: aceita zero ou mais números.
+- `[,.]`: aceita vírgula ou ponto.
+- `(...)`: agrupa uma parte da expressão.
+- `?`: torna o grupo anterior opcional.
+
+Exemplos:
+
+| Entrada | Resultado |
+|---|---|
+| `100` | Aceita |
+| `10,50` | Aceita |
+| `10.50` | Aceita |
+| `0,75` | Aceita |
+| `10,50,20` | Rejeita |
+| `10.50.20` | Rejeita |
+| `10a` | Rejeita |
+
+**Observação importante:** essa expressão também permite estados intermediários, como uma String vazia ou apenas um separador decimal. Isso pode ser útil durante a digitação, mas a validação final do valor deve ser feita antes de salvar os dados.
+
+## Como utilizar a classe Validador
+
+Depois de criar a classe, podemos utilizá-la em qualquer `JTextField`.
+
+Exemplo:
+
+```java
+textNome.setDocument(new Validador(50));
+```
+
+Isso limita o campo a 50 caracteres.
+
+Para aceitar somente números inteiros:
+
+```java
+textID.setDocument(new Validador(10, "inteiro"));
+```
+
+Para aceitar números decimais:
+
+```java
+textPreco.setDocument(new Validador(10, "decimal"));
+```
+
+**Atenção:** a classe `Validador` não altera automaticamente todos os campos do sistema. É necessário aplicar o validador individualmente em cada `JTextField`.
+
+---
+
+## Criando a classe FornecedorController
+
+Agora vamos criar a classe responsável por fazer a comunicação entre a aplicação Java e o banco de dados.
+
+Até aqui, temos três partes importantes:
+
+- **View:** representa a interface gráfica que o usuário utiliza.
+- **Model:** representa os dados e as informações do sistema.
+- **Controller:** controla as operações e faz a comunicação entre a interface e o banco de dados.
+
+Essa organização segue a ideia do padrão arquitetural MVC (*Model-View-Controller*).
+
+## Criando o package controller
+
+Dentro da pasta `src`:
+
+1. Clique com o botão direito.
+2. Selecione **New → Package**.
+3. Digite `controller`.
+4. Clique em **Finish**.
+
+Dentro desse package, crie uma classe chamada `FornecedorController`.
+
+A estrutura ficará assim:
+
+```text
+src
+├── controller
+│   └── FornecedorController.java
+├── database
+│   └── Database.java
+├── model
+│   └── Fornecedor.java
+├── utils
+│   └── Validador.java
+└── view
+    ├── Main.java
+    ├── Sobre.java
+    └── frmFornecedor.java
+```
+
+### Código da classe FornecedorController
+
+```java
+package controller;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+import database.Database;
+import model.Fornecedor;
+
+// SERÁ A CLASSE UTILIZADA PARA FAZER O CRUD
+public class FornecedorController {
+
+    // OBJETO DATABASE - ACESSO AO BANCO DE DADOS
+    Database database = new Database();
+
+    // MÉTODOS (FUNÇÕES) CRUD
+
+    // ======================
+    // ADICIONAR FORNECEDORES
+    // ======================
+    public void Adicionar(Fornecedor fornecedor) {
+
+        try {
+
+            String sql = """
+                insert into fornecedores (nome, fone, email, site)
+                values (?,?,?,?)
+            """;
+
+            Connection con = database.conectar();
+
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            // 1, 2, 3, 4 = (?, ?, ?, ?)
+            stmt.setString(1, fornecedor.getNome());
+            stmt.setString(2, fornecedor.getFone());
+            stmt.setString(3, fornecedor.getEmail());
+            stmt.setString(4, fornecedor.getSite());
+
+            stmt.executeUpdate();
+
+            // FECHAR A CONEXÃO COM O BANCO
+            stmt.close();
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println(2);
+        }
+    }
+}
+```
+
+**Entendendo a classe FornecedorController**
+
+**Importando as classes necessárias**
+
+```java
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+import database.Database;
+import model.Fornecedor;
+```
+
+Essas importações permitem utilizar recursos de diferentes partes do projeto.
+
+| Importação | Finalidade |
+|---|---|
+| `Connection` | Representa uma conexão com o banco de dados. |
+| `PreparedStatement` | Permite preparar e executar comandos SQL com parâmetros. |
+| `Database` | Classe criada anteriormente para conectar ao MySQL. |
+| `Fornecedor` | Classe Model que representa os dados de um fornecedor. |
+
+**Criando o objeto Database**
+
+```java
+Database database = new Database();
+```
+
+Criamos um objeto da classe `Database`.
+
+Esse objeto será utilizado para acessar o método `conectar()`, responsável por estabelecer a conexão com o banco de dados.
+
+**Criando o método Adicionar()**
+
+```java
+public void Adicionar(Fornecedor fornecedor)
+```
+
+Esse método recebe um objeto da classe `Fornecedor`.
+
+O objeto contém as informações que serão cadastradas:
+
+- Nome.
+- Telefone.
+- E-mail.
+- Site.
+
+O tipo de retorno é `void`, ou seja, o método executa a operação, mas não devolve um resultado para quem o chamou.
+
+**Criando o comando SQL**
+
+```java
+String sql = """
+    insert into fornecedores (nome, fone, email, site)
+    values (?,?,?,?)
+""";
+```
+
+Esse comando realiza a inserção de um novo registro na tabela `fornecedores`.
+
+A instrução SQL utilizada é:
+
+```sql
+INSERT INTO fornecedores (nome, fone, email, site)
+VALUES (?, ?, ?, ?);
+```
+
+O comando `INSERT INTO` é utilizado para adicionar registros em uma tabela.
+
+Os pontos de interrogação representam parâmetros que serão preenchidos posteriormente.
+
+**Estabelecendo a conexão**
+
+```java
+Connection con = database.conectar();
+```
+
+Chamamos o método `conectar()` da classe `Database`.
+
+O resultado é armazenado na variável `con`, que representa a conexão com o MySQL.
+
+**Preparando o comando SQL**
+
+```java
+PreparedStatement stmt = con.prepareStatement(sql);
+```
+
+O `PreparedStatement` prepara o comando SQL para receber os valores.
+
+Uma das vantagens desse recurso é permitir que os dados sejam enviados separadamente do comando SQL, reduzindo riscos de SQL Injection.
+
+**Preenchendo os parâmetros**
+
+```java
+stmt.setString(1, fornecedor.getNome());
+stmt.setString(2, fornecedor.getFone());
+stmt.setString(3, fornecedor.getEmail());
+stmt.setString(4, fornecedor.getSite());
+```
+
+Aqui preenchemos os quatro parâmetros do comando SQL.
+
+O primeiro argumento de `setString()` representa a posição do parâmetro, começando em 1.
+
+O segundo argumento representa o valor que será enviado.
+
+| Posição | Método | Informação |
+|---|---|---|
+| 1 | `getNome()` | Nome do fornecedor |
+| 2 | `getFone()` | Telefone |
+| 3 | `getEmail()` | E-mail |
+| 4 | `getSite()` | Site |
+
+Os métodos `getNome()`, `getFone()`, `getEmail()` e `getSite()` pertencem à classe `Fornecedor` e recuperam os valores armazenados no objeto.
+
+**Executando o comando SQL**
+
+```java
+stmt.executeUpdate();
+```
+
+O método `executeUpdate()` executa comandos SQL que modificam os dados do banco.
+
+É utilizado principalmente em operações como:
+
+- `INSERT`: adicionar registros.
+- `UPDATE`: atualizar registros.
+- `DELETE`: excluir registros.
+
+No nosso caso, ele executa o `INSERT`, adicionando o fornecedor à tabela.
+
+**Fechando a conexão**
+
+```java
+stmt.close();
+con.close();
+```
+
+Depois de executar o comando, fechamos o `PreparedStatement` e a conexão.
+
+Isso libera os recursos utilizados pela aplicação.
+
+**Tratamento de exceções**
+
+```java
+catch (Exception e) {
+    System.out.println(2);
+}
+```
+
+O `catch` captura possíveis erros que acontecerem dentro do bloco `try`.
+
+Entretanto, imprimir apenas o número `2` não mostra qual foi o problema.
+
+Uma forma mais útil de identificar o erro seria:
+
+```java
+catch (Exception e) {
+    e.printStackTrace();
+}
+```
+
+Assim, o Eclipse apresenta detalhes da exceção no console.
+
+## Entendendo o CRUD
+
+CRUD é uma sigla formada pelas quatro operações básicas utilizadas para manipular dados em um banco de dados.
+
+| Letra | Operação | SQL | Finalidade |
+|---|---|---|---|
+| C | Create | `INSERT` | Criar ou adicionar registros. |
+| R | Read | `SELECT` | Consultar registros. |
+| U | Update | `UPDATE` | Atualizar registros. |
+| D | Delete | `DELETE` | Excluir registros. |
+
+Nesta etapa do projeto, estamos implementando a primeira operação: **Create**, responsável por adicionar fornecedores.
+
+As demais operações serão implementadas posteriormente.
+
+---
+
+## Integrando o Controller à tela frmFornecedor
+
+Agora vamos conectar a interface gráfica à classe responsável por salvar os dados no banco.
+
+Para isso, precisamos criar dois objetos dentro do construtor de `frmFornecedor`.
+
+**Importando as classes**
+
+No início do arquivo `frmFornecedor.java`, adicione:
+
+```java
+import controller.FornecedorController;
+import model.Fornecedor;
+import utils.Validador;
+```
+
+Essas importações permitem utilizar o Controller, o Model e a classe de validação.
+
+## Criando os objetos
+
+Dentro do construtor `frmFornecedor()`, adicione:
+
+```java
+// OBJETO CONTROLLER
+FornecedorController controller = new FornecedorController();
+
+// OBJETO FORNECEDOR
+Fornecedor fornecedor = new Fornecedor();
+```
+
+**Objeto Controller**
+
+```java
+FornecedorController controller = new FornecedorController();
+```
+
+Cria um objeto responsável por acessar os métodos de cadastro e demais operações do banco de dados.
+
+**Objeto Fornecedor**
+
+```java
+Fornecedor fornecedor = new Fornecedor();
+```
+
+Cria um objeto que armazenará as informações digitadas pelo usuário.
+
+O funcionamento será:
+
+1. O usuário preenche os campos da tela.
+2. Os valores são transferidos para o objeto `Fornecedor`.
+3. O objeto é enviado ao `FornecedorController`.
+4. O Controller executa o comando SQL.
+5. O registro é inserido no banco de dados.
+
+### 3.3. Aplicando a validação nos campos
+
+Agora vamos configurar o limite de caracteres dos campos de texto.
+
+No campo Nome:
+
+```java
+textNome.setDocument(new Validador(50));
+```
+
+No campo Telefone:
+
+```java
+textFone.setDocument(new Validador(20));
+```
+
+No campo E-mail:
+
+```java
+textEmail.setDocument(new Validador(50));
+```
+
+Cada linha associa um objeto `Validador` ao documento do respectivo campo.
+
+Como estamos utilizando o construtor que recebe somente o limite, os campos utilizarão automaticamente o tipo `"texto"`.
+
+**Observação:** apesar de o campo Telefone normalmente receber números, nesta configuração ele ainda aceita texto, pois estamos utilizando `new Validador(20)`, que define o tipo padrão como `"texto"`.
+
+### Código da primeira versão de frmFornecedor
+
+Nesta primeira etapa, a tela já possui os campos e suas respectivas validações, mas ainda não possui o botão de cadastro.
+
+```java
+package view;
+
+import java.awt.Font;
+import java.awt.Toolkit;
+
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
+import controller.FornecedorController;
+import model.Fornecedor;
+import utils.Validador;
+
+public class frmFornecedor extends JDialog {
+
+    private static final long serialVersionUID = 1L;
+
+    private JLabel lblID;
+    private JTextField textID;
+    private JTextField textNome;
+    private JLabel lblNome;
+    private JTextField textFone;
+    private JTextField textEmail;
+    private JLabel lblFone;
+    private JLabel lblEmail;
+    private JTextField textSite;
+    private JLabel lblSite;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        // USO DA BIBLIOTECA FLATLAF (SWING MODERNO)
+        FlatDarkLaf.setup();
+
+        try {
+            frmFornecedor dialog = new frmFornecedor();
+            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+            dialog.setVisible(true);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Create the dialog.
+     */
+    public frmFornecedor() {
+
+        setResizable(false);
+        setTitle("Fornecedores");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+                frmFornecedor.class.getResource("/img/fornecedor.jpg")));
+
+        setBounds(100, 100, 680, 480);
+        getContentPane().setLayout(null);
+
+        // CENTRALIZAR A TELA AO ABRIR
+        setLocationRelativeTo(null);
+
+        // OBJETO CONTROLLER
+        FornecedorController controller = new FornecedorController();
+
+        // OBJETO FORNECEDOR
+        Fornecedor fornecedor = new Fornecedor();
+
+        lblID = new JLabel("ID");
+        lblID.setEnabled(false);
+        lblID.setFont(new Font("Arial", Font.BOLD, 14));
+        lblID.setBounds(10, 11, 19, 17);
+        getContentPane().add(lblID);
+
+        textID = new JTextField();
+        textID.setEnabled(false);
+        textID.setBounds(29, 10, 96, 20);
+        getContentPane().add(textID);
+        textID.setColumns(10);
+
+        lblNome = new JLabel("Nome");
+        lblNome.setFont(new Font("Arial", Font.BOLD, 14));
+        lblNome.setEnabled(false);
+        lblNome.setBounds(10, 44, 48, 17);
+        getContentPane().add(lblNome);
+
+        textNome = new JTextField();
+        textNome.setColumns(10);
+        textNome.setBounds(57, 43, 281, 20);
+        getContentPane().add(textNome);
+
+        // VALIDAÇÃO DE NÚMERO MÁXIMO DE CARACTERES
+        textNome.setDocument(new Validador(50));
+
+        textFone = new JTextField();
+        textFone.setColumns(10);
+        textFone.setBounds(57, 71, 121, 20);
+        getContentPane().add(textFone);
+        textFone.setDocument(new Validador(20));
+
+        lblFone = new JLabel("Fone");
+        lblFone.setFont(new Font("Arial", Font.BOLD, 14));
+        lblFone.setEnabled(false);
+        lblFone.setBounds(10, 72, 48, 17);
+        getContentPane().add(lblFone);
+
+        lblEmail = new JLabel("Email");
+        lblEmail.setFont(new Font("Arial", Font.BOLD, 14));
+        lblEmail.setEnabled(false);
+        lblEmail.setBounds(10, 103, 48, 17);
+        getContentPane().add(lblEmail);
+
+        textEmail = new JTextField();
+        textEmail.setColumns(10);
+        textEmail.setBounds(57, 102, 281, 20);
+        getContentPane().add(textEmail);
+        textEmail.setDocument(new Validador(50));
+
+        lblSite = new JLabel("Site");
+        lblSite.setFont(new Font("Arial", Font.BOLD, 14));
+        lblSite.setEnabled(false);
+        lblSite.setBounds(10, 138, 32, 17);
+        getContentPane().add(lblSite);
+
+        textSite = new JTextField();
+        textSite.setColumns(10);
+        textSite.setBounds(57, 137, 281, 20);
+        getContentPane().add(textSite);
+    }
+}
+```
+
+---
+
+## Configurando o botão Adicionar
+
+Agora vamos adicionar um botão responsável por cadastrar os fornecedores.
+
+**Adicionando o botão pelo WindowBuilder**
+
+Abra `frmFornecedor.java` e vá para a aba **Design**.
+
+Na área de componentes:
+
+1. Localize `JButton`.
+2. Arraste o botão para a tela de fornecedores.
+3. Procure um ícone de adicionar com resolução de 64 × 64 pixels.
+4. Coloque a imagem na pasta `img` do projeto.
+5. Selecione o botão e configure suas propriedades.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| `text` | Deixe vazio. |
+| `icon` | Selecione a imagem de adicionar. |
+| `variable` | `btnAdicionar` |
+| `toolTipText` | `Adicionar` |
+| `cursor` | `HAND_CURSOR` |
+
+A propriedade `variable` define o nome da variável que representa o botão no código.
+
+O `toolTipText` mostra uma pequena descrição quando o usuário posiciona o mouse sobre o botão.
+
+O `HAND_CURSOR` altera o cursor para o formato de uma mão, indicando que o componente pode ser clicado.
+
+**Entendendo o ActionListener**
+
+Para fazer o botão executar uma ação, precisamos adicionar um evento.
+
+No WindowBuilder:
+
+1. Clique com o botão direito no botão Adicionar.
+2. Selecione **Add**.
+3. Entre em **Events**.
+4. Selecione **action**.
+5. Clique em **actionPerformed**.
+
+O Eclipse criará uma estrutura semelhante a esta:
+
+```java
+btnAdicionar.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+
+        // CÓDIGO EXECUTADO AO CLICAR NO BOTÃO
+
+    }
+});
+```
+
+O `ActionListener` é responsável por escutar eventos de ação, como o clique em um botão.
+
+O método `actionPerformed()` é executado quando o evento acontece.
+
+Portanto, tudo que estiver dentro dele será executado quando o usuário clicar no botão.
+
+---
+
+## Configurando o botão Fornecedores e o botão Sobre no Main.java
+
+Agora vamos melhorar a interação dos botões da tela principal.
+
+Abra `Main.java` e vá para a aba **Design**.
+
+Selecione o botão Fornecedores e configure:
+
+| Propriedade | Valor |
+|---|---|
+| `cursor` | `HAND_CURSOR` |
+| `toolTipText` | `Fornecedor` |
+
+Faça o mesmo com o botão Sobre:
+
+| Propriedade | Valor |
+|---|---|
+| `cursor` | `HAND_CURSOR` |
+| `toolTipText` | `Sobre` |
+
+Assim, os dois botões terão o mesmo comportamento visual de interação.
+
+## Criando o evento do botão Fornecedores
+
+Clique com o botão direito no botão Fornecedores.
+
+Depois:
+
+1. Selecione **Add**.
+2. Entre em **Events**.
+3. Selecione **action**.
+4. Clique em **actionPerformed**.
+
+Dentro do método criado, adicione:
+
+```java
+frmFornecedor fornecedor = new frmFornecedor();
+fornecedor.setVisible(true);
+```
+
+**Entendendo os comandos**
+
+```java
+frmFornecedor fornecedor = new frmFornecedor();
+```
+
+Cria um novo objeto da classe `frmFornecedor`.
+
+```java
+fornecedor.setVisible(true);
+```
+
+Torna a janela visível para o usuário.
+
+Assim, quando o usuário clicar no botão Fornecedores da tela principal, a janela de cadastro será aberta.
+
+### Código completo de Main.java
+
+```java
+package view;
+
+import java.awt.EventQueue;
+import java.awt.Toolkit;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+import com.formdev.flatlaf.FlatLightLaf;
+
+import database.Database;
+import javax.swing.JLabel;
+import javax.swing.ImageIcon;
+import java.awt.Font;
+import java.awt.Color;
+import javax.swing.SwingConstants;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import java.awt.Cursor;
+
+public class Main extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+
+    private JPanel contentPane;
+    private JLabel lblData;
+
+    // CRIAÇÃO DO OBJETO PARA CONEXÃO COM O BANCO DE DADOS
+    Database db = new Database();
+
+    private JButton btnNewButton;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        // USO DA BIBLIOTECA FLATLAF (SWING MODERNO)
+        FlatLightLaf.setup();
+
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Main frame = new Main();
+                    frame.setVisible(true);
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /**
+     * Create the frame.
+     */
+    public Main() {
+
+        setTitle("BL-PDV");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+                Main.class.getResource("/img/blpvd.png")));
+
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 600);
+
+        contentPane = new JPanel();
+        contentPane.setForeground(Color.RED);
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+
+        JLabel lblDataBase = new JLabel("");
+        lblDataBase.setIcon(new ImageIcon(
+                Main.class.getResource("/img/banco.jpg")));
+        lblDataBase.setBounds(10, 534, 20, 27);
+        contentPane.add(lblDataBase);
+
+        JLabel lblMysql = new JLabel("");
+        lblMysql.setBounds(35, 534, 103, 27);
+        contentPane.add(lblMysql);
+
+        JLabel lblStatus = new JLabel("•");
+        lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+        lblStatus.setForeground(Color.RED);
+        lblStatus.setFont(new Font("Tahoma", Font.PLAIN, 16));
+        lblStatus.setBounds(135, 534, 20, 27);
+        contentPane.add(lblStatus);
+
+        JLabel lblCalendario = new JLabel("");
+        lblCalendario.setIcon(new ImageIcon(
+                Main.class.getResource("/img/calendario.jpg")));
+        lblCalendario.setBounds(682, 0, 24, 36);
+        contentPane.add(lblCalendario);
+
+        lblData = new JLabel("");
+        lblData.setBounds(710, 0, 64, 36);
+        contentPane.add(lblData);
+
+        JPanel panelLateral = new JPanel();
+        panelLateral.setBorder(null);
+        panelLateral.setBackground(new Color(72, 61, 139));
+        panelLateral.setBounds(0, 0, 196, 538);
+        contentPane.add(panelLateral);
+        panelLateral.setLayout(null);
+
+        JLabel lblLogo = new JLabel("");
+        lblLogo.setIcon(new ImageIcon(
+                Main.class.getResource("/img/blpvd.png")));
+        lblLogo.setBounds(10, 11, 64, 54);
+        panelLateral.add(lblLogo);
+
+        JLabel lblBLPDV = new JLabel("BL-PDV");
+        lblBLPDV.setForeground(new Color(240, 248, 255));
+        lblBLPDV.setFont(new Font("Arial", Font.BOLD, 25));
+        lblBLPDV.setBounds(85, 23, 101, 30);
+        panelLateral.add(lblBLPDV);
+
+        // BOTÃO FORNECEDOR
+        JButton btnFornecedores = new JButton("Fornecedores");
+
+        btnFornecedores.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+
+                frmFornecedor fornecedor = new frmFornecedor();
+                fornecedor.setVisible(true);
+            }
+        });
+
+        btnFornecedores.setToolTipText("Fornecedor");
+        btnFornecedores.setCursor(
+                Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        btnFornecedores.setBorderPainted(false);
+        btnFornecedores.setForeground(new Color(0, 0, 0));
+        btnFornecedores.setBackground(new Color(123, 104, 238));
+        btnFornecedores.setFont(new Font("Arial", Font.BOLD, 15));
+
+        btnFornecedores.setIcon(new ImageIcon(
+                Main.class.getResource("/img/fornecedor.jpg")));
+
+        btnFornecedores.setBounds(10, 102, 176, 41);
+        panelLateral.add(btnFornecedores);
+
+        JLabel lblSistema = new JLabel("Sistema de PDV");
+        lblSistema.setForeground(new Color(255, 255, 255));
+        lblSistema.setBounds(84, 45, 74, 30);
+        panelLateral.add(lblSistema);
+
+        JLabel lblNewLabel = new JLabel("-------------------------------------");
+        lblNewLabel.setForeground(new Color(255, 255, 255));
+        lblNewLabel.setBounds(18, 457, 168, 23);
+        panelLateral.add(lblNewLabel);
+
+        btnNewButton = new JButton("Sobre");
+
+        btnNewButton.setToolTipText("Sobre");
+        btnNewButton.setCursor(
+                Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        // EVENTO BOTÃO SOBRE
+        btnNewButton.addActionListener(new ActionListener() {
+
+            public void actionPerformed(ActionEvent e) {
+
+                // ABRIR TELA SOBRE
+                Sobre sobre = new Sobre();
+                sobre.setVisible(true);
+            }
+        });
+
+        btnNewButton.setBackground(new Color(106, 90, 205));
+        btnNewButton.setFont(new Font("Arial", Font.BOLD, 13));
+        btnNewButton.setBorderPainted(false);
+        btnNewButton.setHorizontalAlignment(SwingConstants.LEADING);
+
+        btnNewButton.setIcon(new ImageIcon(
+                Main.class.getResource("/img/sobre.jpg")));
+
+        btnNewButton.setBounds(10, 479, 176, 48);
+        panelLateral.add(btnNewButton);
+
+        // VERIFICAR A CONEXÃO COM O BANCO DE DADOS
+        if (db.testarConexao() == true) {
+
+            System.out.println("Banco Conectado");
+
+            lblMysql.setText("MySQL Conectado");
+            lblStatus.setForeground(Color.GREEN);
+
+        } else {
+
+            System.out.println("Erro na Conexão");
+
+            lblMysql.setText("MySQL Desconectado");
+            lblStatus.setForeground(Color.RED);
+        }
+
+        // COMANDO O MÉTODO (FUNÇÃO) - atualizarData
+        atualizarData();
+    }
+
+    // FUNÇÃO (MÉTODO) PARA ATUALIZAR A DATA DO SISTEMA
+    private void atualizarData() {
+
+        // OBTER A DATA DO SISTEMA OPERACIONAL
+        DateTimeFormatter formatoData =
+                DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        String data = LocalDate.now().format(formatoData);
+
+        // ALTERAR O TEXTO DE lblData
+        lblData.setText(data);
+    }
+}
+```
+
+**Entendendo o evento do botão Fornecedores**
+
+O trecho principal é:
+
+```java
+btnFornecedores.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+
+        frmFornecedor fornecedor = new frmFornecedor();
+        fornecedor.setVisible(true);
+    }
+});
+```
+
+O funcionamento acontece da seguinte maneira:
+
+1. `addActionListener()` registra um evento no botão.
+2. `actionPerformed()` define o que será executado quando o botão for clicado.
+3. `new frmFornecedor()` cria uma nova janela de fornecedores.
+4. `setVisible(true)` exibe essa janela.
+
+O botão Sobre utiliza a mesma lógica, mas cria um objeto da classe `Sobre`.
+
+---
+
+## Configurando a janela frmFornecedor como modal
+
+Agora vamos alterar uma propriedade da janela de fornecedores.
+
+Abra `frmFornecedor.java` e vá para a aba **Design**.
+
+1. Clique na área principal da janela, não em um componente interno.
+2. Na área de componentes, selecione `javax`.
+3. Procure a propriedade `modal`.
+4. Altere seu valor para `true`.
+5. Volte para a aba **Source**.
+
+O Eclipse deverá adicionar a seguinte linha ao construtor:
+
+```java
+setModal(true);
+```
+
+**O que significa uma janela modal?**
+
+Uma janela modal impede que o usuário interaja com outras janelas da mesma aplicação enquanto ela estiver aberta.
+
+No nosso projeto, isso significa que, ao abrir a janela Fornecedores, o usuário deverá finalizar ou fechar essa janela antes de voltar a utilizar a tela principal.
+
+Isso é útil quando uma operação precisa ser concluída antes de continuar.
+
+**Comparação:**
+
+| Tipo de janela | Comportamento |
+|---|---|
+| Modal | Bloqueia a interação com outras janelas da aplicação. |
+| Não modal | Permite utilizar outras janelas enquanto ela permanece aberta. |
+
+No projeto BL-PDV, a janela de fornecedores será modal.
+
+---
+
+## Configurando a validação do campo Nome
+
+Agora vamos modificar a linha de validação do campo Nome.
+
+Antes:
+
+```java
+textNome.setDocument(new Validador(50));
+```
+
+Depois:
+
+```java
+textNome.setDocument(new Validador(50, "texto"));
+```
+
+A diferença é que agora estamos informando explicitamente o tipo de validação.
+
+O resultado continua sendo um campo de texto com limite de 50 caracteres.
+
+**Atenção à escrita:** em Java, a palavra-chave é `new`, sempre com letra minúscula. Portanto, `New Validador` está incorreto.
+
+---
+
+## Programando o botão Adicionar
+
+Agora vamos implementar a parte mais importante desta etapa: o cadastro de fornecedores.
+
+O objetivo é fazer com que o botão:
+
+1. Verifique se o nome foi preenchido.
+2. Verifique se o telefone foi preenchido.
+3. Transfira as informações dos campos para o objeto `Fornecedor`.
+4. Envie o objeto ao `FornecedorController`.
+5. Mostre uma mensagem de confirmação.
+
+**Importando as classes necessárias**
+
+No início de `frmFornecedor.java`, adicione:
+
+```java
+import javax.swing.JOptionPane;
+import javax.swing.JButton;
+import javax.swing.ImageIcon;
+
+import java.awt.Cursor;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+```
+
+Essas classes são utilizadas para criar o botão, configurar seu comportamento e exibir mensagens.
+
+| Classe | Finalidade |
+|---|---|
+| `JOptionPane` | Exibir caixas de diálogo e mensagens. |
+| `JButton` | Criar botões. |
+| `ImageIcon` | Exibir imagens e ícones. |
+| `Cursor` | Alterar o formato do cursor do mouse. |
+| `ActionListener` | Escutar eventos de ação. |
+| `ActionEvent` | Representar o evento ocorrido. |
+
+## Criando a variável do botão
+
+Na declaração dos atributos da classe, adicione:
+
+```java
+private JButton btnAdicionar;
+```
+
+Essa variável representa o botão Adicionar.
+
+## Criando o evento do botão
+
+Dentro do construtor `frmFornecedor()`, depois da criação dos campos de texto, adicione:
+
+```java
+// EVENTO DO BOTÃO ADICIONAR
+btnAdicionar = new JButton("");
+
+btnAdicionar.addActionListener(new ActionListener() {
+
+    public void actionPerformed(ActionEvent e) {
+
+        if (textNome.getText().isBlank()) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Preencha o nome do fornecedor."
+            );
+
+            textNome.requestFocus();
+
+        } else if (textFone.getText().isBlank()) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Preencha o telefone do fornecedor."
+            );
+
+        } else {
+
+            // TRANSFERIR OS DADOS DA TELA PARA O OBJETO
+            fornecedor.setNome(textNome.getText());
+            fornecedor.setFone(textFone.getText());
+            fornecedor.setEmail(textEmail.getText());
+            fornecedor.setSite(textSite.getText());
+
+            // ENVIAR O OBJETO PARA O CONTROLLER
+            controller.Adicionar(fornecedor);
+
+            // MENSAGEM DE CONFIRMAÇÃO
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Fornecedor adicionado com sucesso."
+            );
+        }
+    }
+});
+
+btnAdicionar.setCursor(
+        Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+);
+
+btnAdicionar.setToolTipText("Adicionar");
+
+btnAdicionar.setIcon(new ImageIcon(
+        frmFornecedor.class.getResource("/img/adicionar.jpg")
+));
+
+btnAdicionar.setBounds(29, 338, 89, 73);
+
+getContentPane().add(btnAdicionar);
+```
+
+**Entendendo a validação dos campos**
+
+**Verificando o nome**
+
+```java
+if (textNome.getText().isBlank()) {
+```
+
+- `getText()`: recupera o conteúdo digitado no campo.
+- `isBlank()`: verifica se a String está vazia ou contém somente espaços em branco.
+
+Se o usuário não preencher o nome, a condição será verdadeira.
+
+**Exibindo a mensagem**
+
+```java
+JOptionPane.showMessageDialog(
+        null,
+        "Preencha o nome do fornecedor."
+);
+```
+
+O método `showMessageDialog()` exibe uma caixa de diálogo com uma mensagem.
+
+O primeiro parâmetro representa a janela responsável pela mensagem. Quando utilizamos `null`, a mensagem não fica associada diretamente a uma janela específica.
+
+O segundo parâmetro é o texto que será apresentado.
+
+**Posicionando o cursor no campo**
+
+```java
+textNome.requestFocus();
+```
+
+O método `requestFocus()` solicita que o campo Nome receba o foco.
+
+Isso permite que o usuário continue digitando diretamente no campo que precisa ser preenchido.
+
+**Verificando o telefone**
+
+```java
+else if (textFone.getText().isBlank()) {
+```
+
+Se o nome estiver preenchido, o sistema verifica se o telefone está vazio.
+
+Caso esteja, apresenta a mensagem:
+
+```java
+"Preencha o telefone do fornecedor."
+```
+
+O `else if` significa que essa segunda condição somente será verificada se a primeira condição for falsa.
+
+## Transferindo os dados da tela para o objeto
+
+Se o nome e o telefone estiverem preenchidos, o programa executará:
+
+```java
+fornecedor.setNome(textNome.getText());
+fornecedor.setFone(textFone.getText());
+fornecedor.setEmail(textEmail.getText());
+fornecedor.setSite(textSite.getText());
+```
+
+Aqui acontece a transferência das informações da interface gráfica para o objeto `Fornecedor`.
+
+Cada método `set` recebe o conteúdo de um campo.
+
+| Campo da tela | Método utilizado |
+|---|---|
+| `textNome` | `setNome()` |
+| `textFone` | `setFone()` |
+| `textEmail` | `setEmail()` |
+| `textSite` | `setSite()` |
+
+Os métodos `setNome()`, `setFone()`, `setEmail()` e `setSite()` são *setters* da classe `Fornecedor`.
+
+Eles permitem modificar os atributos privados do objeto.
+
+**Exemplo prático:**
+
+Imagine que o usuário digitou:
+
+- Nome: Mercado Central.
+- Telefone: 11999999999.
+- E-mail: contato@mercadocentral.com.
+- Site: www.mercadocentral.com.
+
+Depois dos comandos `set`, o objeto `fornecedor` terá essas informações armazenadas em seus atributos.
+
+## Enviando o objeto para o Controller
+
+```java
+controller.Adicionar(fornecedor);
+```
+
+Agora enviamos o objeto completo para o método `Adicionar()` da classe `FornecedorController`.
+
+O Controller recebe os dados e utiliza o JDBC para executar o comando SQL no MySQL.
+
+O caminho dos dados é:
+
+```text
+JTextField
+    ↓
+Objeto Fornecedor
+    ↓
+FornecedorController
+    ↓
+PreparedStatement
+    ↓
+MySQL
+    ↓
+Tabela fornecedores
+```
+
+Essa separação permite que a interface gráfica não precise executar diretamente os comandos SQL.
+
+## Exibindo a mensagem de confirmação
+
+```java
+JOptionPane.showMessageDialog(
+        null,
+        "Fornecedor adicionado com sucesso."
+);
+```
+
+Depois da chamada ao Controller, o programa apresenta uma mensagem informando que o fornecedor foi adicionado.
+
+**Observação importante:** no código atual da aula, o método `Adicionar()` não retorna um resultado para a tela. Por isso, a mensagem pode aparecer mesmo se ocorrer algum erro durante a gravação no banco. Em uma versão mais completa do sistema, o Controller deverá retornar `true` ou `false` para confirmar se o cadastro realmente foi realizado.
+
+---
+
+### Código completo atualizado de frmFornecedor.java
+
+Abaixo está o código reunindo a janela, os campos, as validações e o evento do botão Adicionar.
+
+```java
+package view;
+
+import java.awt.Font;
+import java.awt.Toolkit;
+
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
+import controller.FornecedorController;
+import model.Fornecedor;
+import utils.Validador;
+
+import javax.swing.JButton;
+import javax.swing.ImageIcon;
+
+import java.awt.Cursor;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+public class frmFornecedor extends JDialog {
+
+    private static final long serialVersionUID = 1L;
+
+    private JLabel lblID;
+    private JTextField textID;
+    private JTextField textNome;
+    private JLabel lblNome;
+    private JTextField textFone;
+    private JTextField textEmail;
+    private JLabel lblFone;
+    private JLabel lblEmail;
+    private JTextField textSite;
+    private JLabel lblSite;
+    private JButton btnAdicionar;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+
+        // USO DA BIBLIOTECA FLATLAF (SWING MODERNO)
+        FlatDarkLaf.setup();
+
+        try {
+
+            frmFornecedor dialog = new frmFornecedor();
+
+            dialog.setDefaultCloseOperation(
+                    JDialog.DISPOSE_ON_CLOSE
+            );
+
+            dialog.setVisible(true);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Create the dialog.
+     */
+    public frmFornecedor() {
+
+        setModal(true);
+        setResizable(false);
+        setTitle("Fornecedores");
+
+        setIconImage(Toolkit.getDefaultToolkit().getImage(
+                frmFornecedor.class.getResource("/img/fornecedor.jpg")
+        ));
+
+        setBounds(100, 100, 680, 480);
+        getContentPane().setLayout(null);
+
+        // CENTRALIZAR A TELA AO ABRIR
+        setLocationRelativeTo(null);
+
+        // OBJETO CONTROLLER
+        FornecedorController controller = new FornecedorController();
+
+        // OBJETO FORNECEDOR
+        Fornecedor fornecedor = new Fornecedor();
+
+        lblID = new JLabel("ID");
+        lblID.setEnabled(false);
+        lblID.setFont(new Font("Arial", Font.BOLD, 14));
+        lblID.setBounds(10, 11, 19, 17);
+        getContentPane().add(lblID);
+
+        textID = new JTextField();
+        textID.setEnabled(false);
+        textID.setBounds(29, 10, 96, 20);
+        getContentPane().add(textID);
+        textID.setColumns(10);
+
+        lblNome = new JLabel("Nome");
+        lblNome.setFont(new Font("Arial", Font.BOLD, 14));
+        lblNome.setEnabled(false);
+        lblNome.setBounds(10, 44, 48, 17);
+        getContentPane().add(lblNome);
+
+        textNome = new JTextField();
+        textNome.setColumns(10);
+        textNome.setBounds(57, 43, 281, 20);
+        getContentPane().add(textNome);
+
+        // VALIDAÇÃO DE NÚMERO MÁXIMO DE CARACTERES
+        textNome.setDocument(new Validador(50, "texto"));
+
+        textFone = new JTextField();
+        textFone.setColumns(10);
+        textFone.setBounds(57, 71, 121, 20);
+        getContentPane().add(textFone);
+        textFone.setDocument(new Validador(20));
+
+        lblFone = new JLabel("Fone");
+        lblFone.setFont(new Font("Arial", Font.BOLD, 14));
+        lblFone.setEnabled(false);
+        lblFone.setBounds(10, 72, 48, 17);
+        getContentPane().add(lblFone);
+
+        lblEmail = new JLabel("Email");
+        lblEmail.setFont(new Font("Arial", Font.BOLD, 14));
+        lblEmail.setEnabled(false);
+        lblEmail.setBounds(10, 103, 48, 17);
+        getContentPane().add(lblEmail);
+
+        textEmail = new JTextField();
+        textEmail.setColumns(10);
+        textEmail.setBounds(57, 102, 281, 20);
+        getContentPane().add(textEmail);
+        textEmail.setDocument(new Validador(50));
+
+        lblSite = new JLabel("Site");
+        lblSite.setFont(new Font("Arial", Font.BOLD, 14));
+        lblSite.setEnabled(false);
+        lblSite.setBounds(10, 138, 32, 17);
+        getContentPane().add(lblSite);
+
+        textSite = new JTextField();
+        textSite.setColumns(10);
+        textSite.setBounds(57, 137, 281, 20);
+        getContentPane().add(textSite);
+
+        // EVENTO DO BOTÃO ADICIONAR
+        btnAdicionar = new JButton("");
+
+        btnAdicionar.addActionListener(new ActionListener() {
+
+            public void actionPerformed(ActionEvent e) {
+
+                if (textNome.getText().isBlank()) {
+
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Preencha o nome do fornecedor."
+                    );
+
+                    textNome.requestFocus();
+
+                } else if (textFone.getText().isBlank()) {
+
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Preencha o telefone do fornecedor."
+                    );
+
+                } else {
+
+                    // TRANSFERIR OS DADOS DA TELA PARA O OBJETO
+                    fornecedor.setNome(textNome.getText());
+                    fornecedor.setFone(textFone.getText());
+                    fornecedor.setEmail(textEmail.getText());
+                    fornecedor.setSite(textSite.getText());
+
+                    // ENVIAR O OBJETO PARA O CONTROLLER
+                    controller.Adicionar(fornecedor);
+
+                    // MENSAGEM DE CONFIRMAÇÃO
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Fornecedor adicionado com sucesso."
+                    );
+                }
+            }
+        });
+
+        btnAdicionar.setCursor(
+                Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+        );
+
+        btnAdicionar.setToolTipText("Adicionar");
+
+        btnAdicionar.setIcon(new ImageIcon(
+                frmFornecedor.class.getResource("/img/adicionar.jpg")
+        ));
+
+        btnAdicionar.setBounds(29, 338, 89, 73);
+
+        getContentPane().add(btnAdicionar);
+    }
+}
+```
+
+---
+
+**Testando o cadastro de fornecedores**
+
+Agora que a interface e o Controller estão conectados, vamos testar se os dados estão sendo gravados corretamente no banco de dados.
+
+**Executando o sistema**
+
+1. Abra `Main.java`.
+2. Clique com o botão direito no arquivo.
+3. Selecione **Run As → Java Application**.
+4. Aguarde a abertura da tela principal do BL-PDV.
+
+**Abrindo a tela de fornecedores**
+
+Na tela principal:
+
+1. Clique no botão **Fornecedores**.
+2. A janela de cadastro será aberta.
+3. Preencha os campos Nome, Telefone, E-mail e Site.
+4. Clique no botão Adicionar.
+
+Exemplo de cadastro:
+
+| Campo | Informação |
+|---|---|
+| Nome | Mercado Central |
+| Telefone | 11999999999 |
+| E-mail | contato@mercadocentral.com |
+| Site | www.mercadocentral.com |
+
+Se o nome ou telefone estiver vazio, o sistema deverá apresentar uma mensagem solicitando o preenchimento.
+
+Se os dois campos obrigatórios estiverem preenchidos, o sistema enviará os dados para o Controller.
+
+## Verificando os dados no MySQL Workbench
+
+Agora vamos conferir se o fornecedor realmente foi cadastrado.
+
+1. Abra o MySQL Workbench.
+2. Acesse a conexão criada anteriormente.
+3. Abra uma nova aba de consulta SQL.
+4. Execute:
+
+```sql
+USE blpdv;
+```
+
+Esse comando seleciona o banco de dados `blpdv`.
+
+Depois, execute:
+
+```sql
+SELECT * FROM fornecedores;
+```
+
+O comando `SELECT` consulta os registros da tabela.
+
+O `*` significa que queremos visualizar todas as colunas disponíveis.
+
+Se o cadastro tiver sido realizado corretamente, o fornecedor deverá aparecer no resultado da consulta.
+
+Exemplo de resultado esperado:
+
+| idFornecedor | nome | fone | email | site |
+|---|---|---|---|---|
+| 1 | Mercado Central | 11999999999 | contato@mercadocentral.com | www.mercadocentral.com |
+
+O valor de `idFornecedor` é preenchido automaticamente pelo banco de dados, pois a coluna foi criada com `AUTO_INCREMENT`.
+
+**Entendendo o caminho completo do cadastro**
+
+Essa etapa é importante porque conecta praticamente todas as partes do projeto.
+
+```text
+USUÁRIO
+   |
+   | Preenche os campos
+   v
+frmFornecedor.java
+   |
+   | Validador verifica as entradas
+   |
+   | Dados são transferidos pelos setters
+   v
+model.Fornecedor
+   |
+   | Objeto enviado ao Controller
+   v
+controller.FornecedorController
+   |
+   | Prepara o comando SQL
+   | Preenche os parâmetros
+   v
+PreparedStatement
+   |
+   | Executa INSERT
+   v
+MySQL
+   |
+   v
+Tabela fornecedores
+```
+
+Cada classe possui uma responsabilidade:
+
+| Classe | Responsabilidade |
+|---|---|
+| `frmFornecedor` | Exibir a tela e receber os dados do usuário. |
+| `Validador` | Controlar o conteúdo digitado nos campos. |
+| `Fornecedor` | Armazenar os dados do fornecedor. |
+| `FornecedorController` | Executar a operação de cadastro. |
+| `Database` | Estabelecer a conexão com o banco de dados. |
+
+---
+
+**Observações importantes e boas práticas**
+
+**A mensagem de sucesso não garante que o cadastro foi realizado**
+
+No código atual, temos:
+
+```java
+controller.Adicionar(fornecedor);
+
+JOptionPane.showMessageDialog(
+        null,
+        "Fornecedor adicionado com sucesso."
+);
+```
+
+O problema é que `Adicionar()` possui retorno `void`.
+
+Isso significa que a tela não recebe nenhuma informação sobre o resultado da operação.
+
+Se o banco estiver desconectado ou ocorrer um erro no comando SQL, a mensagem de sucesso ainda poderá aparecer.
+
+Em uma evolução futura, o método poderá retornar um valor booleano:
+
+- `true`: cadastro realizado.
+- `false`: cadastro não realizado.
+
+Assim, a interface poderá apresentar a mensagem correta.
+
+**Melhorando o tratamento de erros**
+
+Atualmente, o Controller utiliza:
+
+```java
+catch (Exception e) {
+    System.out.println(2);
+}
+```
+
+Essa instrução não informa a causa do erro.
+
+Uma alternativa melhor para identificar problemas durante os testes é:
+
+```java
+catch (Exception e) {
+    e.printStackTrace();
+}
+```
+
+Isso permite visualizar a exceção e sua origem no console do Eclipse.
+
+**Utilizando try-with-resources**
+
+Uma boa prática em JDBC é utilizar `try-with-resources` para fechar automaticamente os recursos utilizados.
+
+Exemplo de implementação aprimorada:
+
+```java
+public boolean adicionar(Fornecedor fornecedor) {
+
+    String sql = """
+        INSERT INTO fornecedores (nome, fone, email, site)
+        VALUES (?, ?, ?, ?)
+    """;
+
+    try (
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql)
+    ) {
+
+        if (con == null) {
+            return false;
+        }
+
+        stmt.setString(1, fornecedor.getNome());
+        stmt.setString(2, fornecedor.getFone());
+        stmt.setString(3, fornecedor.getEmail());
+        stmt.setString(4, fornecedor.getSite());
+
+        return stmt.executeUpdate() > 0;
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        return false;
+    }
+}
+```
+
+**Observação:** para utilizar essa versão, também será necessário ajustar o tratamento de uma conexão nula, pois o `try-with-resources` não aceita uma conexão inexistente como recurso. A implementação acima ilustra a ideia, mas a verificação de `null` deve ocorrer antes de criar o `PreparedStatement` em uma versão final.
+
+O importante é entender que `try-with-resources` fecha automaticamente os recursos quando o bloco termina, mesmo se acontecer uma exceção.
+
+**Limitações da validação atual**
+
+A classe `Validador` foi criada para controlar a inserção de texto, mas existem alguns detalhes importantes:
+
+- O telefone ainda aceita letras porque utiliza o tipo padrão `"texto"`.
+- O campo E-mail limita a quantidade de caracteres, mas não verifica se o endereço possui formato válido.
+- O campo Site não recebeu um `Validador` no código apresentado.
+- O limite de caracteres precisa considerar situações como substituir um texto selecionado, não apenas inserir caracteres no final.
+- A validação do campo não substitui a validação final antes de gravar no banco.
+
+Essas melhorias podem ser implementadas em etapas posteriores.
+
+---
+
+## Guia rápido de memorização
+
+| Recurso | Para que serve |
+|---|---|
+| `PlainDocument` | Controla o conteúdo de um documento de texto. |
+| `insertString()` | Controla a inserção de caracteres. |
+| `getLength()` | Retorna a quantidade de caracteres existentes. |
+| `matches()` | Verifica se uma String corresponde a uma Regex. |
+| `substring()` | Extrai uma parte de uma String. |
+| `setDocument()` | Associa um documento ao campo de texto. |
+| `PreparedStatement` | Prepara comandos SQL com parâmetros. |
+| `setString()` | Preenche parâmetros do tipo String. |
+| `executeUpdate()` | Executa comandos SQL que modificam dados. |
+| `JOptionPane` | Exibe mensagens em caixas de diálogo. |
+| `isBlank()` | Verifica se uma String está vazia ou contém somente espaços. |
+| `requestFocus()` | Solicita foco para um componente. |
+| `ActionListener` | Escuta eventos de ação. |
+| `actionPerformed()` | Executa o código quando o evento acontece. |
+| `setVisible(true)` | Torna uma janela visível. |
+| `setModal(true)` | Define uma janela como modal. |
+| `HAND_CURSOR` | Exibe o cursor em formato de mão. |
+
+---
+
+**Resumo Relâmpago**
+
+1. A classe `Validador` herda de `PlainDocument` e controla o conteúdo digitado nos campos de texto.
+2. O Validador permite estabelecer limites de caracteres e regras para texto, números inteiros e decimais.
+3. A classe `FornecedorController` é responsável por executar as operações relacionadas ao cadastro no banco de dados.
+4. O método `Adicionar()` recebe um objeto `Fornecedor` e utiliza JDBC para inserir seus dados no MySQL.
+5. O `PreparedStatement` prepara o comando SQL e o `setString()` preenche seus parâmetros.
+6. O `executeUpdate()` executa o comando `INSERT`, adicionando o fornecedor à tabela.
+7. A tela `frmFornecedor` utiliza os objetos `FornecedorController` e `Fornecedor` para enviar os dados.
+8. O botão Adicionar utiliza `ActionListener` para validar os campos e executar o cadastro.
+9. O botão Fornecedores do `Main.java` abre a tela de cadastro, que foi configurada como modal.
+10. O cadastro é conferido no MySQL Workbench utilizando `USE blpdv;` e `SELECT * FROM fornecedores;`.
+
+---
+
+# Projeto BL-PDV: CRUD de Fornecedores (Limpar, Buscar e Editar)
+
+Nesta aula, continuamos o desenvolvimento do sistema **BL-PDV**, utilizando Java, Swing, MySQL e JDBC.
+
+O objetivo é ampliar a tela de fornecedores, adicionando três funcionalidades:
+
+- **Limpar:** apaga os dados preenchidos nos campos.
+- **Buscar:** consulta um fornecedor cadastrado no banco de dados.
+- **Editar:** atualiza as informações de um fornecedor existente.
+
+Essas funcionalidades fazem parte do conceito de **CRUD**, utilizado para realizar operações básicas de manipulação de dados.
+
+---
+
+# Relembrando o CRUD
+
+CRUD é uma sigla formada pelas quatro operações fundamentais utilizadas em sistemas que trabalham com bancos de dados.
+
+| Operação | Significado | Função |
+|---|---|---|
+| Create | Criar | Cadastrar novos registros. |
+| Read | Ler | Consultar registros existentes. |
+| Update | Atualizar | Modificar registros cadastrados. |
+| Delete | Excluir | Remover registros. |
+
+No nosso projeto BL-PDV, estamos desenvolvendo essas operações para a tabela `fornecedores`.
+
+Nesta aula, trabalharemos principalmente com:
+
+- **Create:** já implementado anteriormente, por meio do botão Adicionar.
+- **Read:** será implementado pelo botão Buscar.
+- **Update:** será implementado pelo botão Editar.
+- **Delete:** ainda será desenvolvido em uma próxima etapa.
+
+## Criando o botão Limpar
+
+A primeira funcionalidade será permitir que o usuário apague rapidamente todas as informações preenchidas na tela de fornecedores.
+
+**Adicionando o botão no WindowBuilder**
+
+No Eclipse, abra a classe `frmFornecedor.java` e acesse a aba **Design**.
+
+Em seguida:
+
+1. Procure na internet um ícone de limpeza com tamanho de 64 × 64 pixels.
+2. Salve a imagem na pasta `img` do projeto.
+3. Arraste um `JButton` para a tela.
+4. Configure suas propriedades:
+
+| Propriedade | Valor |
+|---|---|
+| Text | Vazio |
+| Variable | `btnLimpar` |
+| Icon | Imagem de limpeza |
+| Cursor | `HAND_CURSOR` |
+| ToolTipText | `Limpar campos` |
+
+O cursor `HAND_CURSOR` altera o ponteiro do mouse para o formato de uma mão quando ele passa sobre o botão, indicando que o elemento pode ser clicado.
+
+## Criando o evento do botão
+
+Clique com o botão direito no botão Limpar e acesse:
+
+**Add → Action → actionPerformed**
+
+Dentro do evento, chamaremos um método responsável por limpar os campos:
+
+```java
+limparCampos();
+```
+
+Esse método será criado fora do construtor da classe:
+
+```java
+void limparCampos() {
+    textID.setText(null);
+    textNome.setText(null);
+    textFone.setText(null);
+    textEmail.setText(null);
+    textSite.setText(null);
+
+    btnAdicionar.setEnabled(true);
+}
+```
+
+**Entendendo o método `limparCampos()`**
+
+O método `limparCampos()` centraliza a operação de limpeza da tela.
+
+- `textID.setText(null)`: apaga o conteúdo do campo de ID.
+- `textNome.setText(null)`: apaga o nome.
+- `textFone.setText(null)`: apaga o telefone.
+- `textEmail.setText(null)`: apaga o e-mail.
+- `textSite.setText(null)`: apaga o site.
+- `btnAdicionar.setEnabled(true)`: habilita novamente o botão Adicionar.
+
+**Por que habilitar o botão Adicionar?**
+
+Quando buscamos um fornecedor, o botão Adicionar é desabilitado para evitar que o usuário confunda uma consulta com um novo cadastro.
+
+Ao limpar os campos, queremos retornar a tela ao estado inicial. Por isso, habilitamos novamente o botão.
+
+**Entendendo `setText(null)`**
+
+O método `setText()` altera o conteúdo de um componente de texto.
+
+```java
+textNome.setText("Bruss Loza");
+```
+
+Coloca o texto `Bruss Loza` no campo.
+
+```java
+textNome.setText(null);
+```
+
+Apaga o conteúdo do campo.
+
+**Entendendo `setEnabled()`**
+
+O método `setEnabled()` habilita ou desabilita um componente.
+
+```java
+btnAdicionar.setEnabled(false);
+```
+
+Desabilita o botão.
+
+```java
+btnAdicionar.setEnabled(true);
+```
+
+Habilita o botão novamente.
+
+## Integrando a limpeza ao cadastro
+
+Depois que um fornecedor for cadastrado com sucesso, também chamaremos o método `limparCampos()`.
+
+Assim, não será necessário clicar manualmente no botão Limpar após cada cadastro.
+
+No evento do botão Adicionar:
+
+```java
+// MENSAGEM DE CONFIRMAÇÃO
+JOptionPane.showMessageDialog(null, "Fornecedor adicionado com sucesso.");
+
+// LIMPAR CAMPOS
+limparCampos();
+```
+
+Dessa forma, após o cadastro, os campos serão apagados automaticamente.
+
+---
+
+## Criando a funcionalidade Buscar — CRUD READ
+
+Agora vamos implementar a operação **Read**, responsável por consultar informações que já estão armazenadas no banco de dados.
+
+O usuário poderá informar o nome de um fornecedor e clicar no botão Buscar. O sistema fará uma consulta no MySQL e preencherá os campos da tela com os dados encontrados.
+
+## Adicionando o botão Buscar
+
+Na aba Design de `frmFornecedor.java`:
+
+1. Procure um ícone de lupa ou busca com tamanho de 24 × 24 pixels.
+2. Coloque a imagem na pasta `img` do projeto.
+3. Adicione um novo `JButton` à tela.
+4. Configure as propriedades:
+
+| Propriedade | Valor |
+|---|---|
+| Text | `Buscar` |
+| Variable | `btnBuscar` |
+| Icon | Ícone de busca |
+| Cursor | `HAND_CURSOR` |
+| Convert field to local | Ativado |
+
+O botão será utilizado para iniciar a pesquisa do fornecedor.
+
+## Criando o evento do botão Buscar
+
+Clique com o botão direito no botão e acesse:
+
+**Add → Action → actionPerformed**
+
+Dentro do evento, adicione:
+
+```java
+// VALIDAÇÃO
+if(textNome.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(null, "Informe o nome do fornecedor");
+    textNome.requestFocus();
+
+} else {
+
+    String nome = textNome.getText();
+
+    Fornecedor fornecedor = controller.buscar(nome);
+
+    // SE EXISTIR UM FORNECEDOR CADASTRADO
+    if(fornecedor != null) {
+
+        textID.setText(String.valueOf(fornecedor.getIdFornecedor()));
+        textNome.setText(fornecedor.getNome());
+        textFone.setText(fornecedor.getFone());
+        textEmail.setText(fornecedor.getEmail());
+        textSite.setText(fornecedor.getSite());
+
+        // DESABILITAR O BOTÃO ADICIONAR
+        btnAdicionar.setEnabled(false);
+
+    } else {
+
+        JOptionPane.showMessageDialog(null, "Fornecedor não cadastrado");
+        limparCampos();
+
+    }
+}
+```
+
+**Entendendo a validação**
+
+Antes de realizar a pesquisa, precisamos verificar se o usuário informou algum nome.
+
+```java
+if(textNome.getText().isBlank())
+```
+
+- `getText()`: obtém o conteúdo digitado no campo.
+- `isBlank()`: verifica se o texto está vazio ou contém somente espaços em branco.
+- `if`: executa o bloco de código caso a condição seja verdadeira.
+
+Se o campo estiver vazio, será apresentada uma mensagem:
+
+```java
+JOptionPane.showMessageDialog(null, "Informe o nome do fornecedor");
+```
+
+Depois:
+
+```java
+textNome.requestFocus();
+```
+
+O método `requestFocus()` coloca o foco no campo Nome, permitindo que o usuário digite sem precisar clicar novamente nele.
+
+##  Obtendo o nome para a pesquisa
+
+```java
+String nome = textNome.getText();
+```
+
+Criamos uma variável `nome` para armazenar o texto digitado pelo usuário.
+
+Em seguida:
+
+```java
+Fornecedor fornecedor = controller.buscar(nome);
+```
+
+Chamamos o método `buscar()` da classe `FornecedorController`, enviando o nome como parâmetro.
+
+O método fará a consulta no banco de dados e retornará um objeto `Fornecedor`, caso encontre um resultado.
+
+## Verificando se o fornecedor existe
+
+```java
+if(fornecedor != null)
+```
+
+Essa condição verifica se o método retornou um objeto válido.
+
+- Se `fornecedor` for diferente de `null`, significa que um fornecedor foi encontrado.
+- Se `fornecedor` for igual a `null`, significa que a consulta não retornou um fornecedor.
+
+Quando o fornecedor é encontrado, seus dados são colocados nos campos da tela.
+
+## Preenchendo os campos automaticamente
+
+```java
+textID.setText(String.valueOf(fornecedor.getIdFornecedor()));
+textNome.setText(fornecedor.getNome());
+textFone.setText(fornecedor.getFone());
+textEmail.setText(fornecedor.getEmail());
+textSite.setText(fornecedor.getSite());
+```
+
+Cada linha obtém uma informação do objeto `Fornecedor` e a apresenta no campo correspondente.
+
+Observe que o ID utiliza:
+
+```java
+String.valueOf(fornecedor.getIdFornecedor())
+```
+
+Isso acontece porque `getIdFornecedor()` retorna um número inteiro, enquanto `JTextField.setText()` recebe uma `String`.
+
+O método `String.valueOf()` converte o valor numérico para texto.
+
+**Desabilitando o botão Adicionar**
+
+```java
+btnAdicionar.setEnabled(false);
+```
+
+Quando encontramos um fornecedor, desabilitamos o botão Adicionar.
+
+Isso ajuda a evitar que o usuário cadastre novamente um fornecedor enquanto está consultando ou preparando a edição de um registro existente.
+
+## Configurando a tecla Enter para buscar
+
+Adicione esta linha no construtor:
+
+```java
+getRootPane().setDefaultButton(btnBuscar);
+```
+
+Ela define o botão Buscar como o botão padrão da janela.
+
+Assim, quando o usuário pressionar **Enter**, o evento do botão Buscar será executado, sem precisar clicar nele com o mouse.
+
+---
+
+## Implementando o método `buscar()` no FornecedorController
+
+Agora precisamos criar o método que realmente fará a consulta no banco de dados.
+
+Abra:
+
+`src → controller → FornecedorController.java`
+
+Adicione o seguinte import:
+
+```java
+import java.sql.ResultSet;
+```
+
+O `ResultSet` é utilizado para armazenar e percorrer os resultados retornados por uma consulta SQL.
+
+### Código do método Buscar
+
+```java
+public Fornecedor buscar(String nome) {
+    try {
+
+        String sql = """
+            select idFornecedor, nome, fone, email, site
+            from fornecedores
+            where nome like ?
+        """;
+
+        Fornecedor fornecedor = null;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        stmt.setString(1, "%" + nome + "%");
+
+        ResultSet rs = stmt.executeQuery();
+
+        // SE EXISTIR UM FORNECEDOR COM O NOME PESQUISADO
+        if(rs.next()) {
+
+            fornecedor = new Fornecedor();
+
+            fornecedor.setIdFornecedor(rs.getInt("idFornecedor"));
+            fornecedor.setNome(rs.getString("Nome"));
+            fornecedor.setFone(rs.getString("Fone"));
+            fornecedor.setEmail(rs.getString("Email"));
+            fornecedor.setSite(rs.getString("Site"));
+
+        }
+
+        // FECHAR AS CONEXÕES
+        rs.close();
+        stmt.close();
+        con.close();
+
+        return fornecedor;
+
+    } catch (Exception e) {
+
+        System.out.println(e);
+        return null;
+
+    }
+}
+```
+
+**Entendendo a consulta SQL**
+
+```sql
+select idFornecedor, nome, fone, email, site
+from fornecedores
+where nome like ?
+```
+
+Vamos entender cada parte:
+
+**SELECT**
+
+Define quais colunas queremos consultar.
+
+```sql
+select idFornecedor, nome, fone, email, site
+```
+
+Estamos solicitando o ID, nome, telefone, e-mail e site do fornecedor.
+
+**FROM**
+
+Define a tabela de onde os dados serão obtidos.
+
+```sql
+from fornecedores
+```
+
+A consulta será realizada na tabela `fornecedores`.
+
+**WHERE**
+
+Define uma condição para filtrar os resultados.
+
+```sql
+where nome like ?
+```
+
+A pesquisa será feita considerando a coluna `nome`.
+
+O símbolo `?` representa um parâmetro que será preenchido pelo Java.
+
+**Entendendo o operador LIKE**
+
+O operador `LIKE` permite realizar pesquisas utilizando padrões de texto.
+
+No nosso código:
+
+```java
+stmt.setString(1, "%" + nome + "%");
+```
+
+Estamos preenchendo o primeiro parâmetro da consulta com o nome informado pelo usuário, colocando o caractere `%` antes e depois.
+
+O `%` é um caractere curinga do SQL. Ele representa qualquer sequência de caracteres.
+
+Por exemplo, suponha que exista este fornecedor:
+
+`Fornecedor: Mercado Central`
+
+Se pesquisarmos:
+
+`Central`
+
+A consulta será equivalente a:
+
+```sql
+where nome like '%Central%'
+```
+
+Isso permite encontrar o fornecedor mesmo que o usuário não digite o nome completo.
+
+Outros exemplos:
+
+| Pesquisa | Padrão | Resultado esperado |
+|---|---|---|
+| `Mercado` | `%Mercado%` | Nomes que contenham Mercado. |
+| `Central` | `%Central%` | Nomes que contenham Central. |
+| `Mercado Central` | `%Mercado Central%` | Nomes que contenham essa expressão. |
+
+**Observação importante:** dependendo da configuração de comparação do MySQL, a pesquisa pode não diferenciar letras maiúsculas e minúsculas.
+
+**Entendendo o PreparedStatement**
+
+```java
+PreparedStatement stmt = con.prepareStatement(sql);
+```
+
+O `PreparedStatement` prepara uma instrução SQL que possui parâmetros.
+
+Depois, utilizamos:
+
+```java
+stmt.setString(1, "%" + nome + "%");
+```
+
+O número `1` indica que estamos preenchendo o primeiro `?` da consulta.
+
+Esse recurso evita que seja necessário montar a consulta SQL concatenando diretamente o texto digitado pelo usuário.
+
+Além disso, o uso de parâmetros ajuda a prevenir ataques de SQL Injection.
+
+**Executando a consulta**
+
+```java
+ResultSet rs = stmt.executeQuery();
+```
+
+O método `executeQuery()` executa uma consulta SQL que retorna resultados, como um `SELECT`.
+
+O resultado é armazenado em um objeto `ResultSet`.
+
+**Diferença importante:**
+
+| Método | Utilização |
+|---|---|
+| `executeQuery()` | Consultas que retornam resultados, como SELECT. |
+| `executeUpdate()` | Operações como INSERT, UPDATE e DELETE. |
+
+## 4.6. Percorrendo o resultado com `rs.next()`
+
+```java
+if(rs.next()) {
+```
+
+O método `next()` movimenta o cursor do `ResultSet` para a próxima linha do resultado.
+
+- Se existir uma linha disponível, retorna `true`.
+- Se não existir, retorna `false`.
+
+Como estamos verificando se há pelo menos um fornecedor encontrado, utilizamos `if`.
+
+## Criando o objeto Fornecedor
+
+```java
+fornecedor = new Fornecedor();
+```
+
+Quando encontramos um registro, criamos um novo objeto da classe `Fornecedor`.
+
+Depois, transferimos os dados retornados pelo banco para esse objeto:
+
+```java
+fornecedor.setIdFornecedor(rs.getInt("idFornecedor"));
+fornecedor.setNome(rs.getString("Nome"));
+fornecedor.setFone(rs.getString("Fone"));
+fornecedor.setEmail(rs.getString("Email"));
+fornecedor.setSite(rs.getString("Site"));
+```
+
+- `rs.getInt()`: obtém um valor inteiro.
+- `rs.getString()`: obtém um valor textual.
+- `setIdFornecedor()`, `setNome()` etc.: armazenam os valores nos atributos do objeto.
+
+## Fechando as conexões
+
+```java
+rs.close();
+stmt.close();
+con.close();
+```
+
+Após utilizar os recursos do banco, precisamos fechá-los.
+
+- `rs.close()`: fecha o conjunto de resultados.
+- `stmt.close()`: fecha o comando SQL.
+- `con.close()`: encerra a conexão com o banco de dados.
+
+Isso evita manter recursos ocupados desnecessariamente.
+
+**Retornando o fornecedor**
+
+```java
+return fornecedor;
+```
+
+O método retorna o objeto preenchido quando encontra um fornecedor.
+
+Caso nenhum registro seja encontrado, a variável continuará com o valor `null`.
+
+No bloco `catch`:
+
+```java
+catch (Exception e) {
+    System.out.println(e);
+    return null;
+}
+```
+
+Se ocorrer uma exceção durante a consulta, o erro será apresentado no console e o método retornará `null`.
+
+**Observação importante:** nesse exemplo, `null` pode representar tanto uma pesquisa sem resultados quanto uma falha na consulta. Em uma implementação mais robusta, é interessante tratar essas situações separadamente.
+
+---
+
+## Criando a funcionalidade Editar — CRUD UPDATE
+
+Agora vamos implementar a operação **Update**, utilizada para modificar informações de registros que já existem no banco de dados.
+
+No nosso sistema, o usuário primeiro buscará um fornecedor. Depois, poderá alterar seus dados e clicar no botão Editar para salvar as modificações.
+
+## Adicionando o botão Editar
+
+Na aba Design de `frmFornecedor.java`:
+
+1. Procure um ícone de atualização, geralmente chamado de Update.
+2. Utilize uma imagem de 64 × 64 pixels.
+3. Coloque a imagem na pasta `img` do Eclipse.
+4. Adicione um novo `JButton` na tela.
+5. Configure as propriedades:
+
+| Propriedade | Valor |
+|---|---|
+| Text | Vazio |
+| Variable | `btnEditar` |
+| Icon | Ícone de atualização |
+| Cursor | `HAND_CURSOR` |
+| ToolTipText | `Editar` |
+| Convert field to local | Ativado |
+
+Depois, clique com o botão direito no botão e acesse:
+
+**Add → Action → actionPerformed**
+
+## Criando a validação dos campos
+
+Dentro do evento, adicione:
+
+```java
+if(textNome.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(null, "Preencha o nome do fornecedor");
+    textNome.requestFocus();
+
+} else if(textFone.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(null, "Preencha o telefone do fornecedor");
+    textFone.requestFocus();
+
+} else if(textEmail.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(null, "Preencha o email do fornecedor");
+    textEmail.requestFocus();
+
+} else if(textSite.getText().isBlank()) {
+
+    JOptionPane.showMessageDialog(null, "Preencha o site do fornecedor");
+    textSite.requestFocus();
+
+} else {
+
+    fornecedor.setIdFornecedor(Integer.parseInt(textID.getText()));
+    fornecedor.setNome(textNome.getText());
+    fornecedor.setFone(textFone.getText());
+    fornecedor.setEmail(textEmail.getText());
+    fornecedor.setSite(textSite.getText());
+
+    // ENVIAR OS DADOS PARA O CONTROLLER
+    controller.editarFornecedor(fornecedor);
+
+    // MENSAGEM PARA O USUÁRIO
+    JOptionPane.showMessageDialog(null, "Dados do fornecedor alterado");
+
+    // LIMPAR CAMPOS
+    limparCampos();
+
+}
+```
+
+**Entendendo as validações**
+
+Antes de editar, verificamos se os campos obrigatórios estão preenchidos.
+
+As condições são executadas em sequência:
+
+1. Verifica se o nome está vazio.
+2. Verifica se o telefone está vazio.
+3. Verifica se o e-mail está vazio.
+4. Verifica se o site está vazio.
+
+Se algum campo estiver vazio, o sistema apresenta uma mensagem e direciona o foco para o campo correspondente.
+
+**Observação importante:** nessa implementação, e-mail e site também são tratados como obrigatórios, pois existe uma validação para impedir que esses campos fiquem vazios.
+
+## Obtendo o ID do fornecedor
+
+```java
+fornecedor.setIdFornecedor(Integer.parseInt(textID.getText()));
+```
+
+Essa linha merece atenção.
+
+O ID identifica exclusivamente o registro que será atualizado no banco de dados.
+
+O campo `textID` é um `JTextField`, portanto seu conteúdo é uma `String`.
+
+Porém, o atributo `idFornecedor` da classe `Fornecedor` é um número inteiro.
+
+Por isso, utilizamos:
+
+```java
+Integer.parseInt(textID.getText())
+```
+
+Esse método converte o texto em um número do tipo `int`.
+
+**Exemplo:**
+
+```java
+String id = "15";
+
+int numero = Integer.parseInt(id);
+```
+
+Agora, a variável `numero` possui o valor inteiro `15`.
+
+## Transferindo os dados para o objeto
+
+```java
+fornecedor.setNome(textNome.getText());
+fornecedor.setFone(textFone.getText());
+fornecedor.setEmail(textEmail.getText());
+fornecedor.setSite(textSite.getText());
+```
+
+Essas linhas transferem os valores que estão na tela para o objeto `Fornecedor`.
+
+Assim, o objeto passa a conter os dados atualizados que serão enviados ao Controller.
+
+## Chamando o Controller
+
+```java
+controller.editarFornecedor(fornecedor);
+```
+
+Aqui, enviamos o objeto para o método `editarFornecedor()` da classe `FornecedorController`.
+
+O Controller será responsável por executar o comando SQL que atualizará o registro no banco de dados.
+
+---
+
+## Implementando o método `editarFornecedor()` no Controller
+
+Abra:
+
+`src → controller → FornecedorController.java`
+
+Adicione o método:
+
+```java
+public void editarFornecedor(Fornecedor fornecedor) {
+
+    try {
+
+        String sql = """
+            update fornecedores
+            set nome = ?, fone = ?, email = ?, site = ?
+            where idFornecedor = ?
+        """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        // OBTER OS DADOS DO FORNECEDOR (MODEL)
+        stmt.setString(1, fornecedor.getNome());
+        stmt.setString(2, fornecedor.getFone());
+        stmt.setString(3, fornecedor.getEmail());
+        stmt.setString(4, fornecedor.getSite());
+        stmt.setInt(5, fornecedor.getIdFornecedor());
+
+        // EXECUTA A ATUALIZAÇÃO NO BANCO
+        stmt.executeUpdate();
+
+        // ENCERRA AS CONEXÕES
+        stmt.close();
+        con.close();
+
+    } catch (Exception e) {
+
+        System.out.println(e);
+
+    }
+}
+```
+
+**Entendendo o comando UPDATE**
+
+O comando SQL utilizado é:
+
+```sql
+UPDATE fornecedores
+SET nome = ?, fone = ?, email = ?, site = ?
+WHERE idFornecedor = ?
+```
+
+O `UPDATE` é utilizado para modificar registros existentes em uma tabela.
+
+**UPDATE**
+
+Indica qual tabela será atualizada.
+
+```sql
+UPDATE fornecedores
+```
+
+Estamos trabalhando com a tabela `fornecedores`.
+
+**SET**
+
+Define quais colunas receberão novos valores.
+
+```sql
+SET nome = ?, fone = ?, email = ?, site = ?
+```
+
+Estamos atualizando o nome, telefone, e-mail e site.
+
+**WHERE**
+
+Define qual registro será alterado.
+
+```sql
+WHERE idFornecedor = ?
+```
+
+Essa condição identifica o fornecedor pelo seu ID.
+
+**Por que o WHERE é tão importante?**
+
+Imagine que a tabela tenha estes registros:
+
+| ID | Nome | Telefone |
+|---:|---|---|
+| 1 | Mercado Central | 1111-1111 |
+| 2 | Padaria do Bairro | 2222-2222 |
+| 3 | Loja de Informática | 3333-3333 |
+
+Se executarmos um `UPDATE` sem a condição `WHERE`, o banco poderá atualizar todos os registros da tabela.
+
+Por isso, utilizamos o ID para indicar exatamente qual fornecedor deve ser modificado.
+
+**Regra importante:** em operações de atualização e exclusão, sempre confira a condição `WHERE` para evitar alterar ou remover registros indevidamente.
+
+**Preenchendo os parâmetros do SQL**
+
+```java
+stmt.setString(1, fornecedor.getNome());
+stmt.setString(2, fornecedor.getFone());
+stmt.setString(3, fornecedor.getEmail());
+stmt.setString(4, fornecedor.getSite());
+stmt.setInt(5, fornecedor.getIdFornecedor());
+```
+
+Cada comando `set` preenche um dos pontos de interrogação da consulta.
+
+| Parâmetro | Método | Informação |
+|---:|---|---|
+| 1 | `setString()` | Nome |
+| 2 | `setString()` | Telefone |
+| 3 | `setString()` | E-mail |
+| 4 | `setString()` | Site |
+| 5 | `setInt()` | ID do fornecedor |
+
+Observe que o último parâmetro é o ID, utilizado na condição `WHERE`.
+
+**Executando a atualização**
+
+```java
+stmt.executeUpdate();
+```
+
+O método `executeUpdate()` executa o comando SQL de atualização.
+
+Diferentemente do `executeQuery()`, ele não retorna um `ResultSet`.
+
+Ele retorna um número inteiro que representa a quantidade de linhas afetadas pela operação.
+
+Por exemplo:
+
+- `1`: um registro foi atualizado.
+- `0`: nenhum registro foi alterado.
+
+**Fechando os recursos**
+
+```java
+stmt.close();
+con.close();
+```
+
+Depois da atualização, fechamos o `PreparedStatement` e a conexão com o banco de dados.
+
+**Aprofundamento — Boa prática:** em projetos maiores, é recomendado utilizar `try-with-resources` para fechar automaticamente conexões e comandos SQL, mesmo quando ocorre uma exceção.
+
+---
+
+### Código completo da classe FornecedorController
+
+Após implementar os métodos Adicionar, Buscar e Editar, a classe `FornecedorController` ficará assim:
+
+```java
+package controller;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+import database.Database;
+import model.Fornecedor;
+
+// SERÁ A CLASSE UTILIZADA PARA FAZER O CRUD
+public class FornecedorController {
+
+    // OBJETO DATABASE - ACESSO AO BANCO DE DADOS
+    Database database = new Database();
+
+    // MÉTODOS CRUD
+
+    // ======================
+    // ADICIONAR FORNECEDORES
+    // CRUD CREATE
+    // ======================
+    public void Adicionar(Fornecedor fornecedor) {
+
+        try {
+
+            String sql = """
+                insert into fornecedores (nome, fone, email, site)
+                values (?,?,?,?)
+            """;
+
+            Connection con = database.conectar();
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            // 1, 2, 3, 4 = (?, ?, ?, ?)
+            stmt.setString(1, fornecedor.getNome());
+            stmt.setString(2, fornecedor.getFone());
+            stmt.setString(3, fornecedor.getEmail());
+            stmt.setString(4, fornecedor.getSite());
+
+            stmt.executeUpdate();
+
+            // FECHAR A CONEXÃO COM O BANCO
+            stmt.close();
+            con.close();
+
+        } catch (Exception e) {
+
+            System.out.println(2);
+
+        }
+    }
+
+    // ===============================
+    // BUSCAR FORNECEDORES
+    // CRUD READ
+    // ===============================
+    public Fornecedor buscar(String nome) {
+
+        try {
+
+            String sql = """
+                select idFornecedor, nome, fone, email, site
+                from fornecedores
+                where nome like ?
+            """;
+
+            Fornecedor fornecedor = null;
+
+            Connection con = database.conectar();
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            stmt.setString(1, "%" + nome + "%");
+
+            ResultSet rs = stmt.executeQuery();
+
+            // SE EXISTIR UM FORNECEDOR COM O NOME PESQUISADO
+            if(rs.next()) {
+
+                fornecedor = new Fornecedor();
+
+                fornecedor.setIdFornecedor(rs.getInt("idFornecedor"));
+                fornecedor.setNome(rs.getString("Nome"));
+                fornecedor.setFone(rs.getString("Fone"));
+                fornecedor.setEmail(rs.getString("Email"));
+                fornecedor.setSite(rs.getString("Site"));
+
+            }
+
+            // FECHAR AS CONEXÕES
+            rs.close();
+            stmt.close();
+            con.close();
+
+            return fornecedor;
+
+        } catch (Exception e) {
+
+            System.out.println(e);
+            return null;
+
+        }
+    }
+
+    // ====================================
+    // CRUD UPDATE - EDITAR FORNECEDORES
+    // ====================================
+    public void editarFornecedor(Fornecedor fornecedor) {
+
+        try {
+
+            String sql = """
+                update fornecedores
+                set nome = ?, fone = ?, email = ?, site = ?
+                where idFornecedor = ?
+            """;
+
+            Connection con = database.conectar();
+            PreparedStatement stmt = con.prepareStatement(sql);
+
+            // OBTER OS DADOS DO FORNECEDOR (MODEL)
+            stmt.setString(1, fornecedor.getNome());
+            stmt.setString(2, fornecedor.getFone());
+            stmt.setString(3, fornecedor.getEmail());
+            stmt.setString(4, fornecedor.getSite());
+            stmt.setInt(5, fornecedor.getIdFornecedor());
+
+            // EXECUTA A ATUALIZAÇÃO NO BANCO
+            stmt.executeUpdate();
+
+            // ENCERRA AS CONEXÕES
+            stmt.close();
+            con.close();
+
+        } catch (Exception e) {
+
+            System.out.println(e);
+
+        }
+    }
+
+}
+```
+
+---
+
+**Entendendo o funcionamento completo do sistema**
+
+Agora temos três operações funcionando na estrutura do projeto:
+
+<escape>```text
+                 USUÁRIO
+                    |
+                    v
+             frmFornecedor
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+       ADICIONAR  BUSCAR    EDITAR
+          |         |         |
+          +---------+---------+
+                    |
+                    v
+          FornecedorController
+                    |
+                    v
+                Database
+                    |
+                    v
+               MySQL
+                    |
+                    v
+              fornecedores
+```</escape>
+
+Cada classe possui uma responsabilidade:
+
+| Classe | Responsabilidade |
+|---|---|
+| `frmFornecedor` | Apresentar a tela e receber as ações do usuário. |
+| `Fornecedor` | Representar os dados de um fornecedor. |
+| `FornecedorController` | Executar as operações de cadastro, consulta e edição. |
+| `Database` | Estabelecer a conexão com o MySQL. |
+| `Validador` | Controlar a entrada de dados nos campos de texto. |
+
+Essa organização ajuda a separar a interface, os dados e as operações do banco de dados.
+
+# 9. Testando as funcionalidades
+
+Depois de terminar as alterações, execute a classe `frmFornecedor` ou abra o sistema pela classe `Main`.
+
+## Teste 1 — Adicionar fornecedor
+
+1. Abra a tela Fornecedores.
+2. Preencha os campos Nome e Telefone.
+3. Clique em Adicionar.
+4. Verifique se a mensagem de confirmação aparece.
+5. Confira se os campos foram limpos.
+
+No MySQL Workbench, execute:
+
+```sql
+USE blpdv;
+
+SELECT * FROM fornecedores;
+```
+
+Verifique se o fornecedor foi cadastrado.
+
+**Teste 2 — Limpar campos**
+
+1. Digite informações nos campos.
+2. Clique no botão Limpar.
+3. Verifique se todos os campos foram apagados.
+4. Confira se o botão Adicionar voltou a ficar habilitado.
+
+**Teste 3 — Buscar fornecedor**
+
+1. Digite o nome de um fornecedor já cadastrado.
+2. Clique em Buscar.
+3. Verifique se os dados aparecem automaticamente nos campos.
+4. Teste também pressionar Enter para realizar a busca.
+
+Depois, pesquise um nome inexistente e verifique se aparece a mensagem:
+
+`Fornecedor não cadastrado`
+
+**Teste 4 — Editar fornecedor**
+
+1. Pesquise um fornecedor existente.
+2. Altere o nome, telefone, e-mail ou site.
+3. Clique em Editar.
+4. Verifique se aparece a mensagem de confirmação.
+5. Confira se os campos foram limpos.
+
+No Workbench, execute:
+
+```sql
+SELECT * FROM fornecedores;
+```
+
+Verifique se os dados foram atualizados e se o ID do registro permaneceu o mesmo.
+
+---
+
+# Guia Rápido de Memorização
+
+| Código | Para que serve |
+|---|---|
+| `setText(null)` | Limpa o conteúdo de um campo. |
+| `setEnabled(true)` | Habilita um componente. |
+| `setEnabled(false)` | Desabilita um componente. |
+| `requestFocus()` | Coloca o foco em um componente. |
+| `isBlank()` | Verifica se o texto está vazio ou contém somente espaços. |
+| `String.valueOf()` | Converte um valor para String. |
+| `Integer.parseInt()` | Converte uma String para inteiro. |
+| `LIKE` | Realiza pesquisas por padrões de texto no SQL. |
+| `%` | Representa qualquer sequência de caracteres no LIKE. |
+| `PreparedStatement` | Prepara comandos SQL com parâmetros. |
+| `executeQuery()` | Executa consultas que retornam resultados. |
+| `executeUpdate()` | Executa INSERT, UPDATE e DELETE. |
+| `ResultSet` | Armazena os resultados de uma consulta. |
+| `rs.next()` | Avança para a próxima linha do resultado. |
+| `UPDATE` | Atualiza registros existentes. |
+| `WHERE` | Define quais registros serão afetados. |
+
+---
+
+**Resumo Relâmpago**
+
+1. O CRUD possui quatro operações: Create, Read, Update e Delete.
+2. O botão Limpar utiliza `setText(null)` para apagar os campos.
+3. O método `limparCampos()` centraliza a limpeza da tela.
+4. O botão Buscar implementa a operação Read do CRUD.
+5. O método `buscar()` utiliza SELECT e LIKE para consultar fornecedores.
+6. O `PreparedStatement` permite trabalhar com parâmetros na consulta SQL.
+7. O `ResultSet` armazena os resultados retornados pelo banco de dados.
+8. O botão Editar implementa a operação Update do CRUD.
+9. O comando SQL UPDATE modifica os dados de um registro identificado pelo WHERE.
+10. O ID do fornecedor identifica qual registro deve ser atualizado no banco de dados.
+
+---
+
+# BL-PDV: Acesso a sites, geração de relatórios em PDF e início da tela de produtos
+
+Nesta aula, continuamos o desenvolvimento do sistema **BL-PDV**, utilizando Java, Swing, Eclipse WindowBuilder, MySQL e bibliotecas externas.
+
+O objetivo foi adicionar novas funcionalidades à tela de fornecedores, gerar relatórios em PDF e começar a construção da tela de produtos.
+
+---
+
+## Botão Acessar — Abrindo sites pelo Java
+
+Na tela `frmFornecedor`, vamos adicionar um botão que permite abrir o site cadastrado para determinado fornecedor diretamente no navegador padrão do computador.
+
+**Criando o botão**
+
+No Eclipse:
+
+1. Abra `frmFornecedor.java`.
+2. Acesse a aba **Design**.
+3. Arraste um novo `JButton` para a tela.
+4. Configure as propriedades:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `btnAcessar` |
+| Text | `Acessar` |
+| ToolTipText | `Acessar` |
+| Cursor | `HAND_CURSOR` |
+
+Depois, dê dois cliques no botão para criar o evento `actionPerformed`.
+
+**Código do evento**
+
+Dentro do evento do botão, adicione:
+
+```java
+String site = textSite.getText();
+link(site);
+```
+
+**Entendendo o código:**
+
+- `textSite.getText()` captura o endereço digitado no campo de site.
+- `String site` armazena esse endereço em uma variável.
+- `link(site)` chama um método responsável por abrir o endereço no navegador.
+
+O método `link()` recebe o endereço como parâmetro.
+
+## Criando o método `link()`
+
+Adicione o método abaixo dentro da classe `frmFornecedor`, mas fora do construtor:
+
+```java
+private void link(String url) {
+    Desktop desktop = Desktop.getDesktop();
+
+    try {
+        URI uri = new URI(url);
+
+        desktop.browse(uri);
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(
+            null,
+            "Digite um formato válido de site\nExemplo: https://www.bruss.com.br"
+        );
+
+        textSite.requestFocus();
+    }
+}
+```
+
+**Entendendo cada parte**
+
+**1. Criando o objeto Desktop**
+
+```java
+Desktop desktop = Desktop.getDesktop();
+```
+
+A classe `Desktop`, do pacote `java.awt`, permite que o Java interaja com recursos do sistema operacional.
+
+Por meio dela, podemos abrir páginas na internet, arquivos e outros recursos utilizando os programas padrão do computador.
+
+**2. Criando um objeto URI**
+
+```java
+URI uri = new URI(url);
+```
+
+`URI` significa *Uniform Resource Identifier* (Identificador Uniforme de Recursos).
+
+É uma classe utilizada para representar identificadores de recursos, como endereços de páginas.
+
+O construtor recebe o conteúdo da variável `url`.
+
+**3. Abrindo o endereço**
+
+```java
+desktop.browse(uri);
+```
+
+O método `browse()` solicita ao sistema operacional que abra o endereço no navegador padrão.
+
+**4. Tratamento de erros**
+
+```java
+catch (Exception e) {
+```
+
+Caso aconteça algum problema, o programa executa o bloco `catch`.
+
+Por exemplo:
+- Endereço com formato inválido.
+- Navegador indisponível.
+- Ambiente sem suporte à operação de navegação.
+
+```java
+JOptionPane.showMessageDialog(null, "Digite um formato válido de site...");
+```
+
+Exibe uma mensagem orientando o usuário a informar um endereço válido.
+
+```java
+textSite.requestFocus();
+```
+
+Devolve o foco ao campo de site, permitindo que o usuário corrija o endereço.
+
+**Imports necessários**
+
+No início de `frmFornecedor.java`, precisamos importar:
+
+```java
+import java.awt.Desktop;
+import java.net.URI;
+```
+
+**Observação importante**
+
+Para abrir um endereço corretamente, normalmente devemos informar o protocolo, como `https://`.
+
+Exemplo:
+
+```text
+https://www.bruss.com.br
+```
+
+O método apresentado trata exceções, mas não verifica se o campo está vazio antes de tentar abrir o endereço. Essa validação pode ser adicionada posteriormente.
+
+---
+
+## Biblioteca OpenPDF — Gerando arquivos PDF
+
+Agora vamos adicionar ao projeto uma biblioteca externa chamada **OpenPDF**, utilizada para criar documentos PDF por meio do Java.
+
+**Baixando a biblioteca**
+
+Acesse o endereço indicado na aula:
+
+https://central.sonatype.com/artifact/com.github.librepdf/openpdf/2.2.5/overview
+
+Baixe o arquivo:
+
+```text
+openpdf-2.2.5.jar
+```
+
+O arquivo `.jar` contém classes Java compiladas que podem ser utilizadas em outros projetos.
+
+## Adicionando ao Eclipse
+
+1. Abra o projeto `blpvd`.
+2. Localize a pasta `lib`.
+3. Arraste o arquivo `openpdf-2.2.5.jar` para dentro dela.
+4. Clique com o botão direito no arquivo.
+5. Acesse **Build Path**.
+6. Clique em **Add to Build Path**.
+
+Depois disso, o Eclipse poderá reconhecer as classes da biblioteca no projeto.
+
+**O que é OpenPDF?**
+
+A OpenPDF é uma biblioteca Java utilizada para criar e manipular documentos PDF.
+
+Com ela, podemos:
+- Criar documentos PDF.
+- Adicionar textos e parágrafos.
+- Configurar fontes e alinhamentos.
+- Criar tabelas.
+- Organizar informações em páginas.
+
+No nosso sistema, ela será utilizada para gerar um relatório com os fornecedores cadastrados no banco de dados.
+
+---
+
+## Botão Relatório — Gerando o PDF de fornecedores
+
+Vamos adicionar um botão na tela `frmFornecedor` para gerar um relatório contendo os fornecedores cadastrados.
+
+**Criando o botão**
+
+Na aba **Design** de `frmFornecedor`:
+
+1. Arraste um novo `JButton`.
+2. Configure:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `btnRelatorio` |
+| Text | Vazio |
+| ToolTipText | `Gerar relatório` |
+
+Procure um ícone de PDF com tamanho de 64 × 64 pixels e coloque-o na pasta `/img` do projeto.
+
+Configure o ícone do botão para utilizar:
+
+```text
+/img/pdf.jpg
+```
+
+## Evento do botão
+
+Dê dois cliques no botão e adicione:
+
+```java
+controller.gerarRelatorioFornecedores();
+```
+
+Esse comando chama o método `gerarRelatorioFornecedores()` da classe `FornecedorController`.
+
+Assim, a tela fica responsável por receber o clique do usuário, enquanto o Controller executa a lógica de geração do relatório.
+
+---
+
+## Método gerarRelatorioFornecedores()
+
+Agora vamos trabalhar na classe:
+
+```text
+controller/FornecedorController.java
+```
+
+Dentro dela, adicionaremos o método responsável por consultar os fornecedores no banco de dados, montar o documento PDF e abrir o arquivo gerado.
+
+### Código completo do método
+
+```java
+public void gerarRelatorioFornecedores() {
+    try {
+        String sql = """
+            select nome, fone, email, site
+            from fornecedores
+            order by nome
+            """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        ResultSet rs = stmt.executeQuery();
+
+        Document documento = new Document(PageSize.A4);
+
+        String caminho = "fornecedor.pdf";
+
+        PdfWriter.getInstance(documento, new FileOutputStream(caminho));
+
+        documento.open();
+
+        Font fonteTitulo = new Font(Font.getFamilyIndex("Helvetica"), 16, Font.BOLD);
+
+        Paragraph titulo = new Paragraph("RELATÓRIO DE FORNECEDORES", fonteTitulo);
+
+        titulo.setAlignment(Element.ALIGN_CENTER);
+        documento.add(titulo);
+
+        DateTimeFormatter formatoDataHora = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+        String dataHora = LocalDateTime.now().format(formatoDataHora);
+
+        Paragraph data = new Paragraph("Data de emissão: " + dataHora);
+        data.setAlignment(Element.ALIGN_CENTER);
+
+        documento.add(data);
+
+        documento.add(new Paragraph(" "));
+
+        // TABELA
+        PdfPTable tabela = new PdfPTable(4);
+
+        tabela.setWidths(new float[] {3.0f, 2.0f, 3.0f, 4.0f});
+        tabela.setWidthPercentage(100);
+
+        // CABEÇALHO DA TABELA
+        tabela.addCell("Nome");
+        tabela.addCell("Fone");
+        tabela.addCell("Email");
+        tabela.addCell("Site");
+
+        // DADOS DOS FORNECEDORES
+        int quantidade = 0;
+
+        while (rs.next()) {
+            tabela.addCell(rs.getString("Nome"));
+            tabela.addCell(rs.getString("Fone"));
+            tabela.addCell(rs.getString("Email"));
+            tabela.addCell(rs.getString("Site"));
+
+            quantidade++;
+        }
+
+        documento.add(tabela);
+
+        documento.add(new Paragraph(" "));
+
+        Font fonteTotal = new Font(Font.getFamilyIndex("Helvetica"), 10, Font.BOLD);
+
+        Paragraph total = new Paragraph("Total de fornecedores: " + quantidade, fonteTotal);
+        total.setAlignment(Element.ALIGN_RIGHT);
+
+        documento.add(total);
+
+        documento.close();
+
+        rs.close();
+        stmt.close();
+        con.close();
+
+        // ABRIR O PDF AUTOMATICAMENTE
+        File arquivo = new File(caminho);
+        Desktop.getDesktop().open(arquivo);
+
+    } catch (Exception e) {
+        System.out.println(e);
+    }
+}
+```
+
+**Entendendo a consulta SQL**
+
+```java
+String sql = """
+    select nome, fone, email, site
+    from fornecedores
+    order by nome
+    """;
+```
+
+Essa consulta busca os dados dos fornecedores cadastrados.
+
+- `SELECT`: seleciona as informações que queremos consultar.
+- `nome, fone, email, site`: colunas que serão utilizadas no relatório.
+- `FROM fornecedores`: indica a tabela de origem.
+- `ORDER BY nome`: organiza os resultados em ordem alfabética pelo nome.
+
+Não estamos utilizando `WHERE`, portanto a consulta retorna todos os fornecedores cadastrados.
+
+**Executando a consulta**
+
+```java
+Connection con = database.conectar();
+PreparedStatement stmt = con.prepareStatement(sql);
+
+ResultSet rs = stmt.executeQuery();
+```
+
+Essas três linhas são responsáveis pela comunicação com o banco de dados.
+
+- `Connection`: representa a conexão com o banco.
+- `PreparedStatement`: prepara a instrução SQL.
+- `ResultSet`: recebe os resultados retornados pela consulta.
+
+O método `executeQuery()` é utilizado para executar consultas SQL que retornam resultados, como `SELECT`.
+
+## Criando o documento PDF
+
+```java
+Document documento = new Document(PageSize.A4);
+```
+
+Cria um novo documento PDF com tamanho de página A4.
+
+O objeto `Document` representa o documento que receberá os conteúdos do relatório.
+
+```java
+String caminho = "fornecedor.pdf";
+```
+
+Define o nome do arquivo que será gerado.
+
+```java
+PdfWriter.getInstance(documento, new FileOutputStream(caminho));
+```
+
+Cria o mecanismo responsável por escrever o documento PDF no arquivo indicado.
+
+- `PdfWriter`: classe da OpenPDF que escreve o conteúdo no formato PDF.
+- `FileOutputStream`: permite gravar os dados em um arquivo.
+- `caminho`: indica o nome e o local do arquivo.
+
+Como foi informado somente o nome do arquivo, ele será criado no diretório de trabalho utilizado pelo programa.
+
+```java
+documento.open();
+```
+
+Abre o documento para receber os elementos.
+
+É importante chamar esse método antes de adicionar textos e tabelas.
+
+**Criando o título**
+
+```java
+Font fonteTitulo = new Font(Font.getFamilyIndex("Helvetica"), 16, Font.BOLD);
+```
+
+Cria uma configuração de fonte para o título.
+
+- `Helvetica`: família da fonte.
+- `16`: tamanho da fonte.
+- `Font.BOLD`: estilo em negrito.
+
+```java
+Paragraph titulo = new Paragraph("RELATÓRIO DE FORNECEDORES", fonteTitulo);
+```
+
+Cria um parágrafo contendo o título do relatório.
+
+```java
+titulo.setAlignment(Element.ALIGN_CENTER);
+```
+
+Centraliza o título horizontalmente.
+
+```java
+documento.add(titulo);
+```
+
+Adiciona o título ao documento PDF.
+
+**Importante:** criar um elemento não significa que ele já está no documento. É necessário utilizar `documento.add()` para adicioná-lo.
+
+## Adicionando data e horário
+
+```java
+DateTimeFormatter formatoDataHora = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+```
+
+Define o formato da data e do horário.
+
+| Símbolo | Significado |
+|---|---|
+| `dd` | Dia |
+| `MM` | Mês |
+| `yyyy` | Ano com quatro dígitos |
+| `HH` | Hora no formato de 24 horas |
+| `mm` | Minutos |
+
+Exemplo:
+
+```text
+12/11/2026 14:32
+```
+
+```java
+String dataHora = LocalDateTime.now().format(formatoDataHora);
+```
+
+- `LocalDateTime.now()` obtém a data e o horário atuais do computador.
+- `.format(formatoDataHora)` transforma essa informação no formato definido.
+
+```java
+Paragraph data = new Paragraph("Data de emissão: " + dataHora);
+```
+
+Cria um parágrafo com a data e o horário de emissão.
+
+```java
+data.setAlignment(Element.ALIGN_CENTER);
+documento.add(data);
+```
+
+Centraliza e adiciona o parágrafo ao PDF.
+
+## Criando a tabela
+
+```java
+PdfPTable tabela = new PdfPTable(4);
+```
+
+Cria uma tabela com quatro colunas.
+
+Cada coluna representará uma informação do fornecedor:
+
+1. Nome.
+2. Fone.
+3. Email.
+4. Site.
+
+```java
+tabela.setWidths(new float[] {3.0f, 2.0f, 3.0f, 4.0f});
+```
+
+Define a proporção de largura entre as colunas.
+
+Os valores representam larguras relativas, e não medidas fixas em centímetros.
+
+Neste exemplo:
+
+- Nome: proporção 3.
+- Fone: proporção 2.
+- Email: proporção 3.
+- Site: proporção 4.
+
+```java
+tabela.setWidthPercentage(100);
+```
+
+Define que a tabela ocupará 100% da largura disponível na área do documento.
+
+## Criando o cabeçalho
+
+```java
+tabela.addCell("Nome");
+tabela.addCell("Fone");
+tabela.addCell("Email");
+tabela.addCell("Site");
+```
+
+Cada chamada de `addCell()` adiciona uma célula à tabela.
+
+As primeiras quatro células formam o cabeçalho do relatório.
+
+**Preenchendo a tabela com os fornecedores**
+
+```java
+int quantidade = 0;
+
+while (rs.next()) {
+    tabela.addCell(rs.getString("Nome"));
+    tabela.addCell(rs.getString("Fone"));
+    tabela.addCell(rs.getString("Email"));
+    tabela.addCell(rs.getString("Site"));
+
+    quantidade++;
+}
+```
+
+Esse trecho percorre os registros retornados pelo banco de dados.
+
+**Entendendo o `while`:**
+
+```java
+while (rs.next()) {
+```
+
+O método `rs.next()` avança o cursor do `ResultSet` para o próximo registro.
+
+Enquanto houver registros disponíveis, o bloco será executado.
+
+**Obtendo os dados:**
+
+```java
+rs.getString("Nome");
+rs.getString("Fone");
+rs.getString("Email");
+rs.getString("Site");
+```
+
+Cada comando recupera o valor de uma coluna do registro atual.
+
+**Adicionando as informações:**
+
+```java
+tabela.addCell(rs.getString("Nome"));
+```
+
+Adiciona o nome do fornecedor à tabela. O mesmo acontece com telefone, email e site.
+
+**Contando os fornecedores:**
+
+```java
+quantidade++;
+```
+
+Incrementa a variável `quantidade` em uma unidade a cada fornecedor processado.
+
+Assim, ao terminar o `while`, teremos o total de registros encontrados.
+
+## 4.10. Adicionando a tabela ao PDF
+
+```java
+documento.add(tabela);
+```
+
+Adiciona a tabela completa ao documento.
+
+Até esse momento, ela já contém o cabeçalho e os dados recuperados do banco.
+
+## 4.11. Exibindo o total de fornecedores
+
+```java
+Font fonteTotal = new Font(Font.getFamilyIndex("Helvetica"), 10, Font.BOLD);
+```
+
+Cria uma fonte em negrito, tamanho 10.
+
+```java
+Paragraph total = new Paragraph("Total de fornecedores: " + quantidade, fonteTotal);
+```
+
+Cria um parágrafo que apresenta a quantidade de fornecedores.
+
+```java
+total.setAlignment(Element.ALIGN_RIGHT);
+```
+
+Alinha o texto à direita.
+
+```java
+documento.add(total);
+```
+
+Adiciona o total ao relatório.
+
+## Finalizando o documento e abrindo o PDF
+
+```java
+documento.close();
+```
+
+Finaliza o documento PDF e grava o conteúdo pendente.
+
+Depois, fechamos os recursos da consulta:
+
+```java
+rs.close();
+stmt.close();
+con.close();
+```
+
+- `rs.close()`: fecha o conjunto de resultados.
+- `stmt.close()`: fecha a instrução SQL.
+- `con.close()`: encerra a conexão com o banco de dados.
+
+Por último:
+
+```java
+File arquivo = new File(caminho);
+Desktop.getDesktop().open(arquivo);
+```
+
+- `File`: representa o arquivo no sistema operacional.
+- `new File(caminho)`: cria uma referência ao PDF gerado.
+- `Desktop.getDesktop().open(arquivo)`: solicita ao sistema operacional que abra o arquivo no programa padrão para PDFs.
+
+**Imports necessários no FornecedorController**
+
+Adicione os imports utilizados pelo método:
+
+```java
+import java.awt.Desktop;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+import com.lowagie.text.Document;
+import com.lowagie.text.Element;
+import com.lowagie.text.Font;
+import com.lowagie.text.PageSize;
+import com.lowagie.text.Paragraph;
+import com.lowagie.text.pdf.PdfPTable;
+import com.lowagie.text.pdf.PdfWriter;
+```
+
+**Observações importantes sobre o relatório**
+
+- O nome do arquivo será `fornecedor.pdf`.
+- O arquivo é criado no diretório de trabalho do programa, não necessariamente dentro da pasta `src`.
+- Se o arquivo já existir, a gravação poderá substituir o conteúdo anterior.
+- O método apresentado não verifica se a conexão com o banco foi estabelecida antes de utilizá-la.
+- Os recursos da consulta deveriam ser fechados mesmo quando ocorre uma exceção. Uma evolução importante é utilizar `try-with-resources`.
+- O código captura exceções, mas apenas as imprime no console. Uma melhoria futura seria exibir uma mensagem ao usuário quando o relatório não puder ser gerado.
+
+---
+
+## Atualizando o Main.java — Botão Produtos
+
+Agora vamos melhorar o menu lateral da tela principal e adicionar uma nova opção chamada **Produtos**.
+
+**Alterando o botão Fornecedores**
+
+No `Main.java`, acesse a aba **Design**.
+
+Selecione o botão Fornecedores e altere:
+
+| Propriedade | Valor |
+|---|---|
+| Icon Text Gap | `12` |
+| Cursor | `HAND_CURSOR` |
+
+O `iconTextGap` define o espaço entre o ícone e o texto do botão.
+
+## Criando o botão Produtos
+
+Adicione um novo `JButton` ao painel lateral.
+
+Configure:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `btnProdutos` |
+| Text | `Produtos` |
+| ToolTipText | `Produtos` |
+| Cursor | `HAND_CURSOR` |
+| Icon Text Gap | `12` |
+
+Procure um ícone de produto com tamanho de 32 × 32 pixels e coloque-o na pasta `/img` do projeto.
+
+Configure o ícone para:
+
+```text
+/img/produtos.jpg
+```
+
+## Evento do botão Produtos
+
+Dê dois cliques no botão e adicione:
+
+```java
+frmProduto produto = new frmProduto();
+produto.setVisible(true);
+```
+
+**Entendendo o código:**
+
+```java
+frmProduto produto = new frmProduto();
+```
+
+Cria um novo objeto da classe `frmProduto`.
+
+```java
+produto.setVisible(true);
+```
+
+Torna a janela visível na tela.
+
+Dessa forma, quando o usuário clicar em Produtos, o sistema abrirá a janela de cadastro de produtos.
+
+---
+
+**Criando a janela frmProduto**
+
+Agora vamos criar uma nova janela para trabalhar com o cadastro de produtos.
+
+**Criando um JDialog**
+
+No Eclipse:
+
+1. Acesse o menu **View**.
+2. Entre em **Other**.
+3. Procure **WindowBuilder**.
+4. Acesse **Swing Designer**.
+5. Selecione a opção para criar um novo `JDialog`.
+6. Defina o nome da classe como `frmProduto`.
+7. Coloque a classe dentro do pacote `view`.
+
+O arquivo ficará assim:
+
+```text
+src
+└── view
+    ├── Main.java
+    ├── Sobre.java
+    ├── frmFornecedor.java
+    └── frmProduto.java
+```
+
+**Configurando a janela**
+
+Abra `frmProduto.java` na aba **Design**.
+
+Remova os componentes desnecessários, mantendo a estrutura básica da janela.
+
+Configure as propriedades do componente principal:
+
+| Propriedade | Valor |
+|---|---|
+| Size | `640 × 480` |
+| Title | `Produtos` |
+| Modal | `true` |
+| Resizable | `false` |
+| Icon | Ícone de produtos |
+
+No `getContentPane`, configure:
+
+```text
+Layout: Absolute
+```
+
+O layout absoluto permite posicionar os componentes manualmente por meio de coordenadas e dimensões.
+
+**Atenção:** esse layout facilita a montagem visual da tela durante a aula, mas pode apresentar problemas de adaptação quando a janela é executada em diferentes resoluções ou quando os componentes mudam de tamanho.
+
+---
+
+**Montando os campos da tela de produtos**
+
+Agora vamos adicionar os componentes que formarão o formulário de cadastro.
+
+A tela terá informações como identificação, descrição, categoria, fornecedor, custo, preço de venda, quantidade e estoque mínimo.
+
+**Campo ID do produto**
+
+Adicione um `JLabel`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `lblidProduto` |
+| Text | `ID` |
+
+Adicione um `JTextField`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `textIDProduto` |
+| Text | Vazio |
+| ToolTipText | `Id Produto` |
+| Enabled | `false` |
+
+O campo de ID ficará desabilitado porque a identificação do produto normalmente será gerada automaticamente pelo banco de dados.
+
+**Campo Descrição**
+
+Adicione um `JTextField`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `textDescricao` |
+
+Esse campo será utilizado para informar o nome ou a descrição do produto.
+
+Exemplo:
+
+```text
+Teclado USB
+```
+
+**Campo Categoria**
+
+Adicione um `JLabel`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `lblCategoria` |
+| Text | `Categoria` |
+
+Adicione um `JTextField`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `textCategoria` |
+
+Esse campo será utilizado para informar a categoria do produto.
+
+Exemplos:
+
+- Informática.
+- Periféricos.
+- Acessórios.
+- Eletrônicos.
+
+**Campo Fornecedor**
+
+Adicione um `JLabel`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `lblFornecedor` |
+| Text | `Fornecedor` |
+
+Adicione um `JComboBox`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `cboFornecedor` |
+
+O `JComboBox` apresenta uma lista suspensa de opções.
+
+Nesse caso, ele será utilizado para selecionar o fornecedor relacionado ao produto.
+
+**Aprofundamento:** futuramente, poderemos preencher esse componente automaticamente com os fornecedores cadastrados na tabela `fornecedores` do banco de dados.
+
+Isso evita que o usuário precise digitar novamente os dados de um fornecedor já existente.
+
+**Campo Custo**
+
+Adicione um `JLabel`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `lblCusto` |
+| Text | `Custo` |
+
+Adicione um `JTextField`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `textPrecoCusto` |
+
+Esse campo armazenará o valor pelo qual o estabelecimento compra o produto.
+
+Exemplo:
+
+```text
+50,00
+```
+
+**Campo Venda**
+
+Adicione um `JLabel`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `lblVenda` |
+| Text | `Venda` |
+
+Adicione um `JTextField`.
+
+**Correção de nomenclatura:** nas instruções da aula aparece `lblPrecoCusto` como variável do campo de venda. Como esse componente é um `JTextField` destinado ao preço de venda, o nome coerente é:
+
+```text
+textPrecoVenda
+```
+
+Assim, evitamos confundir o preço de custo com o preço de venda.
+
+**Campo ID Fornecedor**
+
+Adicione um `JLabel`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `lblIDFornecedore` |
+| Text | `ID Fornecedor` |
+
+Adicione um `JTextField`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `textIDFornecedor` |
+| Enabled | `false` |
+
+Esse campo representa o identificador do fornecedor associado ao produto.
+
+**Observação:** o nome `textIDForecedor` aparece com erro de digitação nas instruções. A grafia recomendada é `textIDFornecedor`.
+
+O campo ficará desabilitado para impedir alterações manuais no identificador.
+
+**Campo Quantidade**
+
+Adicione um `JLabel`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `lblQuantidade` |
+| Text | `Quantidade` |
+
+Adicione um `JTextField`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `textQuantidade` |
+
+Esse campo será utilizado para registrar a quantidade de unidades disponíveis do produto.
+
+Exemplo:
+
+```text
+25
+```
+
+**Campo Estoque mínimo**
+
+Adicione um `JLabel`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `lblEstoqueMinino` |
+| Text | `Estoque mínimo` |
+
+Adicione um `JTextField`:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `textEstoqueMinino` |
+
+Esse campo representa a quantidade mínima de unidades que o estabelecimento deseja manter em estoque.
+
+Exemplo:
+
+```text
+5
+```
+
+Se a quantidade disponível ficar abaixo desse valor, o sistema poderá futuramente emitir um alerta de estoque baixo.
+
+**Correção de nomenclatura:** o termo correto é `mínimo`, e não `minino`. Para manter consistência no código, os nomes recomendados são `lblEstoqueMinimo` e `textEstoqueMinimo`.
+
+---
+
+**Organização dos componentes da tela frmProduto**
+
+Até aqui, a estrutura dos componentes planejados é:
+
+| Componente | Variável | Finalidade |
+|---|---|---|
+| JLabel | `lblidProduto` | Identificação do produto |
+| JTextField | `textIDProduto` | ID automático |
+| JTextField | `textDescricao` | Descrição do produto |
+| JLabel | `lblCategoria` | Identificação da categoria |
+| JTextField | `textCategoria` | Categoria do produto |
+| JLabel | `lblFornecedor` | Identificação do fornecedor |
+| JComboBox | `cboFornecedor` | Seleção do fornecedor |
+| JLabel | `lblCusto` | Identificação do custo |
+| JTextField | `textPrecoCusto` | Preço de custo |
+| JLabel | `lblVenda` | Identificação do preço de venda |
+| JTextField | `textPrecoVenda` | Preço de venda |
+| JLabel | `lblIDFornecedore` | Identificação do ID do fornecedor |
+| JTextField | `textIDFornecedor` | ID do fornecedor |
+| JLabel | `lblQuantidade` | Identificação da quantidade |
+| JTextField | `textQuantidade` | Quantidade disponível |
+| JLabel | `lblEstoqueMinimo` | Identificação do estoque mínimo |
+| JTextField | `textEstoqueMinimo` | Limite mínimo de estoque |
+
+**Atenção:** a aula termina durante a montagem dos componentes da tela `frmProduto`. Ainda não foram apresentados o código completo dessa janela, a classe `Produto`, a tabela de produtos no MySQL ou as operações CRUD para produtos. Essas partes não devem ser consideradas implementadas ainda.
+
+---
+
+## Conceitos importantes aprendidos nesta aula
+
+**Desktop**
+
+Classe do Java utilizada para interagir com recursos do sistema operacional, como abrir páginas no navegador e arquivos.
+
+**URI**
+
+Identificador utilizado para representar recursos. No exemplo, é utilizado para representar o endereço do site do fornecedor.
+
+**OpenPDF**
+
+Biblioteca externa Java utilizada para criar documentos PDF.
+
+**Document**
+
+Representa o documento PDF que receberá os conteúdos.
+
+**Paragraph**
+
+Representa um parágrafo de texto dentro do PDF.
+
+**PdfPTable**
+
+Classe utilizada para construir tabelas dentro do documento PDF.
+
+**ResultSet**
+
+Objeto que armazena os resultados de uma consulta SQL e permite percorrer os registros retornados.
+
+**JComboBox**
+
+Componente Swing que apresenta uma lista suspensa de opções para o usuário selecionar.
+
+**JDialog**
+
+Janela secundária do Swing. Pode ser modal, impedindo a interação com outras janelas do aplicativo enquanto estiver aberta.
+
+**CRUD**
+
+Conjunto das quatro operações fundamentais de manipulação de dados:
+
+| Operação | Significado | Exemplo no BL-PDV |
+|---|---|---|
+| Create | Criar | Adicionar fornecedor |
+| Read | Ler | Buscar fornecedor |
+| Update | Atualizar | Editar fornecedor |
+| Delete | Excluir | Excluir fornecedor |
+
+---
+
+**Observações técnicas para o desenvolvimento**
+
+1. **Acesso a sites:** o método `Desktop.browse()` depende do suporte do sistema operacional e da disponibilidade de um navegador.
+2. **Geração de PDF:** a biblioteca OpenPDF precisa estar corretamente adicionada ao Build Path para que os imports sejam reconhecidos.
+3. **Organização do projeto:** a geração do relatório foi colocada no Controller, separando a interface gráfica da lógica de acesso aos dados e criação do documento.
+4. **Arquivos PDF:** o caminho `fornecedor.pdf` é relativo ao diretório de trabalho do programa.
+5. **Banco de dados:** a consulta do relatório utiliza todos os fornecedores cadastrados, organizados pelo nome.
+6. **JComboBox:** o componente `cboFornecedor` poderá ser preenchido com dados vindos do banco de dados.
+7. **Estoque mínimo:** esse campo permitirá implementar futuramente uma lógica de alerta quando a quantidade de produtos estiver baixa.
+8. **Preço de custo e preço de venda:** são informações diferentes e devem possuir campos separados.
+
+---
+
+**Resumo Relâmpago**
+1. O botão Acessar utiliza `Desktop` e `URI` para abrir sites no navegador padrão.
+2. O método `link()` recebe o endereço e tenta abri-lo, tratando possíveis exceções.
+3. A biblioteca OpenPDF permite criar documentos PDF utilizando Java.
+4. O `Document` representa o PDF, enquanto `Paragraph` adiciona textos.
+5. O `PdfPTable` cria tabelas com colunas e células.
+6. O `ResultSet` percorre os fornecedores retornados pela consulta SQL.
+7. O método `gerarRelatorioFornecedores()` cria um relatório com dados, data e quantidade de fornecedores.
+8. O botão Produtos abre a janela `frmProduto` por meio de um novo objeto.
+9. A tela `frmProduto` começa a ser construída com campos de descrição, categoria, fornecedor e preços.
+10. Os campos de quantidade e estoque mínimo serão utilizados no controle de estoque do BL-PDV.
+
+---
+
+# Cadastro de Produtos — Interface, Model e Integração com Fornecedores
+
+Nesta aula, vamos iniciar a estrutura do cadastro de produtos do sistema **BL-PDV**.
+
+O objetivo é criar a tela de produtos, preparar a classe responsável por armazenar seus dados e estabelecer a comunicação com o cadastro de fornecedores.
+
+Também vamos aprender a preencher um `JComboBox` com os fornecedores cadastrados no banco de dados, permitindo selecionar um fornecedor e recuperar seu ID automaticamente.
+
+---
+
+## Criando a tela de produtos (`frmProduto`)
+
+Primeiro, vamos criar a interface gráfica que será utilizada para cadastrar produtos.
+
+No Eclipse, dentro do package `view`, crie uma nova classe chamada:
+
+```java
+frmProduto
+```
+
+Essa classe será responsável pela tela de cadastro de produtos e utilizará `JDialog`, assim como a tela de fornecedores.
+
+## Adicionando o botão de cadastrar produto
+
+Na pasta `img` do projeto, coloque um ícone de adicionar produto com tamanho de **64 × 64 pixels**.
+
+No WindowBuilder:
+
+1. Abra o arquivo `frmProduto` na opção Design.
+2. Adicione um componente `JButton`.
+3. Configure as propriedades:
+
+| Propriedade | Valor |
+|---|---|
+| Variable | `btnAdicionarProduto` |
+| Text | Vazio |
+| Icon | Ícone de adicionar produto |
+| ToolTipText | `Adicionar Produto` |
+| Cursor | `HAND_CURSOR` |
+| Convert field to local | Ativado |
+
+Depois, clique duas vezes no botão para criar o evento `actionPerformed`.
+
+Por enquanto, o evento ficará vazio. A lógica de cadastro será implementada posteriormente.
+
+Exemplo:
+
+```java
+btnAdicionarProduto = new JButton("");
+btnAdicionarProduto.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        
+    }
+});
+
+btnAdicionarProduto.setCursor(
+    Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+);
+
+btnAdicionarProduto.setToolTipText("Adicionar Produto");
+
+btnAdicionarProduto.setIcon(
+    new ImageIcon(frmProduto.class.getResource("/img/addproduto.jpg"))
+);
+
+btnAdicionarProduto.setBounds(21, 338, 75, 73);
+getContentPane().add(btnAdicionarProduto);
+```
+
+**Observação:** o caminho `/img/addproduto.jpg` precisa corresponder exatamente ao nome e à extensão do arquivo colocado na pasta `img`.
+
+**Configurando o FlatLaf e a posição da janela**
+
+No método `main`, utilizamos:
+
+```java
+FlatDarkLaf.setup();
+```
+
+Essa instrução configura o tema escuro da biblioteca FlatLaf para os componentes Swing.
+
+No construtor `frmProduto()`, depois de configurar o tamanho da janela, utilizamos:
+
+```java
+setLocationRelativeTo(null);
+```
+
+Essa instrução centraliza a janela na tela.
+
+Atenção à sintaxe: o correto é `setLocationRelativeTo(null);`, sem parênteses adicionais no final.
+
+## Configurando os validadores dos campos
+
+Vamos utilizar a classe `Validador`, criada anteriormente, para limitar a quantidade de caracteres e controlar quais tipos de dados podem ser digitados.
+
+Adicione as seguintes instruções depois da criação e da adição dos respectivos campos:
+
+```java
+textDescricao.setDocument(new Validador(100));
+
+textCategoria.setDocument(new Validador(100));
+
+textPrecoCusto.setDocument(new Validador(10, "decimal"));
+
+textPrecoVenda.setDocument(new Validador(10, "decimal"));
+
+textQuantidade.setDocument(new Validador(10, "inteiro"));
+
+textEstoqueMinino.setDocument(new Validador(10, "inteiro"));
+```
+
+Entenda o funcionamento:
+
+| Campo | Validador | O que permite |
+|---|---|---|
+| Descrição | `new Validador(100)` | Até 100 caracteres de texto |
+| Categoria | `new Validador(100)` | Até 100 caracteres de texto |
+| Preço de custo | `new Validador(10, "decimal")` | Números com separador decimal |
+| Preço de venda | `new Validador(10, "decimal")` | Números com separador decimal |
+| Quantidade | `new Validador(10, "inteiro")` | Somente números inteiros |
+| Estoque mínimo | `new Validador(10, "inteiro")` | Somente números inteiros |
+
+**Atenção:** o validador decimal permite vírgula ou ponto como separador. Isso controla a digitação, mas não transforma automaticamente o conteúdo do campo em `double`. A conversão será necessária quando formos salvar os dados.
+
+Outro detalhe: o validador de texto não impede que o usuário digite números. Ele apenas limita o tamanho do conteúdo.
+
+**Estrutura dos campos da tela**
+
+A tela terá os seguintes campos:
+
+| Campo | Finalidade |
+|---|---|
+| ID | Identificador automático do produto |
+| Produto | Descrição ou nome do produto |
+| Categoria | Categoria à qual o produto pertence |
+| Fornecedor | Seleção do fornecedor cadastrado |
+| Custo | Preço de aquisição do produto |
+| Venda | Preço de venda do produto |
+| ID Fornecedor | Identificador do fornecedor selecionado |
+| Quantidade | Quantidade atual em estoque |
+| Estoque mínimo | Quantidade mínima desejada em estoque |
+
+Os campos de ID do produto e ID do fornecedor são desabilitados porque seus valores serão preenchidos automaticamente pelo sistema.
+
+O `JComboBox` será utilizado para selecionar um fornecedor existente, evitando que o usuário precise digitar manualmente seu identificador.
+
+---
+
+## Criando a classe Model `Produto`
+
+Agora vamos criar a classe responsável por representar os produtos dentro do sistema.
+
+No package `model`, crie uma classe chamada:
+
+```java
+Produto
+```
+
+Essa classe armazenará os atributos de um produto e disponibilizará métodos getters e setters para acessar e modificar seus valores.
+
+### Código da classe Produto
+
+```java
+package model;
+
+public class Produto {
+
+    // ATRIBUTOS
+    private int idProduto;
+    private String codigoBarras;
+    private String descricao;
+    private String categoria;
+    private double precoCusto;
+    private double precoVenda;
+    private int quantidade;
+    private int estoqueMinimo;
+    private int idFornecedor;
+
+    public int getIdProduto() {
+        return idProduto;
+    }
+
+    public void setIdProduto(int idProduto) {
+        this.idProduto = idProduto;
+    }
+
+    public String getCodigoBarras() {
+        return codigoBarras;
+    }
+
+    public void setCodigoBarras(String codigoBarras) {
+        this.codigoBarras = codigoBarras;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
+    public double getPrecoCusto() {
+        return precoCusto;
+    }
+
+    public void setPrecoCusto(double precoCusto) {
+        this.precoCusto = precoCusto;
+    }
+
+    public double getPrecoVenda() {
+        return precoVenda;
+    }
+
+    public void setPrecoVenda(double precoVenda) {
+        this.precoVenda = precoVenda;
+    }
+
+    public int getQuantidade() {
+        return quantidade;
+    }
+
+    public void setQuantidade(int quantidade) {
+        this.quantidade = quantidade;
+    }
+
+    public int getEstoqueMinimo() {
+        return estoqueMinimo;
+    }
+
+    public void setEstoqueMinimo(int estoqueMinimo) {
+        this.estoqueMinimo = estoqueMinimo;
+    }
+
+    public int getIdFornecedor() {
+        return idFornecedor;
+    }
+
+    public void setIdFornecedor(int idFornecedor) {
+        this.idFornecedor = idFornecedor;
+    }
+}
+```
+
+**Correção de nomenclatura:** no código original, o atributo estava escrito como `quatidade`. O correto é `quantidade`, assim como o método `getQuantidade()`.
+
+**Entendendo os atributos**
+
+| Atributo | Tipo | Significado |
+|---|---|---|
+| `idProduto` | `int` | Identificador do produto |
+| `codigoBarras` | `String` | Código de barras do produto |
+| `descricao` | `String` | Nome ou descrição do produto |
+| `categoria` | `String` | Categoria do produto |
+| `precoCusto` | `double` | Valor de aquisição |
+| `precoVenda` | `double` | Valor de venda |
+| `quantidade` | `int` | Quantidade disponível |
+| `estoqueMinimo` | `int` | Limite mínimo de estoque |
+| `idFornecedor` | `int` | Identificador do fornecedor relacionado |
+
+**Por que o código de barras utiliza `String`?**
+
+Mesmo que um código de barras seja formado por números, ele não representa uma quantidade que será calculada matematicamente.
+
+Além disso, pode começar com zero. Se utilizássemos `int`, os zeros à esquerda seriam removidos.
+
+Por isso, `String` é mais adequado.
+
+**Por que utilizamos getters e setters?**
+
+Os atributos são `private`, portanto não podem ser acessados diretamente de outras classes.
+
+Os métodos getters permitem consultar os valores:
+
+```java
+produto.getDescricao();
+```
+
+Os métodos setters permitem modificar os valores:
+
+```java
+produto.setDescricao("Teclado Gamer");
+```
+
+Isso faz parte do princípio de **encapsulamento** da Programação Orientada a Objetos.
+
+---
+
+## Criando a classe ProdutoController
+
+Agora vamos criar a classe responsável por controlar as operações relacionadas aos produtos.
+
+No package `controller`, crie uma classe chamada:
+
+```java
+ProdutoController
+```
+
+Código inicial:
+
+```java
+package controller;
+
+import database.Database;
+
+public class ProdutoController {
+
+    Database database = new Database();
+
+}
+```
+
+**Entendendo o código**
+
+```java
+import database.Database;
+```
+
+Importa a classe `Database`, responsável pela conexão com o banco de dados MySQL.
+
+```java
+Database database = new Database();
+```
+
+Cria um objeto da classe `Database`.
+
+Com esse objeto, futuramente poderemos utilizar os métodos de conexão para executar operações na tabela de produtos.
+
+**Observação:** por enquanto, essa classe ainda não possui métodos para cadastrar, consultar, editar ou excluir produtos. Estamos apenas preparando sua estrutura.
+
+---
+
+## Conectando as classes à tela frmProduto
+
+Agora precisamos fazer a tela de produtos ter acesso às classes que criamos.
+
+No início da classe `frmProduto`, adicione os imports:
+
+```java
+import controller.FornecedorController;
+import controller.ProdutoController;
+
+import model.Fornecedor;
+import model.Produto;
+```
+
+Depois, dentro da classe `frmProduto`, declare os objetos:
+
+```java
+FornecedorController controllerFornecedor = new FornecedorController();
+
+ProdutoController controllerProduto = new ProdutoController();
+
+Fornecedor fornecedor = new Fornecedor();
+
+Produto produto = new Produto();
+```
+
+**Qual é a função de cada objeto?**
+
+| Objeto | Classe | Responsabilidade |
+|---|---|---|
+| `controllerFornecedor` | `FornecedorController` | Consultar e controlar os fornecedores |
+| `controllerProduto` | `ProdutoController` | Controlar as operações dos produtos |
+| `fornecedor` | `Fornecedor` | Armazenar os dados de um fornecedor |
+| `produto` | `Produto` | Armazenar os dados de um produto |
+
+A separação entre Model e Controller ajuda a organizar o projeto.
+
+- **Model:** representa os dados e as características dos objetos.
+- **Controller:** executa as operações e faz a comunicação com outras partes do sistema.
+- **View:** apresenta a interface gráfica e recebe as interações do usuário.
+
+Esse tipo de organização facilita a manutenção e a evolução do sistema.
+
+---
+
+## Preenchendo o JComboBox com os fornecedores
+
+Agora vamos implementar uma funcionalidade importante: carregar automaticamente os fornecedores cadastrados no banco de dados dentro do `JComboBox`.
+
+Assim, ao cadastrar um produto, poderemos selecionar qual fornecedor está relacionado a ele.
+
+**Importando ArrayList**
+
+No início de `frmProduto`, adicione:
+
+```java
+import java.util.ArrayList;
+```
+
+O `ArrayList` permite armazenar uma coleção de objetos em uma lista dinâmica.
+
+Neste caso, ele será utilizado para receber todos os fornecedores retornados pelo Controller.
+
+## Criando o evento do JComboBox
+
+No WindowBuilder:
+
+1. Abra `frmProduto` na opção Design.
+2. Clique com o botão direito no `cboFornecedor`.
+3. Acesse `Add`.
+4. Entre em `Action`.
+5. Selecione `actionPerformed`.
+
+Dentro do evento, adicione:
+
+```java
+String selecionado = (String) cboFornecedor.getSelectedItem();
+
+if (selecionado != null && !selecionado.equals("Selecione")) {
+
+    String id = selecionado.split(" - ")[0];
+
+    textIDFornecedor.setText(id);
+
+} else {
+
+    textIDFornecedor.setText("");
+}
+```
+
+**Entendendo o evento**
+
+Primeiro, recuperamos o item selecionado:
+
+```java
+String selecionado = (String) cboFornecedor.getSelectedItem();
+```
+
+O método `getSelectedItem()` retorna o item atualmente selecionado no `JComboBox`.
+
+Como o retorno é do tipo `Object`, utilizamos `(String)` para convertê-lo em texto.
+
+Depois, verificamos se existe uma seleção válida:
+
+```java
+if (selecionado != null && !selecionado.equals("Selecione")) {
+```
+
+Aqui temos duas verificações:
+
+- `selecionado != null`: verifica se existe algum item selecionado.
+- `!selecionado.equals("Selecione")`: verifica se o item selecionado não é a opção padrão.
+
+O operador `!` significa negação. Portanto, `!selecionado.equals("Selecione")` significa que o texto selecionado é diferente de `"Selecione"`.
+
+Em seguida:
+
+```java
+String id = selecionado.split(" - ")[0];
+```
+
+O método `split()` divide um texto em partes utilizando um separador.
+
+Imagine que o `JComboBox` tenha este item:
+
+```text
+3 - Fornecedor ABC
+```
+
+Ao utilizar:
+
+```java
+selecionado.split(" - ")
+```
+
+O texto será dividido em duas partes:
+
+| Posição | Conteúdo |
+|---|---|
+| `[0]` | `3` |
+| `[1]` | `Fornecedor ABC` |
+
+Como queremos apenas o ID, utilizamos `[0]`.
+
+Por último:
+
+```java
+textIDFornecedor.setText(id);
+```
+
+O ID do fornecedor selecionado é colocado automaticamente no campo `textIDFornecedor`.
+
+Caso a seleção seja inválida, o campo será limpo:
+
+```java
+textIDFornecedor.setText("");
+```
+
+**Exemplo prático:**
+
+<text>Imagine que o banco de dados tenha estes fornecedores:</text>
+
+```text
+1 - Distribuidora Central
+2 - Informática Brasil
+3 - Tech Solutions
+```
+
+Ao selecionar:
+
+```text
+2 - Informática Brasil
+```
+
+O campo `ID Fornecedor` será preenchido automaticamente com:
+
+```text
+2
+```
+
+Isso permite que o sistema associe o produto ao fornecedor correto utilizando o identificador dele.
+
+## Criando o método carregarFornecedor()
+
+Agora precisamos criar um método que consulte os fornecedores no banco de dados e preencha o `JComboBox`.
+
+Dentro da classe `frmProduto`, mas fora do construtor, adicione:
+
+```java
+private void carregarFornecedor() {
+
+    // LIMPAR O COMBOBOX
+    cboFornecedor.removeAllItems();
+
+    // OPÇÃO PADRÃO
+    cboFornecedor.addItem("Selecione");
+
+    ArrayList<Fornecedor> lista = controllerFornecedor.listarFornecedores();
+
+    for (Fornecedor fornecedor : lista) {
+
+        cboFornecedor.addItem(
+            fornecedor.getIdFornecedor() + " - " + fornecedor.getNome()
+        );
+    }
+}
+```
+
+**Entendendo o método**
+
+**1. Remover os itens existentes**
+
+```java
+cboFornecedor.removeAllItems();
+```
+
+Remove todos os itens do `JComboBox`.
+
+Isso evita duplicações caso o método seja chamado novamente.
+
+**2. Adicionar uma opção padrão**
+
+```java
+cboFornecedor.addItem("Selecione");
+```
+
+Adiciona uma opção inicial para indicar que o usuário precisa selecionar um fornecedor.
+
+**3. Buscar a lista de fornecedores**
+
+```java
+ArrayList<Fornecedor> lista = controllerFornecedor.listarFornecedores();
+```
+
+Aqui acontece a comunicação entre a View e o Controller.
+
+O método `listarFornecedores()` consulta o banco de dados e retorna uma lista de objetos `Fornecedor`.
+
+Essa lista é armazenada na variável `lista`.
+
+**4. Percorrer os fornecedores**
+
+```java
+for (Fornecedor fornecedor : lista) {
+```
+
+Esse é um `for-each`, utilizado para percorrer todos os elementos de uma coleção.
+
+A cada repetição, a variável `fornecedor` representa um dos objetos armazenados na lista.
+
+**5. Adicionar os fornecedores ao JComboBox**
+
+```java
+cboFornecedor.addItem(
+    fornecedor.getIdFornecedor() + " - " + fornecedor.getNome()
+);
+```
+
+Recuperamos o ID e o nome de cada fornecedor e adicionamos essas informações ao `JComboBox`.
+
+O resultado será semelhante a:
+
+```text
+Selecione
+1 - Distribuidora Central
+2 - Informática Brasil
+3 - Tech Solutions
+```
+
+## Chamando o método no construtor
+
+Dentro do construtor `frmProduto()`, depois de criar os componentes da interface, adicione:
+
+```java
+carregarFornecedor();
+```
+
+Assim, quando a tela for aberta, o sistema executará o método e carregará automaticamente os fornecedores.
+
+**Importante:** o método precisa ser chamado depois que o `cboFornecedor` e os demais componentes necessários estiverem inicializados.
+
+---
+
+## Criando o método listarFornecedores() no FornecedorController
+
+O método `carregarFornecedor()` depende de uma operação que ainda não existe no `FornecedorController`.
+
+Por isso, agora vamos implementar o método `listarFornecedores()`.
+
+Abra a classe `FornecedorController` e adicione os seguintes imports:
+
+```java
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+```
+
+Alguns desses imports já podem existir na classe por causa dos métodos anteriores.
+
+### Código do método listarFornecedores()
+
+Adicione dentro da classe `FornecedorController`:
+
+```java
+// ===============================
+// LISTAR FORNECEDORES -> PRODUTOS
+// ===============================
+public ArrayList<Fornecedor> listarFornecedores() {
+
+    ArrayList<Fornecedor> lista = new ArrayList<>();
+
+    try {
+
+        String sql = """
+            select idFornecedor, nome
+            from fornecedores
+            order by nome
+            """;
+
+        Connection con = database.conectar();
+
+        PreparedStatement stmt = con.prepareStatement(sql);
+
+        ResultSet rs = stmt.executeQuery();
+
+        while (rs.next()) {
+
+            Fornecedor fornecedor = new Fornecedor();
+
+            fornecedor.setIdFornecedor(rs.getInt("idFornecedor"));
+            fornecedor.setNome(rs.getString("nome"));
+
+            lista.add(fornecedor);
+        }
+
+        rs.close();
+        stmt.close();
+        con.close();
+
+    } catch (Exception e) {
+
+        System.out.println(e);
+    }
+
+    return lista;
+}
+```
+
+**Correção importante:** no código enviado na aula, a última linha estava como `return listarFornecedores();`. Isso provocaria uma chamada recursiva infinita, porque o método chamaria a si próprio repetidamente até ocorrer um erro de estouro de pilha (`StackOverflowError`).
+
+O correto é:
+
+```java
+return lista;
+```
+
+Assim, o método devolve a lista que acabou de preencher.
+
+**Entendendo o método passo a passo**
+
+## Criando a lista
+
+```java
+ArrayList<Fornecedor> lista = new ArrayList<>();
+```
+
+Cria uma lista vazia que armazenará objetos da classe `Fornecedor`.
+
+O tipo `Fornecedor` indica que essa lista armazenará somente objetos dessa classe.
+
+**Preparando a consulta SQL**
+
+```sql
+select idFornecedor, nome
+from fornecedores
+order by nome
+```
+
+Essa consulta busca duas informações da tabela `fornecedores`:
+
+- `idFornecedor`: identificador do fornecedor.
+- `nome`: nome do fornecedor.
+
+O comando `ORDER BY nome` organiza os resultados em ordem alfabética crescente, por padrão.
+
+Não precisamos consultar telefone, e-mail ou site porque a tela de produtos precisa apenas do ID e do nome para preencher o `JComboBox`.
+
+**Abrindo a conexão**
+
+```java
+Connection con = database.conectar();
+```
+
+Solicita uma conexão com o banco de dados por meio da classe `Database`.
+
+**Preparando a instrução SQL**
+
+```java
+PreparedStatement stmt = con.prepareStatement(sql);
+```
+
+Prepara a consulta SQL para ser executada.
+
+**Observação:** no código original foi utilizado `prepareCall(sql)`. Para uma consulta SQL comum como essa, o mais adequado é `prepareStatement(sql)`. O método `prepareCall()` é destinado principalmente a chamadas de procedimentos armazenados (*stored procedures*).
+
+**Executando a consulta**
+
+```java
+ResultSet rs = stmt.executeQuery();
+```
+
+Executa o `SELECT` e recebe os registros encontrados em um objeto `ResultSet`.
+
+O `ResultSet` permite percorrer os resultados retornados pelo banco.
+
+**Percorrendo os registros**
+
+```java
+while (rs.next()) {
+```
+
+O método `next()` avança para o próximo registro disponível.
+
+O `while` continuará executando enquanto houver registros.
+
+Diferentemente de um `if`, que executa seu bloco apenas uma vez, o `while` permite processar todos os fornecedores encontrados.
+
+## Criando um objeto Fornecedor
+
+```java
+Fornecedor fornecedor = new Fornecedor();
+```
+
+Para cada registro encontrado, criamos um novo objeto `Fornecedor`.
+
+Depois, preenchemos seus atributos:
+
+```java
+fornecedor.setIdFornecedor(rs.getInt("idFornecedor"));
+
+fornecedor.setNome(rs.getString("nome"));
+```
+
+- `getInt()` recupera um valor numérico inteiro.
+- `getString()` recupera um valor textual.
+
+**Adicionando o objeto à lista**
+
+```java
+lista.add(fornecedor);
+```
+
+Adiciona o fornecedor atual à lista.
+
+O processo se repete até que todos os registros sejam percorridos.
+
+**Fechando as conexões**
+
+```java
+rs.close();
+stmt.close();
+con.close();
+```
+
+Fecha os recursos utilizados na consulta:
+
+1. `ResultSet`: resultado da consulta.
+2. `PreparedStatement`: instrução SQL preparada.
+3. `Connection`: conexão com o banco.
+
+Por último:
+
+```java
+return lista;
+```
+
+Devolve a lista preenchida para quem chamou o método.
+
+---
+
+**Entendendo a comunicação entre as classes**
+
+Agora temos uma sequência de comunicação entre três partes do sistema.
+
+<escape>```text
+frmProduto (View)
+       |
+       | chama carregarFornecedor()
+       |
+       v
+FornecedorController (Controller)
+       |
+       | chama listarFornecedores()
+       |
+       v
+Banco de Dados MySQL
+       |
+       | retorna os registros
+       |
+       v
+FornecedorController
+       |
+       | devolve ArrayList<Fornecedor>
+       |
+       v
+frmProduto (View)
+       |
+       | percorre a lista
+       |
+       v
+cboFornecedor
+       |
+       | exibe ID + nome
+       |
+       v
+Usuário seleciona um fornecedor
+       |
+       | evento actionPerformed
+       |
+       v
+textIDFornecedor recebe o ID
+```</escape>
+
+O fluxo funciona assim:
+
+1. A tela `frmProduto` é aberta.
+2. O construtor chama `carregarFornecedor()`.
+3. Esse método solicita a lista de fornecedores ao `FornecedorController`.
+4. O Controller consulta o banco de dados.
+5. Os registros são transformados em objetos `Fornecedor`.
+6. Os objetos são armazenados em um `ArrayList`.
+7. A lista retorna para a tela.
+8. O `for-each` percorre a lista e adiciona os fornecedores ao `JComboBox`.
+9. Quando o usuário seleciona um fornecedor, o evento recupera seu ID e preenche `textIDFornecedor`.
+
+Esse processo permite reutilizar o cadastro de fornecedores sem precisar cadastrar novamente seus dados na tela de produtos.
+
+---
+
+# 8. Correções e cuidados importantes no código
+
+Além da correção da recursão no método `listarFornecedores()`, existem alguns detalhes que precisam de atenção.
+
+## 8.1. Texto da opção padrão do JComboBox
+
+No método `carregarFornecedor()`, utilizamos:
+
+```java
+cboFornecedor.addItem("Selecione");
+```
+
+Portanto, no evento do `JComboBox`, a comparação também deve utilizar exatamente esse texto:
+
+```java
+!selecionado.equals("Selecione")
+```
+
+No código original, a comparação estava com `"Selecionado"`, o que é diferente de `"Selecione"`.
+
+Se os textos não forem iguais, a condição poderá interpretar a opção padrão como se fosse um fornecedor válido.
+
+**Ordem de inicialização dos componentes**
+
+O `textIDFornecedor` precisa existir antes de o evento do `cboFornecedor` tentar utilizá-lo.
+
+No código da aula, o método `carregarFornecedor()` é chamado no final do construtor, depois da criação dos campos. Isso evita que o carregamento inicial tente acessar um campo ainda não inicializado.
+
+**Tratamento de erros na conexão**
+
+O método `listarFornecedores()` captura exceções e imprime o erro no console:
+
+```java
+catch (Exception e) {
+    System.out.println(e);
+}
+```
+
+Isso ajuda a identificar problemas durante o desenvolvimento, mas não apresenta uma mensagem diretamente ao usuário.
+
+Em uma evolução futura, podemos implementar um tratamento de erros mais completo e utilizar `try-with-resources` para garantir o fechamento dos recursos mesmo quando ocorre uma exceção.
+
+**O campo ID Fornecedor não deve ser digitado manualmente**
+
+O campo:
+
+```java
+textIDFornecedor.setEnabled(false);
+```
+
+Impede a edição direta pelo usuário.
+
+Isso é adequado porque o ID deve corresponder ao fornecedor realmente selecionado no `JComboBox`.
+
+---
+
+**Testando a funcionalidade**
+
+Agora vamos verificar se a integração entre a tela de produtos e o cadastro de fornecedores está funcionando.
+
+**Passo 1 — Verificar os fornecedores**
+
+Abra o `Main.java` e execute o sistema.
+
+Entre na opção **Fornecedores** e confira se os fornecedores cadastrados aparecem corretamente.
+
+**Passo 2 — Abrir a tela de produtos**
+
+Volte à tela principal e clique em **Produtos**.
+
+**Passo 3 — Verificar o JComboBox**
+
+Na tela de produtos, abra a lista de fornecedores.
+
+Ela deverá apresentar a opção padrão e os fornecedores cadastrados no banco de dados.
+
+Exemplo:
+
+```text
+Selecione
+1 - Distribuidora Central
+2 - Informática Brasil
+3 - Tech Solutions
+```
+
+**Passo 4 — Testar a seleção**
+
+Selecione um fornecedor.
+
+O campo `ID Fornecedor` deverá receber automaticamente o identificador correspondente.
+
+Exemplo:
+
+| Seleção | ID Fornecedor |
+|---|---|
+| `1 - Distribuidora Central` | `1` |
+| `2 - Informática Brasil` | `2` |
+| `3 - Tech Solutions` | `3` |
+
+**Passo 5 — Testar a opção padrão**
+
+Selecione novamente a opção `Selecione`.
+
+O campo `ID Fornecedor` deverá ficar vazio.
+
+<text color="success" weight="semibold">Resultado esperado:</text> a tela de produtos consegue consultar os fornecedores cadastrados e preencher automaticamente o identificador do fornecedor escolhido.
+
+---
+
+**Resumo Relâmpago**
+
+1. A classe `frmProduto` representa a interface gráfica do cadastro de produtos.
+2. O FlatLaf permite utilizar um tema escuro nos componentes Swing.
+3. A classe `Validador` limita caracteres e controla os tipos de entrada.
+4. A classe `Produto` representa os dados de cada produto.
+5. Getters e setters permitem acessar e modificar atributos encapsulados.
+6. A classe `ProdutoController` será responsável pelas operações dos produtos.
+7. O `ArrayList<Fornecedor>` armazena uma lista dinâmica de fornecedores.
+8. O método `listarFornecedores()` consulta o banco e devolve os registros encontrados.
+9. O `JComboBox` apresenta os fornecedores e permite selecionar um deles.
+10. O evento `actionPerformed` recupera o ID do fornecedor selecionado e preenche o campo correspondente.
+
+---
