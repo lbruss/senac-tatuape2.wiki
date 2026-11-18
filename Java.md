@@ -3061,7 +3061,7 @@ saida.write(linhaFormatada.getBytes("CP850"));
 
 ---
 
-# Estruturas de Dados em Java (Arrays e ArrayList) e Introdução a Interfaces Gráficas com Swing e WindowBuilder
+# Estruturas de Dados em Java (Arrays e ArrayList) e Introdução a Interfaces Gráficas com Swing e WindowBuilder (Introdução do Projeto BL-PDV)
 
 ---
 
