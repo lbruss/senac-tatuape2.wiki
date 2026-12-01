@@ -11196,7 +11196,7 @@ Agora temos três operações funcionando na estrutura do projeto:
                     |
                     v
               fornecedores
-```</escape>
+```
 
 Cada classe possui uma responsabilidade:
 
