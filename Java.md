@@ -7402,7 +7402,7 @@ public class Main extends JFrame {
 
 ---
 
-## Criando a janela de fornecedores
+# Criando a janela de fornecedores
 
 Agora vamos criar uma nova janela para cadastrar e futuramente gerenciar os fornecedores do BL-PDV.
 
